@@ -46,3 +46,26 @@ CPU 区间包含提交与等待时间。设备区间覆盖该次前向的首个 
 | [128, 2048] | 213.950 | 29.402 | GEMM 26.320 + reduction 2.760 |
 | [1024, 2048] | 225.901 | 161.683 | GEMM 161.681 |
 | [8192, 2048] | 1141.622 | 1090.166 | GEMM 1090.164 |
+
+## 路线 B · 一层 RandomLM 与 vLLM Serve
+
+初版尚未运行验证。请在厂商 vLLM 0.33 和 SAIL 环境中，从本目录执行以下命令。
+
+```bash
+bash scripts/serve_randomlm.sh
+```
+
+[启动脚本](scripts/serve_randomlm.sh) 默认在本机 8000 端口启动 vLLM，使用单卡、BF16、eager 模式、2048 上下文和 0.15 显存利用率。可通过 PORT 改端口。首次运行在 randomlm 下生成权重和 Tokenizer，临时安装插件并启用 ppu 与 ppumodeladapter。修改配置后请手动重新执行 `python randomlm/generate_weights.py`。
+
+服务就绪后在另一个终端进入相同目录，按需选择单请求或并发请求。
+
+```bash
+python tests/request_randomlm.py --requests 1
+python tests/request_randomlm.py --requests 8
+```
+
+[请求脚本](tests/request_randomlm.py) 调用 /v1/completions，忽略 EOS 并检查每个请求是否生成 32 个 Token。随机模型没有语言理解能力，可能输出乱码。并发请求成功只能证明服务处理了这些请求，确认是否同批执行还需查看调度日志或 Profile。
+
+[模型](src/ppumodeladapter/randomlm.py) 独立注册 RandomLMForCausalLM，沿用 Llama 配置格式。仅支持 TP=1、PP=1。输入经词嵌入、一层预归一化 Decoder、RMSNorm、独立 LM Head 得到 logits。每层使用 8 个 Q 头、4 个 KV 头、RoPE、vLLM Attention 和 SwiGLU。KV Cache、调度和采样交给 vLLM。
+
+[生成脚本](randomlm/generate_weights.py) 使用种子 42，权重按打包后的 QKV、gate/up 形状保存，归一化权重初始化为 1。8192 词表由字节级 BPE 和固定合并规则构造。生成的二进制权重和分词器文件不提交到 Git。

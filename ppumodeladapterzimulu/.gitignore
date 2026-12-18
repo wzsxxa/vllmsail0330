@@ -2,3 +2,6 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+/randomlm/*
+!/randomlm/config.json
+!/randomlm/generate_weights.py
