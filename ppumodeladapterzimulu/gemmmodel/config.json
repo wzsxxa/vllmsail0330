@@ -1,0 +1,6 @@
+{
+  "architectures": ["GemmModel"],
+  "model_type": "gemmmodel",
+  "input_dim": 2048,
+  "output_dim": 1024
+}

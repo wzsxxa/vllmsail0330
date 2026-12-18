@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ppumodeladapter"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["vllm>=0.33,<0.34", "torch", "safetensors"]
+
+[project.entry-points."vllm.general_plugins"]
+ppumodeladapter = "ppumodeladapter:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
