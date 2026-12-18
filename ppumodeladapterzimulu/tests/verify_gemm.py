@@ -11,7 +11,7 @@ CHECKPOINT = Path(__file__).resolve().parents[1] / "gemmmodel"
 
 
 @torch.inference_mode()
-def main() -> None:
+def load_model():
     config = json.loads((CHECKPOINT / "config.json").read_text())
     load_general_plugins()
     from vllm import ModelRegistry
@@ -42,6 +42,12 @@ def main() -> None:
     model.eval().to(device)
     print("[PASS] Loaded weight:", tuple(weight.shape), weight.dtype, model.weight.device)
 
+    return model, device, weight
+
+
+@torch.inference_mode()
+def main() -> None:
+    model, device, weight = load_model()
     rng = torch.Generator().manual_seed(42)
     for shape in [(2048,), (1, 2048), (8, 2048), (2, 3, 2048)]:
         x = torch.randn(shape, generator=rng, dtype=torch.float32)

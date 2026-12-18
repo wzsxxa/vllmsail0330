@@ -6,4 +6,8 @@ trap 'rm -rf -- "$plugin_dir"' EXIT
 python -m pip install --no-index --no-deps --no-build-isolation --target "$plugin_dir" .
 export PYTHONPATH="$plugin_dir${PYTHONPATH:+:$PYTHONPATH}"
 export VLLM_PLUGINS=ppu,ppumodeladapter
-python tests/verify_gemm.py
+case "${1:-verify}" in
+    verify) python tests/verify_gemm.py ;;
+    profile) python tests/profile_gemm.py ;;
+    *) echo "Usage: bash verify.sh [verify|profile]" >&2; exit 2 ;;
+esac

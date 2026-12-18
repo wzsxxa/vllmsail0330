@@ -32,3 +32,17 @@ bash verify.sh
 - 首次执行出现离线缓存缺失提示，随后运行时写入了缓存。请检查进程退出码及所有 PASS 行，尤其是数值比较结果。
 
 本例验证插件发现、架构解析和 PyTorch 在 PPU 上执行矩阵乘法。未使用 vLLM ModelLoader、ModelRunner、Scheduler 或 HTTP 服务，也没有验证 SAIL 专用 GEMM 算子。
+
+## 在 PPU 时间线上查看三个 forward
+
+运行 `bash verify.sh profile` 重新采集，或直接打开 [已采集的 Chrome Trace](profiles/gemm_ppu.json)。在 GitHub 下载原始 JSON 文件，拖入 [Perfetto](https://ui.perfetto.dev/)，搜索 `GemmModel.forward`。每次调用都有 CPU 和设备两个同名区间。展开设备的 stream 1 并放大第一个区间，可看到 GEMM 和 reduction 两次计算。
+
+[采集脚本](tests/profile_gemm.py) 复用路线 A 的插件和权重加载逻辑。输入提前放到 PPU，每种尺寸预热 5 次，另用一次独立采集预热标记和 profiler。正式采集包含三次前向，每次用 record_function 和 NVTX 标记，在区间内同步设备。导出前检查三组结果和标记，移除主机名和本地文件路径。
+
+CPU 区间包含提交与等待时间。设备区间覆盖该次前向的首个 Kernel 开始到末个 Kernel 结束，可能包含 Kernel 之间的空隙。三次调用各取一个样本，适合观察调用关系，无法据此估算稳定吞吐量。
+
+| 本次采集输入 | CPU 区间 (µs) | PPU 区间 (µs) | Kernel 耗时 (µs) |
+| --- | ---: | ---: | --- |
+| [128, 2048] | 213.950 | 29.402 | GEMM 26.320 + reduction 2.760 |
+| [1024, 2048] | 225.901 | 161.683 | GEMM 161.681 |
+| [8192, 2048] | 1141.622 | 1090.166 | GEMM 1090.164 |
