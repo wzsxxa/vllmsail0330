@@ -69,8 +69,13 @@ def classify(step, mode, *, batched=False):
     counts = Counter(e["name"] for e in step)
     # Inductor appends names of adjacent operators to its own kernels.
     # Canonicalize only these suffixes. Count GEMV below by exact kernel name.
-    names = Counter(e["name"].replace(f"_{tag}_view_", "_").replace(f"_{tag}_", "_")
-                    for e in step)
+    def canonical(name):
+        # project_rows may appear mid-name with a trailing view on the gate.
+        if f"_{tag}_" in name:
+            name = name.replace(f"_{tag}_", "_").replace("_silu_view_", "_silu_")
+        return name
+
+    names = Counter(canonical(e["name"]) for e in step)
     assert names[POST] == names[NEXT] == names["triton_poi_fused_mul_silu_slice_2"] == 64
     assert names[GATE] == 48
     assert not any(counts[n] for n in ("_residual_rms", "_gate_rms", "_swiglu"))
