@@ -106,3 +106,10 @@ cd ../round2
 python3 verify.py base-t leanpackviewnormglumvwidehead-d leanpackviewnormglumvwideheadtiledown-d leanpackviewnormglumvwideheadtileorderdown-d leanpackviewnormcarryglumvwidehead-d
 python3 heldout.py base-q leanpackviewnormglumvwidehead-d leanpackviewnormcarryglumvwidehead-d
 ```
+
+
+## 按实际投影顺序交替访问
+
+[mixed.py](mixed.py) 用真实权重和合成激活交替执行不同形状的投影，投影之间没有完整注意力或归一化。这项微测筛选出不改变所测输出的行排列，10 次复测相对原有自写 GEMV 的中位增益为 0.27%。[原始记录](results/mixed.jsonl) 含各形状候选和联合测量。提交的 mix 组合还使用了 stride 扫描选出的词表行顺序。
+
+3 号卡 leanpackviewnormglumvwideheadmix-y 达到 41.1047 tok/s，同卡邻近原版 base-z 为 38.5932 tok/s，提升 6.51%。与速度版 leanpackviewnormglumvwidehead-d 的 41.0176 tok/s 相比，额外增幅 0.21%，6/8 次更快。两者的 8 段输出、16 道短题和 3 个固定前缀的重放 logits 哈希均相同。相对原版仍有 4/477 个首选 token 不同，全部 8 条长回答有差异。仅做了单轮端到端验证，未设为 fast 的默认值。
