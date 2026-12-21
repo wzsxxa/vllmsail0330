@@ -111,3 +111,45 @@ python3 heldout.py base-check leanfa-check
 ```
 
 将 HELDOUT 设为 1 可以在原有测速和诊断结束后复用同一个服务执行题目。这个脚本会把答案直接写到 results/heldout，禁止覆盖同名文件。
+
+## 正常服务入口复测
+
+[LIVE=1](run.sh) 使用 [launch.sh](../launch.sh)，不加载测试工具的采集和重放逻辑。实际运行的算子组合记录在每条结果的 mode 中。使用 [live.py](live.py) 的另一批 8 个中英文提示，分别生成 512 个 token，计算首尾间 511 个 token 间隔的速度。记录输入输出 ID、逐 token SSE 时间和首次 EOS。4 号卡按原版、速度版、第一版保守方案的顺序重新启动。
+
+|记录|实际模式|tok/s|相对 baseline-l1|8 条回答逐 token 一致|
+|---|---|---:|---:|---:|
+|baseline-l1|base|38.356|对照|8/8|
+|fast-l1|leanpackviewnormglumvwidehead|40.589|+5.82%|0/8|
+|conservative-l1|leanfa|38.663|+0.80%|8/8|
+
+以上 24 条没有提前出现 EOS。速度版每条都更快，单条增幅 5.54%–6.17%，中位每 token 耗时从 26.072 降到 24.638 ms。独立短题仍为 41/64，有三道答案变化，包含一道由错变对以及一道由对变错。当前 conservative 在 leanfa 上加入只替换注意力后归一化及每组两行门控归一化，另行测量。
+
+```bash
+python3 live.py baseline-l1 fast-l1 conservative-l1
+python3 heldout.py baseline-l1 fast-l1 conservative-l1
+# 容器内复现，执行前设置 MODEL、CUDA_VISIBLE_DEVICES 和 PORT
+LIVE=1 HELDOUT=1 bash run.sh baseline-fresh fast-fresh conservative-fresh
+python3 live.py baseline-fresh fast-fresh conservative-fresh
+python3 heldout.py baseline-fresh fast-fresh conservative-fresh
+```
+
+## 尽量保留原版数值的 RMSNorm
+
+当前编译图把注意力后的残差加法再次用于下一层输入归一化。直接在每个自写 kernel 后写 BF16 会引入额外的舍入。carry 将中间残差存为 FP32，跨层仍用 BF16。paired 进一步使用同样大小的 2048 列归约块。随机输入能对齐，真实激活仍有差异。不能仅通过随机测试宣称数值完全相同。
+
+post 只替换注意力后的 64 次归一化。让编译器继续处理残差表达式和下一层归一化，避免改动两次加法的融合。regate 使用与原版一致的门控表达式，每组 4 行，regatetwo 改成 2 行。首次运行使用 5 号卡，保留原版 FlashAttention、GDN 递推和 305 次厂商 GEMV。
+
+|模式|tok/s|相对 base-pp|与原版的 3 份全词表重放哈希|
+|---|---:|---:|---:|
+|base-pp|38.337|对照|相同|
+|leanfa-pp|38.581|+0.64%|相同|
+|leanfapost-c|38.662|+0.85%|相同|
+|leanfapostregatetwo-c|38.784|+1.17%|相同|
+
+最后一组的 8 条长回答、16 道短题和额外 64 道题输出与原版均一致。另测了厂商 PLA 的 32/4/4/1 组合，单独测试较快，进服务后与 leanfa 相比两次分别为 −0.087% 和 −0.010%，没有采用。
+
+```bash
+python3 verify.py base-pp leanfa-pp leanfapost-c leanfapostregatetwo-c
+python3 verify.py base-w leanfapaired-a leanfaregate-a leanfaregatetwo-b
+python3 heldout.py base-pp leanfapostregatetwo-c
+```

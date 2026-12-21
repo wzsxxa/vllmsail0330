@@ -26,6 +26,11 @@ def install(mode):
     if "order" in mode:
         from stride import stride
         choices.update({(14336,5120):64, (16480,5120):206, (248320,5120):160})
+    if "mix" in mode:
+        choices.update({(5120,6144):64, (14336,5120):64, (5120,17408):32,
+                        (16480,5120):103, (248320,5120):160})
+    if "dual" in mode:
+        from tiles import launch
     original_embedding = UnquantizedEmbeddingMethod.apply
     original = UnquantizedLinearMethod.apply
     old_mlp = Qwen2MoeMLP.forward
@@ -54,7 +59,10 @@ def install(mode):
             gate,up = torch.nn.functional.linear(x,w).chunk(2,dim=-1)
             return (torch.nn.functional.silu(gate.float()) * up.float()).to(x.dtype)
         y = x.new_empty((1,17408))
-        candidate(x,w,y,("swiglu",1024,8,64))
+        if "dual" in mode:
+            launch(x,w,y,("swiglu",2048,16,32,1))
+        else:
+            candidate(x,w,y,("swiglu",1024,8,32 if "mix" in mode else 64))
         return y
 
     @fused.register_fake

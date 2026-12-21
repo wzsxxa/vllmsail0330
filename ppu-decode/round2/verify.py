@@ -43,6 +43,8 @@ def load(tag):
             assert sum(r["counts"].get(name,0) for name in ("gemv","mv","tile_mv","stride","swiglu")) == 257
         if "norm" in mode:
             assert r["counts"]["residual_rms"] == 128 and r["counts"]["gate_rms"] == 48
+        if "post" in mode:
+            assert r["counts"]["residual_rms"] == 64
         if "paired" in mode:
             assert r["counts"]["residual_rms"] == 128
         if "regate" in mode:
@@ -50,7 +52,7 @@ def load(tag):
         if "view" in mode:
             assert "pack_copy" not in r["counts"]
         if "glu" in mode:
-            assert r["counts"]["swiglu"] == 64
+            assert r["counts"]["tile_mv" if "dual" in mode else "swiglu"] == 64
         if "mv" in mode:
             expected = 144 if "glu" in mode else 208
             expected += 48 if "wide" in mode else 0

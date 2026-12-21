@@ -83,11 +83,11 @@ class LabWorker(Diagnostics, OpsWorker):
         if "mv" in test or "glu" in test:
             from projections import install as install_projections
             install_projections(test)
-        if "norm" in test or "paired" in test or "regate" in test:
+        if any(name in test for name in ("norm","paired","regate","post")):
             from norm import install as install_norm
-            if "paired" in test or "regate" in test:
-                install_norm("paired" in test, "regate" in test, match=True,
-                             gate_rows=1 if "single" in test else 4)
+            if any(name in test for name in ("paired","regate","post")):
+                install_norm("paired" in test or "post" in test, "regate" in test, match=True,
+                             gate_rows=2 if "two" in test else 4, post="post" in test)
             else:
                 install_norm(carry="carry" in test)
         if test.startswith("lean"):
@@ -96,4 +96,15 @@ class LabWorker(Diagnostics, OpsWorker):
                      self.decode_torch.offsets if "pla" in test else None)
         elif test not in ("norm",):
             raise ValueError(test)
+        return result
+
+    @torch.inference_mode()
+    def load_model(self, **kwargs):
+        result = super().load_model(**kwargs)
+        if "post" in os.environ["EXPERIMENT"]:
+            layers = [m for name,m in self.get_model().named_modules()
+                      if name.endswith(".post_attention_layernorm")]
+            assert len(layers) == 64, len(layers)
+            for m in layers:
+                m._decode_lab_post = True
         return result

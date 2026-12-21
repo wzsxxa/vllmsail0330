@@ -87,3 +87,22 @@ python3 verify.py base-w leanpackviewnormglumvfixed-w leanpackviewnormglumvwidef
 - [stride.py](stride.py) 试验与行数互质的步长及多种交错读取顺序，每类前四名各复测 4 次。down 表示只把下投影换为大分块，order 表示同时将下投影访问行改为 (133 × 程序序号) mod 5120，并调整其他矩阵的交错顺序。读取顺序本身无须改变权重。
 - [layout.py](layout.py) 将 gate 和 up 权重按不同大小交错存储，6 种物理布局在复测中均无稳定收益，服务没有采用该布局。
 - [pla_scan.py](pla_scan.py) 探测当前 PLA 包实际编译的参数。只有 7 组可调用，使用相互独立的 48 个状态槽，另测空槽，记录 BF16 输出及 FP32 状态与默认路径的差别。该私有接口受安装包版本限制。
+
+## 3 号卡复测与单独替换下投影
+
+|模式|tok/s 中位数|相对 base-t|与原版首选 token 一致|
+|---|---:|---:|---:|
+|base-t|38.591|对照|477/477|
+|leanpackviewnormglumvwidehead-d|41.018|+6.29%|473/477|
+|leanpackviewnormglumvwideheadtiledown-d|40.811|+5.75%|471/477|
+|leanpackviewnormglumvwideheadtileorderdown-d|40.956|+6.13%|471/477|
+|leanpackviewnormcarryglumvwidehead-d|40.982|+6.20%|474/477|
+|leanpackviewpairedregateglumvwidehead-d|40.773|+5.65%|473/477|
+
+第二行的 8 对请求提升 6.07%–6.72%。第三行和第二行相比，将下投影改成大分块，同时使用 103 组交错读取 GDN 输入，8 次都变慢，降幅中位约 0.51%。第四行调整行访问顺序后仍略慢。carry 保持 MLP 之前的中间残差为 FP32，速度变化约 −0.09%，与原版固定历史的平均 KL 从 0.000477 降至 0.000344 nat，长回答有 2/8 相同。配套独立短题及不带采集逻辑的服务测量见 [第二轮](../round2/README.md)。
+
+```bash
+cd ../round2
+python3 verify.py base-t leanpackviewnormglumvwidehead-d leanpackviewnormglumvwideheadtiledown-d leanpackviewnormglumvwideheadtileorderdown-d leanpackviewnormcarryglumvwidehead-d
+python3 heldout.py base-q leanpackviewnormglumvwidehead-d leanpackviewnormcarryglumvwidehead-d
+```

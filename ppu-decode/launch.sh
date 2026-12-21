@@ -5,7 +5,7 @@ usage() {
 }
 case "${1:-}" in
   baseline) mode=base ;;
-  conservative) mode=leanfa ;;
+  conservative) mode=leanfapostregatetwo ;;
   fast) mode=leanpackviewnormglumvwidehead ;;
   -h|--help) usage; exit 0 ;;
   *) usage >&2; exit 2 ;;

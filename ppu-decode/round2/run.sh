@@ -9,7 +9,11 @@ for tag in "$@"; do
   [[ "$port" =~ ^[0-9]{1,5}$ ]] || exit 2
   python -c "import socket; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); s.bind(('127.0.0.1', int('$port')))"
   echo "Starting $tag $(date -u)"
-  bash serve.sh "$tag" >".local/$tag/server.log" 2>&1 &
+  if [[ "${LIVE:-0}" == 1 ]]; then
+    bash ../launch.sh "${tag%%-*}" >".local/$tag/server.log" 2>&1 &
+  else
+    bash serve.sh "$tag" >".local/$tag/server.log" 2>&1 &
+  fi
   pid=$!
   stop_service() {
     kill -TERM "$pid" 2>/dev/null || true
@@ -23,7 +27,9 @@ for tag in "$@"; do
     sleep 2
   done
   [[ "$ready" == 1 ]] || exit 1
-  if [[ "${STRESS:-0}" == 1 ]]; then
+  if [[ "${LIVE:-0}" == 1 ]]; then
+    python live.py "$tag" --run
+  elif [[ "${STRESS:-0}" == 1 ]]; then
     python stress.py "$tag"
   elif [[ "${HELDOUT:-0}" != only ]]; then
     python client.py "$tag"

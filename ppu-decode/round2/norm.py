@@ -18,7 +18,8 @@ def _residual_rms(X, R, W, Y, Sum, EPS: tl.constexpr, CHUNK: tl.constexpr, MATCH
         r = tl.load(R + off + col, col < 5120, 0.).to(tl.float32)
         w = tl.load(W + col, col < 5120, 0.).to(tl.float32)
         value = x + r
-        tl.store(Sum + off + col, value, col < 5120)
+        if Sum is not None:
+            tl.store(Sum + off + col, value, col < 5120)
         values += (value,)
         weights += (w + 1.,)
         total += value * value
@@ -62,7 +63,7 @@ def gated(x, z, w, y, eps, rows, warps, match=False):
     _gate_rms[(x.numel()//128//rows,)](x,z,w,y,eps,z.stride(0),rows,match,num_warps=warps)
 
 
-def install(use_residual=True, use_gate=True, match=False, gate_rows=4, carry=False):
+def install(use_residual=True, use_gate=True, match=False, gate_rows=4, carry=False, post=False):
     """Use only on this model. Keep the first norm and Q/K normalization unchanged."""
     from vllm.model_executor.layers.layernorm import GemmaRMSNorm, RMSNormGated
 
@@ -83,6 +84,16 @@ def install(use_residual=True, use_gate=True, match=False, gate_rows=4, carry=Fa
     def fake_fused(x, r, w, eps):
         return allocate(x, r)
 
+    @torch.library.custom_op("decode_lab::post_rms", mutates_args=())
+    def post_rms(x: torch.Tensor, r: torch.Tensor, w: torch.Tensor, eps: float) -> torch.Tensor:
+        y = torch.empty_like(x)
+        residual(x, r, w, y, None, eps, 2048, 16, True)
+        return y
+
+    @post_rms.register_fake
+    def fake_post(x, r, w, eps):
+        return torch.empty_like(x)
+
     @torch.library.custom_op("decode_lab::gate_rms", mutates_args=())
     def gate(x: torch.Tensor, z: torch.Tensor, w: torch.Tensor, eps: float) -> torch.Tensor:
         y = torch.empty_like(x)
@@ -100,6 +111,13 @@ def install(use_residual=True, use_gate=True, match=False, gate_rows=4, carry=Fa
         if (residual is not None and x.ndim == 2 and self.weight.shape == (5120,)
                 and x.dtype == self.weight.dtype == torch.bfloat16
                 and (residual.dtype == torch.bfloat16 or ((match or carry) and residual.dtype == torch.float32))):
+            if post:
+                if getattr(self, "_decode_lab_post", False):
+                    # Keep the residual expression visible to Inductor so it can
+                    # fold both consecutive additions into the next layer norm.
+                    y = post_rms(x, residual, self.weight, self.variance_epsilon)
+                    return y, (x.float() + residual.float()).to(x.dtype)
+                return previous(self, x, residual)
             return fused(x, residual, self.weight, self.variance_epsilon)
         return previous(self, x, residual)
 

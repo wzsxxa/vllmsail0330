@@ -17,7 +17,7 @@ bash launch.sh fast
 # bash launch.sh baseline
 ```
 
-fast 会改变部分浮点计算的舍入顺序，长回答可能分叉。conservative 保留 FlashAttention 和全部厂商 GEMV，仅采用已在测试输入上核对过输出的 GDN 优化。启动入口跳过测试用的采集和强制重放逻辑。所有修改仅对当前进程生效，容器中的安装文件保持原状。
+fast 会改变部分浮点计算的舍入顺序，长回答可能分叉。conservative 保留 FlashAttention 和全部厂商 GEMV，启用 GDN 准备操作融合、注意力后的 RMSNorm 和门控 RMSNorm。保守版只在实测输入上确认输出一致。启动入口跳过测试用的采集和强制重放逻辑。所有修改仅对当前进程生效，容器中的安装文件保持原状。
 
 ## 第一轮合成输入
 

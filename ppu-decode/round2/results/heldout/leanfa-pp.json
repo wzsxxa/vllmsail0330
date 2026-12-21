@@ -1,0 +1,646 @@
+{
+  "tag": "leanfa-pp",
+  "device": "5",
+  "rows": [
+    {
+      "category": "arithmetic",
+      "prompt_hash": "fa228b9c58ae1d28a04c77c15c09c340306558a759657cc0e9a22c9e2430ccde",
+      "prompt_len": 36,
+      "text_sha256": "71d829c9d22bcd4d8f2e304588585710b3518ed503cae9912db47b12231d905f",
+      "expected": "4607",
+      "answer": "4617",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "66d163165339522d82fa0034c06ca1a80c54fad6a984f4a13530de8802d95b93",
+      "prompt_len": 49,
+      "text_sha256": "46c570737b14dbe4580cd651078936d1e5a13de11142f8052f9b051d309f7fc5",
+      "expected": "45",
+      "answer": "45",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "dfdceac62650535b9f85be290c207b6a21d0d57fb3050945c6600c4d85fdfe42",
+      "prompt_len": 36,
+      "text_sha256": "e954c642ed85523b98cb53b88fb937e1281d8bf11f4085ef7e8384cca6eafc3a",
+      "expected": "5122",
+      "answer": "5182",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "59a438a2bf6d7b9b47e10cea14b806819e07e0ab89cd3d2a6a7f28c9dd20583f",
+      "prompt_len": 49,
+      "text_sha256": "f07f7c0e2fa985fac5e2631deb5b59557ad752566a213b0e2ff526b72878f411",
+      "expected": "40",
+      "answer": "41",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "b38a888d91aa3aa44c0192de4fbe840b7d6b9f498ece752f2994aa9190d47c52",
+      "prompt_len": 36,
+      "text_sha256": "0136a87588beb98af997001de4ff1c2197c2c5af869f1b7f38de7e41e11da31c",
+      "expected": "5475",
+      "answer": "5475",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "7afd5cee7261e2cd0b85705c8769d02c70d918064701e0c7fe05fad74a7c64eb",
+      "prompt_len": 50,
+      "text_sha256": "74942c5a6b1ec594073e4ee994b5fc84c485443f50f6284dce5d036d2e5a0803",
+      "expected": "37",
+      "answer": "36",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "3b626fd41f49f5b039135bee3b7d48181b1ff60b395b2a1559421959d7d855b2",
+      "prompt_len": 36,
+      "text_sha256": "81916518e672c8447679d7171f51bcd21b67754caa9b0e11d2c4b9f77082dd44",
+      "expected": "5666",
+      "answer": "5766",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "59219461711def21c997af757203b8e16cd6e3c7f35f3501e948120c6f3fb634",
+      "prompt_len": 50,
+      "text_sha256": "a54a620c4b3b87416548d56bba746fd9310d28ed73c529b3cdfe4f362e2394fc",
+      "expected": "34",
+      "answer": "35",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "f72c9b6487fed3e0c27b6ddee0d16f7db32b1fb3cbeab0f4a5152797b2596f9c",
+      "prompt_len": 36,
+      "text_sha256": "d1f7e7c1349e1c0c1fc469fe02bc29f7876f4e07c7b33ac916e96707ef432152",
+      "expected": "5695",
+      "answer": "5695",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "f4303c8bfddf865c667bbeae9e9ecdc68bc6ff692119d3f51a322c5e49fb7a48",
+      "prompt_len": 50,
+      "text_sha256": "c33b403800b300d0ed8447519532b9301dd6dba880348a80609d2ddc66decd0f",
+      "expected": "32",
+      "answer": "34",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "bfe96473a951bdee8de68f9df1923ad71a464ab21609201db775a1152bd20c82",
+      "prompt_len": 36,
+      "text_sha256": "7d16b388d30d4b7e6117819f645017fb70d1b1753d5a7b5989b14f8bb62ddc9b",
+      "expected": "5562",
+      "answer": "5562",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "e71846946eb605c7551492214e23c958bad8cf8a42a0db29cf12172669841fcc",
+      "prompt_len": 51,
+      "text_sha256": "20740848ca074e921e711dd4cb7e6fa3ff4189520d5280c0ffac90a573b5f191",
+      "expected": "31",
+      "answer": "31",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "39d3cf834d2e7c687d38600034b4ccc056304c00c2d6a11aca31f5bcdf37d9d5",
+      "prompt_len": 36,
+      "text_sha256": "f0cd3a7b60e3c5ceb2fc7c19e52715d64d82efeef9c672aaf351194c20b308a9",
+      "expected": "5267",
+      "answer": "5267",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "8250cdddc2b8930cabc996c47a7b53ef46cd14fee69d3c6b7ae29188952e8e17",
+      "prompt_len": 51,
+      "text_sha256": "533ba3ce6e276d0d5fe95a2d283c4aa5d1c48d1aca2ff6670bf5541dce755e12",
+      "expected": "30",
+      "answer": "32",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "3bddcbdb3832163d3e89079eefad98056cb6d03a6a313c677788c2abea438842",
+      "prompt_len": 36,
+      "text_sha256": "0ca973ae1113e4fdffb66e15eae0cdb21d71a6f15570f7270baf698eb7db1d40",
+      "expected": "4810",
+      "answer": "4810",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "arithmetic",
+      "prompt_hash": "bc48db9eddf0839ed340e70bf5b4cd3891d551d56ef946200825d9f7e5d47f8a",
+      "prompt_len": 51,
+      "text_sha256": "86b4d15c4096981206b60fc36191599fefbe14220b3c49b754c0ff09e5225ded",
+      "expected": "28",
+      "answer": "28",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "375ce59b679165cd754e5e2670db05c570a0b133ab45981f1a36193b255e11ed",
+      "prompt_len": 66,
+      "text_sha256": "f3fe37893a6851b15c4831bb2df32b6466ce3f01289cce2baf4f99c200d290e8",
+      "expected": "24",
+      "answer": "36",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "b65fa3aca106e76bfd9cc06e5eb7c070d42ba60fd89b580c37af7882a8fafed5",
+      "prompt_len": 43,
+      "text_sha256": "b5612d5eea7af68831170251cb79c91a96a6838304a7ed4a51d1d67009e8361b",
+      "expected": "hnye",
+      "answer": "hney",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "cd8ca68458c0fe87e1462eadd2f437b0b17bb74847d9c9224cb3a13348f91ad5",
+      "prompt_len": 67,
+      "text_sha256": "9f6525a2c1274171fe3ca38af9897ee5de0ac009dddf6dccd5b911ed5c9e3552",
+      "expected": "42",
+      "answer": "42",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "95cffc3d2c2edd278ad743749463742e2e951903c6acd4e23aa5d74aa1ae4b2b",
+      "prompt_len": 43,
+      "text_sha256": "38d3fd9f3041cadef13717773d9c34833b6714de7f05630eaeaf4cc576f84534",
+      "expected": "oyw",
+      "answer": "oney",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "f1d6a30a82448570c8e52f920710e4a105d85aa11f8c7b24af1b722378d01a7a",
+      "prompt_len": 66,
+      "text_sha256": "dcc8195d2b5eb6da4ef37cc9441b05b5d1c251e4e7125556c21bf41a90c9ff4c",
+      "expected": "33",
+      "answer": "45",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "7dfe33558b3c3041cc2bfcfab908d2232ac9dac58978f1205a23c43f2591c9e3",
+      "prompt_len": 44,
+      "text_sha256": "a4933c39c73e676241f1e8425a0219557c7904086c73ec8736dd72ff01c3781b",
+      "expected": "nyes",
+      "answer": "neyd",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "443f07ddf8684c86ba7d4cebeb714daaa78a335664bf86a370e84839a38d6f9a",
+      "prompt_len": 67,
+      "text_sha256": "1a9bdea265fdf7baa27ac37735eab4b7e223e95ea9d7b75733a8637ff90800f9",
+      "expected": "18",
+      "answer": "3",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "3f9c10c9ff56504baf58fa3b352ba9b094dd91ba0b3ec97e56593f8fbb667be4",
+      "prompt_len": 44,
+      "text_sha256": "0294108735a1acdc4e7a3fd77f4bfe9dfd9cfad55f8cf442bff2365c846accea",
+      "expected": "eet",
+      "answer": "nestr",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "6cf3e3f29599e7c1f3c2902f1fc1ecb490aaa1b028b292b692745b493c77b8ed",
+      "prompt_len": 66,
+      "text_sha256": "dc16757bb4142095f5771c177785f27ebe8a204e56706bc033222e5247f7a2a4",
+      "expected": "23",
+      "answer": "4",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "3d0a8d16750915c8d73eb0b0049fc2ffdd86bfb4b4af3ec46b43efbcf0b1cf5b",
+      "prompt_len": 44,
+      "text_sha256": "f4c7a4de50048963f1de5da1c95af1eef8cb7acac413b6f9402d0d3e343463ae",
+      "expected": "yesr",
+      "answer": "eystraw",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "822024a9653f695c5a79615145fe89da2822385466254c3857250c58454abad2",
+      "prompt_len": 67,
+      "text_sha256": "065b3aaa65e17a2353be2185aedd27785167bf1f2a3319697859423d5afdba3b",
+      "expected": "33",
+      "answer": "10",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "c065575cff4d472bbf11eceda3fb5d9032faceb6e7d0f634947bb2d539c03901",
+      "prompt_len": 44,
+      "text_sha256": "9f560ea8849b943f8897cabe17a645a3f30ec2360c61751d8e342efc8a8a4b52",
+      "expected": "dsa",
+      "answer": "e",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "c50851de981991eb04057f5558071fbbf166f144d3e2059130b11d74360c5c5a",
+      "prompt_len": 67,
+      "text_sha256": "7245a7edf98197bdc87e606f1425c720801042c024794c3b1ba4092a278422db",
+      "expected": "30",
+      "answer": "70",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "1389d26874802f49b923e1f3e38a74d660e1b58699d817fe71845b9e58f3a6e9",
+      "prompt_len": 44,
+      "text_sha256": "e70144f6b61590c7caa10285c00fbf47bb083c90f3d5806024f22c4cd52d3855",
+      "expected": "esrw",
+      "answer": "nestr",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "659f4c7e99e79196f35a461c84472f65f6eeb1bdff46be0751ef88e32eac539d",
+      "prompt_len": 65,
+      "text_sha256": "ea9fe24844bd2ac432d1464cf701043e820ffd17110e9a4333a903e061a10f03",
+      "expected": "23",
+      "answer": "32",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "python",
+      "prompt_hash": "48b7bc9e0427a99fcd2f4c5a66adecb7f3872c9f8ba29ce69621748e1ed69d1d",
+      "prompt_len": 44,
+      "text_sha256": "b6405600bf22475cb0c2172adefdc1c90cb201e7035fe9f1843beaf628bcacff",
+      "expected": "wrb",
+      "answer": "hne",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "8cb7df7823906a1d682325b7e40875c2dba56852e76618486f75233b6abff490",
+      "prompt_len": 56,
+      "text_sha256": "628d6e569956478dddd22feb250a809f4c5f16cea115ac4ca3a84a33ae66b5fb",
+      "expected": "48,37,26,17,15,6,4",
+      "answer": "48,37,26,17,15,6,4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "c7f1f1a7afd0c73bd874d3d5141d6affbe0ef095968cd51d309330221cc5a260",
+      "prompt_len": 80,
+      "text_sha256": "fbc87aaca022caa60d466218f75274a659b19db1193e8231a15527c5fa85a790",
+      "expected": "JQ-0023",
+      "answer": "JQ-0023",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "09a777ce4f47ad1095402a1e6b744209b17dae4138636d2e0bf885e39df01bc1",
+      "prompt_len": 57,
+      "text_sha256": "153ef2a05c1b0bbfc93e1b704bf918a02332b38c5a875b2219d0537b5952fa06",
+      "expected": "43,34,32,23,21,12,1",
+      "answer": "43,34,32,23,21,12,1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "623c23c6f0bdf8d0d14c0cee9dcc8f087ccb675b72186c1f59dd9aa1024e59d1",
+      "prompt_len": 80,
+      "text_sha256": "912f2504a462ed0aa080a86d6fecf7e039ef4bd99bdf023b566ea70336a75653",
+      "expected": "JQ-0206",
+      "answer": "JQ-0206",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "3a7a959de90c24d32d1d216b315dec023ab4de0c0ab5b0a04fcde3eee638680d",
+      "prompt_len": 57,
+      "text_sha256": "612832871600c8202630b9263ac49bc718f8ca12af23116e05aef9fe39a82c88",
+      "expected": "51,49,40,38,29,18,7",
+      "answer": "51,49,40,38,29,18,7",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "b23d7e3b6552d32fa3ff0d43f1826d95a56567fd5ab295e5d75c6b26ed1e886c",
+      "prompt_len": 80,
+      "text_sha256": "03ca113e39d3b9bb16a83943be6745c4a6bf1bcfdc35a314bee3d1d62cc30ca0",
+      "expected": "JQ-0389",
+      "answer": "JQ-0389",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "800d5af6c4fa96a6986778d02a9b49746e728681371e4a843dbc728479a8a0ef",
+      "prompt_len": 56,
+      "text_sha256": "f27278072e0fa78fad579047cea413b05a6efcfb4a9654e8f8312ef6ef8a7f41",
+      "expected": "46,35,24,15,13,4,2",
+      "answer": "46,35,24,15,13,4,2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "36c380f3403a5403fe4b8a2e1363c8f7d422b5f1bbb7d004cb8f30b14032fe7c",
+      "prompt_len": 80,
+      "text_sha256": "0b17def147035c16ab16868ff27b86a9760cca7dad01c23a45c1373dbb3cbc55",
+      "expected": "JQ-0572",
+      "answer": "JQ-0572",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "cf19239acf86855056d1ea1a700c87165ba0e9a7ae95e0b0bef1d38a97c3365a",
+      "prompt_len": 58,
+      "text_sha256": "bd087aee77600ea0df8d80bc080b7a6607ef3f78c69a76d904d8d0a87ebb0b8a",
+      "expected": "52,41,32,30,21,19,10",
+      "answer": "52,41,32,30,21,19,10",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "c988c8d142b7b14811f463ef7b057394ca04e27fb5c6bed972f034b5801ed530",
+      "prompt_len": 80,
+      "text_sha256": "a170beb45ec20bd339c7640b375c6738f6b7d53ae037a63471481d60f1c2580b",
+      "expected": "JQ-0755",
+      "answer": "JQ-0755",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "3fd7dbd44eea8d29ca7dbcec29142b7d26e929b6bcc92e08f989dc6639dbab27",
+      "prompt_len": 57,
+      "text_sha256": "df6bfb39465b2c924274e2c990256285575238633f532f2b364cf71bac6217cb",
+      "expected": "49,47,38,36,27,16,5",
+      "answer": "49,47,38,36,27,16,5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "0c3bb36d01c57799c6aaf94a2d43bbf6166ed406e3699dd4f9aab8f3992fbb05",
+      "prompt_len": 80,
+      "text_sha256": "0261c19919bd79fdced20bcac5f148132c675c3639f058f62ae27fc1da3283d9",
+      "expected": "JQ-0938",
+      "answer": "JQ-0938",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "9387b0688d74abc97e6e28cdb66ca6f83830c5dc4b4bed70d3517c55dcd3d153",
+      "prompt_len": 56,
+      "text_sha256": "467ec99afa7dbfd52188cafcc8b352c11b2d81ea7f592a664290104094a34f7e",
+      "expected": "44,33,22,13,11,2,0",
+      "answer": "44,33,22,13,11,2,0",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "c8beb7ee327861b0036f216a46c5d80069df2c45c19112d6255ed7e10e4743e7",
+      "prompt_len": 80,
+      "text_sha256": "22de9c4ad96e475c4c638427211c92daa984a036291b5796876c7108dda42a1f",
+      "expected": "JQ-1121",
+      "answer": "JQ-1121",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "8d7a25d36c9ff001368a73bb63e09844638e0cad54b72c4af8384373c5730e96",
+      "prompt_len": 57,
+      "text_sha256": "522ef53ea1cf3558edff53e34736192a1e768f63d17187758a6b1c1532711bf0",
+      "expected": "50,39,30,28,19,17,8",
+      "answer": "50,39,30,28,19,17,8",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "format",
+      "prompt_hash": "6a55f42f098200eb1ebd599f205aec6335da8d2134fae80857e46ae71574e117",
+      "prompt_len": 80,
+      "text_sha256": "4a1044c25b4f5e61c51b85a3281bf1026d585561cbfbe44ac68378dea6d9aacf",
+      "expected": "JQ-1304",
+      "answer": "JQ-1304",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "b7dc236ff50ddd7af6d2df75eb9bb49c25bb6bbfe807d61fe1eeb0d84138ef41",
+      "prompt_len": 517,
+      "text_sha256": "0b65d8125e3812613ac215cbb7b645c03be32f7beaa8148b9245a637031b0289",
+      "expected": "K0001",
+      "answer": "K0001",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "b91117a253a188403d752e57c31400171f2c227300abb2452898c8b27d953c97",
+      "prompt_len": 517,
+      "text_sha256": "07976cc9842cc91f88bd4c4ade7eeb2a1a97124bc5c0a1b4dd791a8aeed80053",
+      "expected": "K3059",
+      "answer": "K3059",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "7404c1391869bc80fd4dff04dd055adb98334a10343abb489a780c77364ed659",
+      "prompt_len": 517,
+      "text_sha256": "5bd97166fe549a56dfda8fd9a5aa10862f8bc2d324c789c86e83ce23e8781965",
+      "expected": "K6117",
+      "answer": "K6117",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "9c851b64631bacbe414c5b7a46e3ca84eb6e28603a5509cd0765a4e2ca19a876",
+      "prompt_len": 517,
+      "text_sha256": "28abfaf28f9caa7d60bc6f50a5987581e923c037ca0333d6f616bfdc7d5020d5",
+      "expected": "K5244",
+      "answer": "K5244",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "79ca5c3fc51b9c1f073c42368323585ec48228e2914c101e3b86928ea67e8452",
+      "prompt_len": 877,
+      "text_sha256": "de1f93d29d6bc0bf9137f7456f9ddcaa467f7dac06f8149e1610a4999cf173c9",
+      "expected": "K0174",
+      "answer": "K0174",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "f4dec97c282bd47a37ddd5f8d2a1933b20db38f4a4a416e359583045c728b34f",
+      "prompt_len": 877,
+      "text_sha256": "9d4f1e281d3cabd93b7131783d852ba75a0e30c66379b0e1b897262adcb183a4",
+      "expected": "K0539",
+      "answer": "K0539",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "c0ad5fdfde060fef35bf3e5eb5c53848f036f988a58f76f883aa0d37450ec1d4",
+      "prompt_len": 877,
+      "text_sha256": "7e69356d50ea0cba4022ff22e199f1b36c4eb0684a9c6cb5016e9e3b3b50eae4",
+      "expected": "K0904",
+      "answer": "K0904",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "4036bf238fc10c4a2fb67289bed7dc8a16c0cda5d722386345c11fd3ed8b6e27",
+      "prompt_len": 877,
+      "text_sha256": "be1d58d520bd107bb8d8ee4932bc493581624bff6e4d3bee655febe93e7ffcf7",
+      "expected": "K7311",
+      "answer": "K7311",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "4b8daa43b3cdbd2c82031da19f9fafe19705dec4348dfc2ad34cffd25df631be",
+      "prompt_len": 1237,
+      "text_sha256": "6dcf071f42dd001cae1b7100019ebddc28484c570da72df82e649a1a651e741e",
+      "expected": "K0347",
+      "answer": "K0347",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "f2463ba149eeb58d4b8b5d9db8ab3b8ba0582026867c43cc0569a36a69014e0c",
+      "prompt_len": 1237,
+      "text_sha256": "922a8f9bb6167e1a8e7734aa8cdaa106bce4e028a14494f4fffc6c37d2c3416e",
+      "expected": "K7992",
+      "answer": "K7992",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "66e993b047d681941975978de517f189ef164b7029cf2019c116a80699f7ee9b",
+      "prompt_len": 1237,
+      "text_sha256": "b47f737c07d6d439a26aeeaa4637e1537c770a32075dbcda1195518217683b07",
+      "expected": "K5664",
+      "answer": "K5664",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "b6adc0182024543536c53981d4cc4f3118943d166e435dabffa82dfa3e1cb8da",
+      "prompt_len": 1237,
+      "text_sha256": "f3fe1788874b1a64c017b5bb4ba60472cff69acc10667e3a0a6a59dfa35b4ce8",
+      "expected": "K9378",
+      "answer": "K9378",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "bae998cdbba2477768d7eb9d7e29b16d10b2c25cbdc3baa3aa2565772cc1157d",
+      "prompt_len": 1517,
+      "text_sha256": "e3f44d5933257f72c64c634634ea7189c0436441e25d099476ed5228347e3826",
+      "expected": "K0520",
+      "answer": "K0520",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "a9d84405a71820c4453d1f60a95f0de8807a432b974905f2a7d519d1eb68825e",
+      "prompt_len": 1517,
+      "text_sha256": "a12a6312dc39aaa2e5606a0028cbdc548513f4764c7f5f66f71affbf984b7f07",
+      "expected": "K3652",
+      "answer": "K3652",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "019f59486945553a9e8de95053bb73441da5a28f41e9a04861bcedc8a6cd7308",
+      "prompt_len": 1517,
+      "text_sha256": "27afee05dd4bcce25b4a0cd9de64d5be7c78e665af6f6d8cb6504a069f7449e2",
+      "expected": "K6784",
+      "answer": "K6784",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "category": "retrieval",
+      "prompt_hash": "fb0b8d9ec655f8517a1fc0a462ce7171f03372dcba027362d088c06c617f05b1",
+      "prompt_len": 1517,
+      "text_sha256": "8036808531ed9a57a74f793f8f2666d87c3e98144e9a4a51711a9db7ef904616",
+      "expected": "K9916",
+      "answer": "K9916",
+      "correct": true,
+      "finish_reason": "stop"
+    }
+  ]
+}
