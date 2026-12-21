@@ -60,7 +60,12 @@ def classify(step, mode):
     # Output and down share a 5120-block launch in the hand version. Use the
     # layer order and check ALL grid sizes to avoid counting these twice.
     counts = Counter(e["name"] for e in step)
-    assert counts[POST] == counts[NEXT] == 64 and counts[GATE] == 48
+    # Inductor appends names of adjacent operators to its own kernels.
+    # Canonicalize only these suffixes. Count GEMV below by exact _mv.
+    names = Counter(e["name"].replace("_striped_mv_view_", "_").replace("_striped_mv_", "_")
+                    for e in step)
+    assert names[POST] == names[NEXT] == names["triton_poi_fused_mul_silu_slice_2"] == 64
+    assert names[GATE] == 48
     assert not any(counts[n] for n in ("_residual_rms", "_gate_rms", "_swiglu"))
     assert sum("FlashAttnFwd" in e["name"] for e in step) == 32
     assert not any("kernel_unified_attention" in e["name"] for e in step)

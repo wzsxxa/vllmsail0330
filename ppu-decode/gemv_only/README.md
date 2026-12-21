@@ -1,5 +1,7 @@
 # 单独替换 Qwen3.8-27B 的 BF16 GEMV
 
+[实测结果、逐题记录和 trace](results/fa1/README.md) 可在本目录用 `python report.py fa1` 离线复核。
+
 只复测历史实验中 [208 次投影替换](../round3/README.md#自写投影叠加效果) 这一步。两组均为 ZW810E 单卡、TP=1、单请求、BF16、图执行、FlashAttention 3、关闭前缀缓存。不启用 MTP 或量化，保留原始 RMSNorm、GDN 递推、卷积和 SwiGLU。两组使用同一套采集逻辑，端到端测速期间不开 profiler。
 
 ## 为什么可以固定形状
