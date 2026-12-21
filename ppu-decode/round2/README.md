@@ -30,7 +30,7 @@
 
 ## 实现
 
-1. triton 只添加 `--attention-backend TRITON_ATTN`。pack 在此基础上复用 [上一轮代码](../ops_worker.py)，把 48 层的 QKVZ 和 BA 投影拼接。当前只支持固定权重。
+1. triton 只添加 `--attention-backend TRITON_ATTN`。pack 在此基础上复用 [独立的 GDN 投影合并实现](../gdn_pack/worker.py)，把 48 层的 QKVZ 和 BA 投影拼接。当前只支持固定权重。
 2. lean 将 BA 的连续化推迟到 GDN 内部，单行直接使用视图。把输出缓冲区初始化合入 [四点因果卷积](conv.py)，并复用 [PLA 索引缓存](../../ppu-arange/cache_worker.py)。每个槽位保留原有清零语义，其他路径在调用原实现前清零。prefill 和回退路径均不依赖未初始化内存。leanpack 同时合并投影。leanfa 保留默认 FlashAttention。
 3. static 添加 `--compilation-config '{"compile_sizes":[1]}'`。当前版本单 token M-RoPE 视图首维步幅 2049 与编译图要求的 1 冲突，[专用 Worker](static_worker.py) 保留一个固定地址的连续缓冲区。默认特化将主干 GEMV 改写成 Triton 归约，虽减少 kernel，耗时却上升。staticmm 关闭坐标下降调优和最大自动调优，trace 确认每步保留 305 个厂商 GEMV。
 4. [注意力扫描](sweep.py) 使用随机 BF16、页长 784、打乱页表，扫描 144 组分段数、tile、主 kernel 和归并 kernel 的 warp 数。每个 rows 值分别为微秒和相对 FP32 的 L2 误差。前 5 个短上下文的平均最佳值与原生仅相差约 0.16 µs/层，未部署该参数。卷积微测覆盖两种存储布局、空槽、连续状态更新与 32 组 launch 参数。归一化微测对比 FP32 表达式，记录转回 BF16 后不同的元素数。

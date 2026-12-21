@@ -1,26 +1,9 @@
 """Process-local experiment for TP1 BF16 Qwen3.8-27B, static weights only."""
-import inspect
 import os
-import textwrap
 
 import torch
+from gdn_pack.worker import install_packed_forward as pack, pack_model_weights
 from window_worker import WindowWorker
-
-
-def pack(cls):
-    old = cls.forward_cuda
-    code = textwrap.dedent(inspect.getsource(old))
-    pattern = """    mixed_qkvz, _ = self.in_proj_qkvz(hidden_states)
-    ba, _ = self.in_proj_ba(hidden_states)"""
-    if code.count(pattern) != 1:
-        raise RuntimeError("Unexpected GDN implementation")
-    replacement = """    packed = torch.nn.functional.linear(hidden_states, self.packed_weight)
-    mixed_qkvz, ba = packed.split([16384, 96], dim=-1)
-    mixed_qkvz = mixed_qkvz.contiguous()
-    ba = ba.contiguous()"""
-    scope = dict(old.__globals__)
-    exec(code.replace(pattern, replacement), scope)
-    cls.forward_cuda = scope["forward_cuda"]
 
 
 class OpsWorker(WindowWorker):
@@ -41,17 +24,7 @@ class OpsWorker(WindowWorker):
     def load_model(self, **kwargs):
         result = super().load_model(**kwargs)
         if self.mode == "pack":
-            layers = [m for m in self.get_model().modules() if isinstance(m, self.gdn_type)]
-            assert len(layers) == 48, len(layers)
-            for m in layers:
-                q, b = m.in_proj_qkvz, m.in_proj_ba
-                assert q.bias is b.bias is None and m.tp_size == 1
-                assert q.weight.dtype == b.weight.dtype == torch.bfloat16
-                assert q.weight.shape == (16384,5120) and b.weight.shape == (96,5120)
-                w = torch.cat([q.weight, b.weight])
-                m.register_buffer("packed_weight", w, persistent=False)
-                q.weight.data, b.weight.data = w.split([16384,96])
-            print("Packed 48 GDN projections", flush=True)
+            pack_model_weights(self.get_model(), self.gdn_type)
         return result
 
 

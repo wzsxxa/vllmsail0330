@@ -4,6 +4,10 @@
 
 环境为 ZW810E、vLLM 0.33.0 / SAIL 0.33.0 PPU 2.2.1，Torch 2.13.0 / Triton 3.7.0 PPU 2.2.0。BF16，TP=1，图执行，关闭前缀缓存，不启用 MTP 或量化。每个服务只用一张卡。不同卡的结果分开比较。
 
+## 单项实验
+
+- [合并 GDN 的 QKVZ 和 BA 输入投影](gdn_pack/) 包含独立的 Worker、启动命令和原始对照记录。
+
 ## 最新实验入口
 
 [第二轮](round2/README.md) 使用真实提示词、短题、固定历史重放和 1024 token 长请求。[第三轮](round3/README.md) 包含自写 BF16 投影、SwiGLU 和实机 trace。下方保留第一轮合成输入实验。
