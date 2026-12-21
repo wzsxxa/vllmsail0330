@@ -2,6 +2,8 @@
 
 直接看 [worker.py](worker.py)。这个实验只改 48 个 GDN 层的输入投影，沿用原来的卷积、递推计算和输出投影。
 
+最新的 [FlashAttention 3 同卡对照与 GSM8K 前 100 题结果](results/fa1/README.md) 已单独整理。离线复核可在本目录运行 `python report.py fa1`。
+
 ## 按执行顺序读代码
 
 1. **初始化设备**。 `GdnPackWorker.init_device()` 调用 `install_packed_forward()`，把容器中 `QwenGatedDeltaNetAttention.forward_cuda` 的两行替换掉。文件里的 `before` 和 `after` 可直接对照。替换仅在当前进程生效。

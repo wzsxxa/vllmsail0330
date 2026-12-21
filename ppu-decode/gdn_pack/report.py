@@ -1,8 +1,10 @@
 """Export local measurements or verify the compact results without a PPU."""
 import argparse
+import gzip
 import json
 from pathlib import Path
 import re
+from statistics import mean
 import sys
 
 import gsm8k
@@ -33,6 +35,23 @@ def export(tag):
             print(json.dumps(row), file=out)
 
 
+def projection_us(tag):
+    """Identify just the two input GEMVs by the observed ZW810E launch grids."""
+    with gzip.open(verify.ROOT / f"{tag}.trace.json.gz") as f:
+        events = json.load(f)["traceEvents"]
+    starts = sorted(e["ts"] for e in events if e["cat"] == "gpu_user_annotation")
+    kernels = sorted((e for e in events if e["cat"] == "kernel" and collect.pick(e["name"]) == "gemv"),
+                     key=lambda e: e["ts"])
+    pattern = [8240] if tag.startswith("pack-") else [8192, 96]
+    per_step = []
+    for start, end in zip(starts, starts[1:] + [float("inf")]):
+        projections = [k for k in kernels if start - .01 <= k["ts"] < end - .01
+                       and k["args"]["grid"][0] in (8192, 96, 8240)]
+        assert [k["args"]["grid"][0] for k in projections] == pattern * 48
+        per_step.append(sum(k["dur"] for k in projections))
+    return mean(per_step)
+
+
 def check(tag):
     d = verify.load(tag)
     for step in d["trace"]:
@@ -41,6 +60,7 @@ def check(tag):
         assert counts["gemv"] == (257 if tag.startswith("pack-") else 305)
     assert d["replay"]["n"] == 477
     collect.brief(d)
+    print("Mean GDN input projection us/step", round(projection_us(tag), 3))
     rows = read_rows(verify.ROOT / f"{tag}.gsm8k.jsonl")
     assert len(rows) == 100
     for i, row in enumerate(rows, 1):
