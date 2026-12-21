@@ -20,11 +20,12 @@ NEXT = "triton_red_fused__to_copy_add_fused_add_rms_norm_3"
 GATE = "triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_silu_0"
 
 
-def export(src, out, mode):
+def export(src, out, mode, *, batched=False):
     log = (src / "server.log").read_text()
     assert "Using AttentionBackendEnum.FLASH_ATTN backend." in log
     assert "Using FlashAttention version 3" in log
-    assert ("Installed GEMV only (mv)" in log) == (mode == "gemv")
+    marker = "Installed multi-row projection kernels" if batched else "Installed GEMV only (mv)"
+    assert (marker in log) == (mode == "gemv")
     assert "Packed 48 GDN projections" not in log
     timing = []
     for i in range(8):
@@ -34,7 +35,7 @@ def export(src, out, mode):
         row["elapsed_ms"] = times[-1] - times[0]
         timing.append(row)
     rows = [json.loads(l) for l in (src / "gsm8k.jsonl").read_text().splitlines()]
-    gsm8k.TEST = LOCAL / "test.jsonl"
+    gsm8k.TEST = src.parent / "test.jsonl"
     for row, (i, _, gold) in zip(rows, islice(gsm8k.dataset(), 20), strict=True):
         assert row["id"] == i and row["gold"] == gold
         assert gsm8k.extract(row.pop("text")) == row["prediction"]
@@ -42,11 +43,15 @@ def export(src, out, mode):
                 speed=timing, gsm8k=rows)
     (out / (mode + ".json")).write_text(json.dumps(data, indent=2) + "\n")
 
-    path, = (src / "sample").glob("decode_128_131*.gz")
+    if batched:
+        assert json.loads((src / "batch1.json").read_text()) == [[1]] * 4
+        path = src / "batch1.json.gz"
+    else:
+        path, = (src / "sample").glob("decode_128_131*.gz")
     with gzip.open(path) as f:
         events = json.load(f)["traceEvents"]
     ops = [e for e in events if e.get("cat") == "kernel" or
-           (e.get("cat") == "gpu_user_annotation" and e["name"].endswith("_forward"))]
+           (e.get("cat") == "gpu_user_annotation" and (e["name"].startswith("decode_1_") if batched else e["name"].endswith("_forward")))]
     start = min(e["ts"] for e in ops)
     keep = ("grid", "block", "registers per thread")
     slim = [dict(name=e["name"], cat=e["cat"], ph="X", pid=0, tid=e["tid"],
@@ -56,22 +61,24 @@ def export(src, out, mode):
         gzip.compress(json.dumps({"traceEvents": slim}).encode(), mtime=0))
 
 
-def classify(step, mode):
+def classify(step, mode, *, batched=False):
     # Output and down share a 5120-block launch in the hand version. Use the
     # layer order and check ALL grid sizes to avoid counting these twice.
+    mv = "_rows_mv" if batched else "_mv"
+    tag = "project_rows" if batched else "striped_mv"
     counts = Counter(e["name"] for e in step)
     # Inductor appends names of adjacent operators to its own kernels.
-    # Canonicalize only these suffixes. Count GEMV below by exact _mv.
-    names = Counter(e["name"].replace("_striped_mv_view_", "_").replace("_striped_mv_", "_")
+    # Canonicalize only these suffixes. Count GEMV below by exact kernel name.
+    names = Counter(e["name"].replace(f"_{tag}_view_", "_").replace(f"_{tag}_", "_")
                     for e in step)
     assert names[POST] == names[NEXT] == names["triton_poi_fused_mul_silu_slice_2"] == 64
     assert names[GATE] == 48
     assert not any(counts[n] for n in ("_residual_rms", "_gate_rms", "_swiglu"))
     assert sum("FlashAttnFwd" in e["name"] for e in step) == 32
     assert not any("kernel_unified_attention" in e["name"] for e in step)
-    ops = [e for e in step if "gemvt_op" in e["name"] or e["name"] == "_mv"]
+    ops = [e for e in step if "gemvt_op" in e["name"] or e["name"] == mv]
     assert len(ops) == 305
-    assert counts["_mv"] == (208 if mode == "gemv" else 0)
+    assert counts[mv] == (208 if mode == "gemv" else 0)
     events = iter(ops)
     elapsed = Counter()
 
@@ -79,7 +86,7 @@ def classify(step, mode):
         op = next(events)
         hand = mode == "gemv" and name in PROJECTIONS
         grid = PROJECTIONS[name][0] if hand else vendor_grid
-        assert (op["name"] == "_mv") == hand, (name, op["name"])
+        assert (op["name"] == mv) == hand, (name, op["name"])
         assert op["args"]["grid"][0] == grid, (name, op["args"])
         elapsed[name] += op["dur"]
 
@@ -99,23 +106,25 @@ def classify(step, mode):
     return elapsed
 
 
-def trace(out, mode):
+def trace(out, mode, *, batched=False):
     with gzip.open(out / (mode + ".trace.json.gz")) as f:
         events = json.load(f)["traceEvents"]
     spans = sorted((e["ts"], e["name"]) for e in events if e["cat"] == "gpu_user_annotation")
-    assert [n for _, n in spans] == [f"step_{i}_forward" for i in range(128, 132)]
+    expected = ([f"decode_1_{i}" for i in range(12, 16)] if batched else
+                [f"step_{i}_forward" for i in range(128, 132)])
+    assert [n for _, n in spans] == expected
     starts = [t for t, _ in spans]
     stats = []
     for begin, end in zip(starts, starts[1:] + [float("inf")]):
         step = sorted((e for e in events if e["cat"] == "kernel" and begin-.01 <= e["ts"] < end-.01),
                       key=lambda e: e["ts"])
-        stats.append(classify(step, mode))
+        stats.append(classify(step, mode, batched=batched))
     result = {k: mean(row[k] for row in stats) for k in stats[0]}
     print(mode, "per step (timings in us)", result)
     return result
 
 
-def check(out, mode):
+def check(out, mode, *, batched=False):
     data = json.loads((out / (mode + ".json")).read_text())
     assert data["mode"] == mode and data["backend"] == "FLASH_ATTN"
     assert len(data["speed"]) == 8
@@ -127,7 +136,7 @@ def check(out, mode):
     for i, row in enumerate(rows, 1):
         assert i == row["id"] and row["correct"] == gsm8k.matches(row["prediction"], row["gold"])
         assert row["finish"] in ("stop", "length") and 0 < row["tokens"] <= gsm8k.LIMIT
-    trace(out, mode)
+    trace(out, mode, batched=batched)
     print(mode, "GSM8K", sum(r["correct"] for r in rows), "/20",
           "wrong", [r["id"] for r in rows if not r["correct"]],
           "unparsed", [r["id"] for r in rows if r["prediction"] is None],
@@ -159,6 +168,10 @@ def report(run, publish):
             values = row["samples_us"][method]
             assert len(values) == 14 and min(values) > 0 and median(values) == row["median_us"][method]
         print(key, row["median_us"], quality["native_vs_hand"])
+    compare(a, b)
+
+
+def compare(a, b):
     pairs = list(zip(a["speed"], b["speed"], strict=True))
     assert all(x["prompt_hash"] == y["prompt_hash"] for x, y in pairs)
     u, v = (median(r["tps"] for r in d["speed"]) for d in (a, b))
