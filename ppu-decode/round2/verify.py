@@ -40,9 +40,13 @@ def load(tag):
         mode = tag.split("-")[0]
         if "pack" in mode:
             # Count one fused SwiGLU per replaced gate projection.
-            assert sum(r["counts"].get(name,0) for name in ("gemv","mv","swiglu")) == 257
+            assert sum(r["counts"].get(name,0) for name in ("gemv","mv","tile_mv","stride","swiglu")) == 257
         if "norm" in mode:
             assert r["counts"]["residual_rms"] == 128 and r["counts"]["gate_rms"] == 48
+        if "paired" in mode:
+            assert r["counts"]["residual_rms"] == 128
+        if "regate" in mode:
+            assert r["counts"]["gate_rms"] == 48
         if "view" in mode:
             assert "pack_copy" not in r["counts"]
         if "glu" in mode:
@@ -51,6 +55,12 @@ def load(tag):
             expected = 144 if "glu" in mode else 208
             expected += 48 if "wide" in mode else 0
             expected += 1 if "head" in mode else 0
+            if "tile" in mode:
+                down = 64 if "order" in mode else 0
+                tiled = 64 if "down" in mode else 128
+                assert r["counts"].get("stride",0) == down
+                assert r["counts"].get("tile_mv",0) == tiled-down
+                expected -= tiled
             assert r["counts"]["mv"] == expected
     return d
 

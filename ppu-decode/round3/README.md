@@ -58,3 +58,32 @@ python verify.py base-mytest leanpacknorm-mytest leanpacknormglu-mytest
 cd ../round2
 python3 verify.py base-j leanpacknormmv-m leanpacknormglumv-m leanpackviewnormglumvfixed-v
 ```
+
+## 把矩阵向量乘法扩展到全部投影
+
+2 号卡对照，顺序为下表 2–5 行，然后运行第 1 行。每个模式独立重启，8 个提示各生成 256 token。每组 8 次都快于同卡原版，短题 13/16，8 条自由回答均与原版有差异。
+
+|模式|tok/s|相对 base-w|每步 kernel|固定历史下的首选一致数|
+|---|---:|---:|---:|---:|
+|base-w|38.367|对照|900|477/477|
+|leanpackviewnormglumvfixed-w|40.482|+5.51%|629|474/477|
+|leanpackviewnormglumvwidefixed-w|40.601|+5.82%|629|473/477|
+|leanpackviewnormglumvwideheadfixed-w|40.662|+5.98%|629|473/477|
+|leanpackviewnormglumvwidehead-w|40.652|+5.95%|628|473/477|
+
+wide 用自写 GEMV 计算拼接后的 48 个 GDN 投影。head 加入整个 248320 行的输出词表投影。最后两组在 trace 中每步有 193 个 _mv 和 64 个 _swiglu，没有剩余厂商 GEMV。head 单独的速度变化为 +0.15%，6/8 次更快。最后两组仅差单 token 编译特化，速度差距很小。输入合并和全词表投影都保留了原始权重和完整输出维度。
+
+```bash
+cd ../round2
+python3 verify.py base-w leanpackviewnormglumvfixed-w leanpackviewnormglumvwidefixed-w leanpackviewnormglumvwideheadfixed-w leanpackviewnormglumvwidehead-w
+```
+
+## 更大分块和读取顺序
+
+在第三轮目录中设置 MODEL 和 CUDA_VISIBLE_DEVICES，以下脚本可分别单独运行。结果文件在 [results](results) 中，按脚本名对应，retest_tiles 对应 retest，pla_scan 对应 pla。微测用来筛选参数，最终以无 profiler 的服务端到端结果为准。
+
+- [tiles.py](tiles.py) 扫描 1024–8192 列，对非整除的尾块加掩码。共 309 条记录。[retest_tiles.py](retest_tiles.py) 按投影类型抽取真实权重，采用独立随机输入。每项候选前后插入上一个版本，顺序正反交替，取 3 轮。以相邻两次对照的平均耗时除以候选耗时再减一。
+- 真实权重单算子测试中，下投影的 8192 列、32 warp、256 组交错读取快 2.43%，输出投影 2048 列、16 warp 顺序读取快 2.16%。在完整服务中同时启用这两项的 tile 版本在 3 号卡仅 40.615 tok/s，比该卡的较小分块组合还慢。不同 kernel 交替执行时测得耗时与单独重复同类算子不同。4 号卡结果为 40.140 tok/s。保留这些记录用于反例。
+- [stride.py](stride.py) 试验与行数互质的步长及多种交错读取顺序，每类前四名各复测 4 次。down 表示只把下投影换为大分块，order 表示同时将下投影访问行改为 (133 × 程序序号) mod 5120，并调整其他矩阵的交错顺序。读取顺序本身无须改变权重。
+- [layout.py](layout.py) 将 gate 和 up 权重按不同大小交错存储，6 种物理布局在复测中均无稳定收益，服务没有采用该布局。
+- [pla_scan.py](pla_scan.py) 探测当前 PLA 包实际编译的参数。只有 7 组可调用，使用相互独立的 48 个状态槽，另测空槽，记录 BF16 输出及 FP32 状态与默认路径的差别。该私有接口受安装包版本限制。

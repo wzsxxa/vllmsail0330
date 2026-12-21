@@ -2,7 +2,25 @@
 
 环境为 ZW810E、vLLM 0.33.0 / SAIL 0.33.0 PPU 2.2.1，Torch 2.13.0 / Triton 3.7.0 PPU 2.2.0。BF16，TP=1，图执行，关闭前缀缓存，不启用 MTP 或量化。每个服务只用一张卡。不同卡的结果分开比较。
 
-## 结果
+## 最新实验入口
+
+[第二轮](round2/README.md) 使用真实提示词、短题、固定历史重放和 1024 token 长请求。[第三轮](round3/README.md) 包含自写 BF16 投影、SwiGLU 和实机 trace。下方保留第一轮合成输入实验。
+
+单卡固定权重，限当前版本的 Qwen3.8-27B，模型配置中的架构名为 Qwen3_5ForConditionalGeneration。启动前选择空闲卡。默认只监听 127.0.0.1，API 模型名为 window-demo，最大上下文 2048，单请求，关闭前缀缓存。参数检查仅检查模型配置、权重分片文件和命令是否可用。每次启动一个服务，停止后即可切换。
+
+```bash
+export MODEL=/path/to/Qwen3.8-27B CUDA_VISIBLE_DEVICES=3 PORT=18603
+bash launch.sh fast --check
+bash launch.sh fast
+# 切换为保守版或原版
+# bash launch.sh conservative
+# bash launch.sh baseline
+```
+
+fast 会改变部分浮点计算的舍入顺序，长回答可能分叉。conservative 保留 FlashAttention 和全部厂商 GEMV，仅采用已在测试输入上核对过输出的 GDN 优化。启动入口跳过测试用的采集和强制重放逻辑。所有修改仅对当前进程生效，容器中的安装文件保持原状。
+
+## 第一轮合成输入
+
 
 |卡|实验|同卡原版 tok/s|实验 tok/s|中位数变化|完整序列一致|
 |---|---|---:|---:|---:|---:|
@@ -18,7 +36,7 @@
 
 3 号卡的 fresh 对照关闭 AOT 复用、单独编译原版，仍为 900 个 kernel。它的第 1、5 组与原版缓存不同，其中第 5 组与 Triton 复测完全一致。序列分叉不能单独归因于某个算子。0.245% 的速度变化也提示编译方式和轮次可能影响测量，2 号卡的合并投影收益不足以排除这些影响。
 
-## 首选复测方案
+## 第一轮复测方案
 
 沿用原版 vllm serve 参数，增加 `--attention-backend TRITON_ATTN`。仅切换全注意力后端，模型的 48 层 GDN 仍走 SAIL。移除参数即可回到默认后端。没有修改容器默认设置。
 

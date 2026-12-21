@@ -15,6 +15,17 @@ def install(mode):
         choices[(16480,5120)] = 32
     if "head" in mode:
         choices[(248320,5120)] = 128
+    tiles = {}
+    if "tile" in mode:
+        from tiles import launch
+        tiles[(5120,17408)] = ("mv",8192,32,256,1)
+        if "down" not in mode:
+            tiles[(5120,6144)] = ("mv",2048,16,0,1)
+        if "wide" in mode:
+            choices[(16480,5120)] = 103
+    if "order" in mode:
+        from stride import stride
+        choices.update({(14336,5120):64, (16480,5120):206, (248320,5120):160})
     original_embedding = UnquantizedEmbeddingMethod.apply
     original = UnquantizedLinearMethod.apply
     old_mlp = Qwen2MoeMLP.forward
@@ -25,7 +36,12 @@ def install(mode):
         if x.shape != (1,k) or not x.is_contiguous() or not w.is_contiguous():
             return torch.nn.functional.linear(x,w)
         y = x.new_empty((1,n))
-        candidate(x,w,y,("mv",1024,8,choices[(n,k)]))
+        if "order" in mode and (n,k) == (5120,17408):
+            stride(x,w,y,("mv",8192,32,133))
+        elif (n,k) in tiles:
+            launch(x,w,y,tiles[(n,k)])
+        else:
+            candidate(x,w,y,("mv",1024,8,choices[(n,k)]))
         return y
 
     @project.register_fake

@@ -17,7 +17,11 @@ def rewrite_once(code, old, new):
     return code.replace(old, new)
 
 
-def fuse_gdn(gdn, packed, keep_view=False, wide=False):
+def fuse_gdn(gdn, packed, keep_view=False, wide=False, tune_offsets=None):
+    if tune_offsets is not None:
+        from pla.decode.private import (
+            fused_sigmoid_gating_delta_rule_forward_k_last_packed_tunable as tuned,
+        )
     cls = gdn.QwenGatedDeltaNetAttention
     original = cls.forward_cuda
     src = dedent(inspect.getsource(original))
@@ -56,6 +60,10 @@ def fuse_gdn(gdn, packed, keep_view=False, wide=False):
         assert self.activation in ("silu","swish") and self.conv1d.bias is None
         idx = md.non_spec_state_indices_tensor[:1]
         conv_clear(mixed_qkv, conv_state, w, idx, core_attn_out)
+        if tune_offsets is not None and state.dtype == torch.float32 and idx.dtype == torch.int32:
+            tuned(mixed_qkv,a,b,self.A_log,self.dt_bias,1.,20.,self.head_k_dim**-0.5,
+                  state,idx,core_attn_out.unsqueeze(1),True,tune_offsets,False,32,4,4,1,False)
+            return
         gdn.fused_recurrent_gated_delta_rule_packed_decode(
             mixed_qkv=mixed_qkv, a=a, b=b, A_log=self.A_log, dt_bias=self.dt_bias,
             scale=self.head_k_dim**-0.5, initial_state=state, out=core_attn_out.unsqueeze(1),
@@ -75,12 +83,17 @@ class LabWorker(Diagnostics, OpsWorker):
         if "mv" in test or "glu" in test:
             from projections import install as install_projections
             install_projections(test)
-        if "norm" in test:
+        if "norm" in test or "paired" in test or "regate" in test:
             from norm import install as install_norm
-            install_norm()
+            if "paired" in test or "regate" in test:
+                install_norm("paired" in test, "regate" in test, match=True,
+                             gate_rows=1 if "single" in test else 4)
+            else:
+                install_norm(carry="carry" in test)
         if test.startswith("lean"):
             self.decode_torch = install(self.device)
-            fuse_gdn(gdn, self.mode == "pack", "view" in test, "wide" in test)
+            fuse_gdn(gdn, self.mode == "pack", "view" in test, "wide" in test,
+                     self.decode_torch.offsets if "pla" in test else None)
         elif test not in ("norm",):
             raise ValueError(test)
         return result

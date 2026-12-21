@@ -22,7 +22,7 @@ if [[ "$mode" == static* || "$mode" == *fixed ]]; then
 fi
 case "$mode" in
   base) backend=FLASH_ATTN ;;
-  leanfa) backend=FLASH_ATTN; worker=lab_worker.LabWorker ;;
+  leanfa*) backend=FLASH_ATTN; worker=lab_worker.LabWorker ;;
   triton|static|staticmm) ;;
   pack|staticpack) export TEST_OP=pack; worker=ops_worker.OpsWorker ;;
   *) worker=lab_worker.LabWorker ;;
@@ -38,7 +38,15 @@ case "$mode" in
   *fixed) worker=static_worker.SpecializedLabWorker ;;
   staticpack) worker=static_worker.StaticPackWorker ;;
 esac
-echo $$ >"$PPU_PROFILE_DIR/pid"
+if [[ "${SERVE_ONLY:-0}" == 1 ]]; then
+  case "$mode" in
+    base) worker=vllm.v1.worker.gpu_worker.Worker ;;
+    *fixed) worker=serve_worker.FixedServeWorker ;;
+    *) worker=serve_worker.ServeWorker ;;
+  esac
+else
+  echo $$ >"$PPU_PROFILE_DIR/pid"
+fi
 exec vllm serve "${MODEL:?path to Qwen3.8-27B}" \
   --host 127.0.0.1 --port "${PORT:-18603}" --worker-cls "$worker" \
   --served-model-name window-demo --max-num-seqs 1 --max-model-len 2048 \

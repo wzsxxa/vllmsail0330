@@ -95,3 +95,19 @@ export MODEL=/path/to/Qwen3.8-27B CUDA_VISIBLE_DEVICES=4 PORT=18604
 STRESS=1 bash run.sh base-retest leanfa-retest
 python3 check_stress.py --collect-device "$CUDA_VISIBLE_DEVICES" base-retest leanfa-retest
 ```
+
+## 新增 64 道独立短题
+
+[heldout.py](heldout.py) 生成 16 道算术、16 道 Python、16 道格式转换和 16 道检索题。目标用确定性代码生成，按去掉首尾空白的字符串精确匹配。最长检索输入 1517 token，上限 24 个生成 token，正常遇到 EOS 即停止。这套检查适合定位差异，各组有重复模板，不能用这个分数推断通用模型能力。
+
+4 号卡原版 base-q 和保守方案 leanfa-q 各 41/64，所有答案相同。leanpackviewnormglumvfixed-q 有一道 Python 题从 42 变成 48，得 40/64。另一种候选 leanpackviewnormglumvwideheadtilefixed-o 得 42/64，有两道答案变化。题目和参考答案在代码中，输出见 [逐题记录](results/heldout)。
+
+```bash
+python3 heldout.py base-q leanfa-q leanpackviewnormglumvfixed-q
+# 只测这 64 道题，使用新标签，在容器中执行
+export MODEL=/path/to/Qwen3.8-27B CUDA_VISIBLE_DEVICES=4 PORT=18604
+HELDOUT=only bash run.sh base-check leanfa-check
+python3 heldout.py base-check leanfa-check
+```
+
+将 HELDOUT 设为 1 可以在原有测速和诊断结束后复用同一个服务执行题目。这个脚本会把答案直接写到 results/heldout，禁止覆盖同名文件。
