@@ -1,0 +1,1481 @@
+{
+  "meta": {
+    "before": {
+      "index": "12",
+      "name": "PPU-ZW810E",
+      "pci.bus_id": "00000000:08:00.0",
+      "memory.used": "33",
+      "utilization.ppu": "0",
+      "temperature.ppu": "38",
+      "clocks.mem": "1800",
+      "clocks.cu": "1700",
+      "power.draw": "186.89"
+    },
+    "torch": "2.13.0",
+    "triton": "3.7.0",
+    "python": "3.12.3",
+    "sm_count": 64,
+    "seed": 4627,
+    "utc": "2026-12-21T08:20:01Z"
+  },
+  "bytes_per_graph": 51539607552,
+  "graphs_per_interval": 24,
+  "cases": [
+    {
+      "block": 65536,
+      "warps": 16,
+      "disasm": {
+        "warp_size": 32,
+        "loads_16B_per_lane": 16,
+        "isa": "0: 00 00 00 00 20 40 80 56      \tv.mov.alllane.b32\tvreg1, 0x0\n       8: 00 00 00 00 20 80 80 56      \tv.mov.alllane.b32\tvreg2, 0x0\n      10: 00 00 00 00 00 c9 c0 57      \tv.tid.init\tvreg3, sreg[36:37]\n      18: 00 00 00 10 80 89 00 13      \ts.cnvt.u64.u32\tsreg[2:3], sreg38\n      20: ff 0f 00 00 e0 c0 00 9a      \tv.and.b32\tvreg3, vreg3, 0xfff\n      28: 11 00 00 00 a0 80 80 29      \ts.shll.b64\tsreg[2:3], sreg[2:3], 0x11\n      30: 04 00 00 00 e0 00 81 a2      \tv.shll.b32\tvreg4, vreg3, 0x4\n      38: 00 00 00 01 80 81 40 21      \ts.add.i64\tsreg[2:3], sreg[6:7], sreg[2:3]\n      40: 00 20 01 00 21 01 42 9a      \tv.or.b32\tvreg8, vreg4.reuse, 0x12000\n      48: 00 60 01 00 21 41 42 9a      \tv.or.b32\tvreg9, vreg4.reuse, 0x16000\n      50: 00 a0 01 00 21 81 42 9a      \tv.or.b32\tvreg10, vreg4.reuse, 0x1a000\n      58: 00 e0 01 00 20 c1 42 9a      \tv.or.b32\tvreg11, vreg4, 0x1e000\n      60: 00 02 40 80 00 01 c0 6f      \tv.reg.dchk\tvreg0, !vreg4, vreg0, vreg0\n      68: 4a 00 04 00 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg3 * 0x10] @sreg[2:3]\n      70: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      78: 4a 00 04 84 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x840 + vreg3 * 0x10] @sreg[2:3]\n      80: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      88: 4a 00 04 88 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x880 + vreg3 * 0x10] @sreg[2:3]\n      90: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      98: 4a 00 04 8c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8c0 + vreg3 * 0x10] @sreg[2:3]\n      a0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      a8: 4a 00 04 90 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x900 + vreg3 * 0x10] @sreg[2:3]\n      b0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      b8: 4a 00 04 94 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x940 + vreg3 * 0x10] @sreg[2:3]\n      c0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      c8: 4a 00 04 98 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x980 + vreg3 * 0x10] @sreg[2:3]\n      d0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      d8: 4a 00 04 9c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x9c0 + vreg3 * 0x10] @sreg[2:3]\n      e0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      e8: 4a 00 04 a0 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0xa00 + vreg3 * 0x10] @sreg[2:3]\n      f0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      f8: 4a 40 00 00 20 02 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg8 * 0x1] @sreg[2:3]\n     100: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     108: 4a 00 04 a8 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0xa80 + vreg3 * 0x10] @sreg[2:3]\n     110: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     118: 4a 40 00 00 60 02 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg9 * 0x1] @sreg[2:3]\n     120: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     128: 4a 00 04 b0 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0xb00 + vreg3 * 0x10] @sreg[2:3]\n     130: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     138: 4a 40 00 00 a0 02 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg10 * 0x1] @sreg[2:3]\n     140: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     148: 4a 00 04 b8 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0xb80 + vreg3 * 0x10] @sreg[2:3]\n     150: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     158: 4a 40 00 00 e0 02 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg11 * 0x1] @sreg[2:3]\n     160: 00 00 00 00 00 00 80 7f      \tsimt.exit\n\n0000000000000168"
+      },
+      "times_ms": [
+        21.71984100341797,
+        21.70251719156901,
+        21.706019083658855,
+        21.70691680908203,
+        21.705810546875,
+        21.719622294108074,
+        21.70031229654948,
+        21.701309204101562,
+        21.716237386067707,
+        21.70215098063151,
+        21.718948364257812,
+        21.70098622639974,
+        21.69739532470703,
+        21.707356770833332
+      ],
+      "steady_gb_s": 2374.6615016390792,
+      "snapshots": [
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "40",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "281.34"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "41",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "324.46"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "41",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "350.67"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "41",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "367.45"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "377.68"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "383.91"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "387.38"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "390.85"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.10"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.49"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.36"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.24"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.60"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.50"
+        }
+      ]
+    },
+    {
+      "block": 32768,
+      "warps": 8,
+      "disasm": {
+        "warp_size": 32,
+        "loads_16B_per_lane": 16,
+        "isa": "0: 00 00 00 00 20 40 80 56      \tv.mov.alllane.b32\tvreg1, 0x0\n       8: 00 00 00 00 20 80 80 56      \tv.mov.alllane.b32\tvreg2, 0x0\n      10: 00 00 00 10 80 89 00 13      \ts.cnvt.u64.u32\tsreg[2:3], sreg38\n      18: 00 00 00 00 00 c9 c0 57      \tv.tid.init\tvreg3, sreg[36:37]\n      20: 10 00 00 00 a0 80 80 29      \ts.shll.b64\tsreg[2:3], sreg[2:3], 0x10\n      28: ff 0f 00 00 e0 c0 00 9a      \tv.and.b32\tvreg3, vreg3, 0xfff\n      30: 00 00 00 01 80 81 40 21      \ts.add.i64\tsreg[2:3], sreg[6:7], sreg[2:3]\n      38: 4a 00 04 00 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg3 * 0x10] @sreg[2:3]\n      40: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      48: 4a 00 04 82 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x820 + vreg3 * 0x10] @sreg[2:3]\n      50: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      58: 4a 00 04 84 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x840 + vreg3 * 0x10] @sreg[2:3]\n      60: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      68: 4a 00 04 86 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x860 + vreg3 * 0x10] @sreg[2:3]\n      70: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      78: 4a 00 04 88 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x880 + vreg3 * 0x10] @sreg[2:3]\n      80: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      88: 4a 00 04 8a e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8a0 + vreg3 * 0x10] @sreg[2:3]\n      90: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      98: 4a 00 04 8c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8c0 + vreg3 * 0x10] @sreg[2:3]\n      a0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      a8: 4a 00 04 8e e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8e0 + vreg3 * 0x10] @sreg[2:3]\n      b0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      b8: 4a 00 04 90 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x900 + vreg3 * 0x10] @sreg[2:3]\n      c0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      c8: 4a 00 04 92 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x920 + vreg3 * 0x10] @sreg[2:3]\n      d0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      d8: 4a 00 04 94 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x940 + vreg3 * 0x10] @sreg[2:3]\n      e0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      e8: 4a 00 04 96 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x960 + vreg3 * 0x10] @sreg[2:3]\n      f0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      f8: 4a 00 04 98 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x980 + vreg3 * 0x10] @sreg[2:3]\n     100: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     108: 4a 00 04 9a e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x9a0 + vreg3 * 0x10] @sreg[2:3]\n     110: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     118: 4a 00 04 9c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x9c0 + vreg3 * 0x10] @sreg[2:3]\n     120: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     128: 4a 00 04 9e e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x9e0 + vreg3 * 0x10] @sreg[2:3]\n     130: 00 00 00 00 00 00 80 7f      \tsimt.exit\n\n0000000000000138"
+      },
+      "times_ms": [
+        21.662574768066406,
+        21.68834177652995,
+        21.65892283121745,
+        21.6906000773112,
+        21.66046905517578,
+        21.667259216308594,
+        21.685523986816406,
+        21.655069986979168,
+        21.694595336914062,
+        21.661529541015625,
+        21.66978708902995,
+        21.680007934570312,
+        21.64569091796875,
+        21.6978022257487
+      ],
+      "steady_gb_s": 2378.5473144094276,
+      "snapshots": [
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.82"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.22"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.00"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.93"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.78"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.78"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.52"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.20"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.03"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.98"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.16"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.94"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.88"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "395.14"
+        }
+      ]
+    },
+    {
+      "block": 16384,
+      "warps": 4,
+      "disasm": {
+        "warp_size": 32,
+        "loads_16B_per_lane": 16,
+        "isa": "0: 00 00 00 00 20 40 80 56      \tv.mov.alllane.b32\tvreg1, 0x0\n       8: 00 00 00 00 20 80 80 56      \tv.mov.alllane.b32\tvreg2, 0x0\n      10: 00 00 00 10 80 89 00 13      \ts.cnvt.u64.u32\tsreg[2:3], sreg38\n      18: 00 00 00 00 00 c9 c0 57      \tv.tid.init\tvreg3, sreg[36:37]\n      20: 0f 00 00 00 a0 80 80 29      \ts.shll.b64\tsreg[2:3], sreg[2:3], 0xf\n      28: ff 0f 00 00 e0 c0 00 9a      \tv.and.b32\tvreg3, vreg3, 0xfff\n      30: 00 00 00 01 80 81 40 21      \ts.add.i64\tsreg[2:3], sreg[6:7], sreg[2:3]\n      38: 4a 00 04 00 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg3 * 0x10] @sreg[2:3]\n      40: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      48: 4a 00 04 81 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x810 + vreg3 * 0x10] @sreg[2:3]\n      50: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      58: 4a 00 04 82 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x820 + vreg3 * 0x10] @sreg[2:3]\n      60: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      68: 4a 00 04 83 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x830 + vreg3 * 0x10] @sreg[2:3]\n      70: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      78: 4a 00 04 84 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x840 + vreg3 * 0x10] @sreg[2:3]\n      80: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      88: 4a 00 04 85 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x850 + vreg3 * 0x10] @sreg[2:3]\n      90: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      98: 4a 00 04 86 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x860 + vreg3 * 0x10] @sreg[2:3]\n      a0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      a8: 4a 00 04 87 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x870 + vreg3 * 0x10] @sreg[2:3]\n      b0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      b8: 4a 00 04 88 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x880 + vreg3 * 0x10] @sreg[2:3]\n      c0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      c8: 4a 00 04 89 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x890 + vreg3 * 0x10] @sreg[2:3]\n      d0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      d8: 4a 00 04 8a e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8a0 + vreg3 * 0x10] @sreg[2:3]\n      e0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      e8: 4a 00 04 8b e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8b0 + vreg3 * 0x10] @sreg[2:3]\n      f0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      f8: 4a 00 04 8c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8c0 + vreg3 * 0x10] @sreg[2:3]\n     100: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     108: 4a 00 04 8d e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8d0 + vreg3 * 0x10] @sreg[2:3]\n     110: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     118: 4a 00 04 8e e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8e0 + vreg3 * 0x10] @sreg[2:3]\n     120: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n     128: 4a 00 04 8f e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8f0 + vreg3 * 0x10] @sreg[2:3]\n     130: 00 00 00 00 00 00 80 7f      \tsimt.exit\n\n0000000000000138"
+      },
+      "times_ms": [
+        21.71967061360677,
+        21.73247782389323,
+        21.72704569498698,
+        21.727826436360676,
+        21.732569376627605,
+        21.72533416748047,
+        21.73455556233724,
+        21.723597208658855,
+        21.72632598876953,
+        21.732833862304688,
+        21.719451904296875,
+        21.730552673339844,
+        21.72973887125651,
+        21.733197530110676
+      ],
+      "steady_gb_s": 2371.80220013541,
+      "snapshots": [
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.47"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.34"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.70"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.39"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.51"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.34"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.58"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.36"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.71"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.99"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.23"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.51"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.23"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.99"
+        }
+      ]
+    },
+    {
+      "block": 32768,
+      "warps": 16,
+      "disasm": {
+        "warp_size": 32,
+        "loads_16B_per_lane": 8,
+        "isa": "0: 00 00 00 00 20 40 80 56      \tv.mov.alllane.b32\tvreg1, 0x0\n       8: 00 00 00 00 20 80 80 56      \tv.mov.alllane.b32\tvreg2, 0x0\n      10: 00 00 00 10 80 89 00 13      \ts.cnvt.u64.u32\tsreg[2:3], sreg38\n      18: 00 00 00 00 00 c9 c0 57      \tv.tid.init\tvreg3, sreg[36:37]\n      20: 10 00 00 00 a0 80 80 29      \ts.shll.b64\tsreg[2:3], sreg[2:3], 0x10\n      28: ff 0f 00 00 e0 c0 00 9a      \tv.and.b32\tvreg3, vreg3, 0xfff\n      30: 00 00 00 01 80 81 40 21      \ts.add.i64\tsreg[2:3], sreg[6:7], sreg[2:3]\n      38: 4a 00 04 00 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg3 * 0x10] @sreg[2:3]\n      40: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      48: 4a 00 04 84 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x840 + vreg3 * 0x10] @sreg[2:3]\n      50: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      58: 4a 00 04 88 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x880 + vreg3 * 0x10] @sreg[2:3]\n      60: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      68: 4a 00 04 8c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8c0 + vreg3 * 0x10] @sreg[2:3]\n      70: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      78: 4a 00 04 90 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x900 + vreg3 * 0x10] @sreg[2:3]\n      80: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      88: 4a 00 04 94 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x940 + vreg3 * 0x10] @sreg[2:3]\n      90: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      98: 4a 00 04 98 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x980 + vreg3 * 0x10] @sreg[2:3]\n      a0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      a8: 4a 00 04 9c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x9c0 + vreg3 * 0x10] @sreg[2:3]\n      b0: 00 00 00 00 00 00 80 7f      \tsimt.exit\n\n00000000000000b8"
+      },
+      "times_ms": [
+        21.993995666503906,
+        21.982371012369793,
+        21.99109141031901,
+        21.98927052815755,
+        21.99024709065755,
+        21.995503743489582,
+        21.98900858561198,
+        21.990384419759113,
+        21.98779042561849,
+        21.983675638834637,
+        21.986223856608074,
+        21.983858744303387,
+        21.99029286702474,
+        21.98155975341797
+      ],
+      "steady_gb_s": 2343.9453853309424,
+      "snapshots": [
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.64"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.01"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.82"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.21"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.37"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.10"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.77"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.13"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.83"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.34"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.05"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.36"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.13"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.57"
+        }
+      ]
+    },
+    {
+      "block": 16384,
+      "warps": 8,
+      "disasm": {
+        "warp_size": 32,
+        "loads_16B_per_lane": 8,
+        "isa": "0: 00 00 00 00 20 40 80 56      \tv.mov.alllane.b32\tvreg1, 0x0\n       8: 00 00 00 00 20 80 80 56      \tv.mov.alllane.b32\tvreg2, 0x0\n      10: 00 00 00 10 80 89 00 13      \ts.cnvt.u64.u32\tsreg[2:3], sreg38\n      18: 00 00 00 00 00 c9 c0 57      \tv.tid.init\tvreg3, sreg[36:37]\n      20: 0f 00 00 00 a0 80 80 29      \ts.shll.b64\tsreg[2:3], sreg[2:3], 0xf\n      28: ff 0f 00 00 e0 c0 00 9a      \tv.and.b32\tvreg3, vreg3, 0xfff\n      30: 00 00 00 01 80 81 40 21      \ts.add.i64\tsreg[2:3], sreg[6:7], sreg[2:3]\n      38: 4a 00 04 00 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg3 * 0x10] @sreg[2:3]\n      40: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      48: 4a 00 04 82 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x820 + vreg3 * 0x10] @sreg[2:3]\n      50: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      58: 4a 00 04 84 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x840 + vreg3 * 0x10] @sreg[2:3]\n      60: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      68: 4a 00 04 86 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x860 + vreg3 * 0x10] @sreg[2:3]\n      70: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      78: 4a 00 04 88 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x880 + vreg3 * 0x10] @sreg[2:3]\n      80: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      88: 4a 00 04 8a e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8a0 + vreg3 * 0x10] @sreg[2:3]\n      90: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      98: 4a 00 04 8c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8c0 + vreg3 * 0x10] @sreg[2:3]\n      a0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      a8: 4a 00 04 8e e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8e0 + vreg3 * 0x10] @sreg[2:3]\n      b0: 00 00 00 00 00 00 80 7f      \tsimt.exit\n\n00000000000000b8"
+      },
+      "times_ms": [
+        21.75457763671875,
+        21.762372334798176,
+        21.753407796223957,
+        21.75567118326823,
+        21.76458740234375,
+        21.76160430908203,
+        21.765823364257812,
+        21.75433095296224,
+        21.757230122884113,
+        21.76246388753255,
+        21.75603739420573,
+        21.76806640625,
+        21.75493621826172,
+        21.758504231770832
+      ],
+      "steady_gb_s": 2368.542233924768,
+      "snapshots": [
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.16"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.19"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.90"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.08"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.72"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.00"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.03"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.75"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.82"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.21"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.14"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.04"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.48"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.37"
+        }
+      ]
+    },
+    {
+      "block": 8192,
+      "warps": 4,
+      "disasm": {
+        "warp_size": 32,
+        "loads_16B_per_lane": 8,
+        "isa": "0: 00 00 00 00 20 40 80 56      \tv.mov.alllane.b32\tvreg1, 0x0\n       8: 00 00 00 00 20 80 80 56      \tv.mov.alllane.b32\tvreg2, 0x0\n      10: 00 00 00 10 80 89 00 13      \ts.cnvt.u64.u32\tsreg[2:3], sreg38\n      18: 00 00 00 00 00 c9 c0 57      \tv.tid.init\tvreg3, sreg[36:37]\n      20: 0e 00 00 00 a0 80 80 29      \ts.shll.b64\tsreg[2:3], sreg[2:3], 0xe\n      28: ff 0f 00 00 e0 c0 00 9a      \tv.and.b32\tvreg3, vreg3, 0xfff\n      30: 00 00 00 01 80 81 40 21      \ts.add.i64\tsreg[2:3], sreg[6:7], sreg[2:3]\n      38: 4a 00 04 00 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg3 * 0x10] @sreg[2:3]\n      40: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      48: 4a 00 04 81 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x810 + vreg3 * 0x10] @sreg[2:3]\n      50: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      58: 4a 00 04 82 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x820 + vreg3 * 0x10] @sreg[2:3]\n      60: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      68: 4a 00 04 83 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x830 + vreg3 * 0x10] @sreg[2:3]\n      70: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      78: 4a 00 04 84 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x840 + vreg3 * 0x10] @sreg[2:3]\n      80: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      88: 4a 00 04 85 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x850 + vreg3 * 0x10] @sreg[2:3]\n      90: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      98: 4a 00 04 86 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x860 + vreg3 * 0x10] @sreg[2:3]\n      a0: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      a8: 4a 00 04 87 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x870 + vreg3 * 0x10] @sreg[2:3]\n      b0: 00 00 00 00 00 00 80 7f      \tsimt.exit\n\n00000000000000b8"
+      },
+      "times_ms": [
+        21.726234436035156,
+        21.756507873535156,
+        21.75050099690755,
+        21.73199971516927,
+        21.770708719889324,
+        21.725425720214844,
+        21.769986470540363,
+        21.738871256510418,
+        21.735880533854168,
+        21.767985026041668,
+        21.72796885172526,
+        21.776585896809895,
+        21.727567036946613,
+        21.760548909505207
+      ],
+      "steady_gb_s": 2369.668715366733,
+      "snapshots": [
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.71"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.46"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.17"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.60"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.60"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "42",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.30"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.64"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.56"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.93"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "393.98"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.37"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.05"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.39"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "394.23"
+        }
+      ]
+    },
+    {
+      "block": 16384,
+      "warps": 16,
+      "disasm": {
+        "warp_size": 32,
+        "loads_16B_per_lane": 4,
+        "isa": "0: 00 00 00 00 20 40 80 56      \tv.mov.alllane.b32\tvreg1, 0x0\n       8: 00 00 00 00 20 80 80 56      \tv.mov.alllane.b32\tvreg2, 0x0\n      10: 00 00 00 10 80 89 00 13      \ts.cnvt.u64.u32\tsreg[2:3], sreg38\n      18: 00 00 00 00 00 c9 c0 57      \tv.tid.init\tvreg3, sreg[36:37]\n      20: 0f 00 00 00 a0 80 80 29      \ts.shll.b64\tsreg[2:3], sreg[2:3], 0xf\n      28: ff 0f 00 00 e0 c0 00 9a      \tv.and.b32\tvreg3, vreg3, 0xfff\n      30: 00 00 00 01 80 81 40 21      \ts.add.i64\tsreg[2:3], sreg[6:7], sreg[2:3]\n      38: 4a 00 04 00 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg3 * 0x10] @sreg[2:3]\n      40: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      48: 4a 00 04 84 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x840 + vreg3 * 0x10] @sreg[2:3]\n      50: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      58: 4a 00 04 88 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x880 + vreg3 * 0x10] @sreg[2:3]\n      60: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      68: 4a 00 04 8c e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x8c0 + vreg3 * 0x10] @sreg[2:3]\n      70: 00 00 00 00 00 00 80 7f      \tsimt.exit\n\n0000000000000078"
+      },
+      "times_ms": [
+        21.999740600585938,
+        21.99970245361328,
+        21.999059041341145,
+        21.9980951944987,
+        22.0020751953125,
+        21.99779001871745,
+        21.998687744140625,
+        21.999557495117188,
+        21.99889373779297,
+        21.99822235107422,
+        22.00396982828776,
+        21.998435974121094,
+        22.00018819173177,
+        22.000394185384113
+      ],
+      "steady_gb_s": 2342.7918987043427,
+      "snapshots": [
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "392.60"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.84"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.30"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.00"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.09"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.17"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "390.13"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "390.61"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "390.53"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "390.45"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "390.92"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "391.15"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "390.69"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "390.74"
+        }
+      ]
+    },
+    {
+      "block": 8192,
+      "warps": 8,
+      "disasm": {
+        "warp_size": 32,
+        "loads_16B_per_lane": 4,
+        "isa": "0: 00 00 00 00 20 40 80 56      \tv.mov.alllane.b32\tvreg1, 0x0\n       8: 00 00 00 00 20 80 80 56      \tv.mov.alllane.b32\tvreg2, 0x0\n      10: 00 00 00 10 80 89 00 13      \ts.cnvt.u64.u32\tsreg[2:3], sreg38\n      18: 00 00 00 00 00 c9 c0 57      \tv.tid.init\tvreg3, sreg[36:37]\n      20: 0e 00 00 00 a0 80 80 29      \ts.shll.b64\tsreg[2:3], sreg[2:3], 0xe\n      28: ff 0f 00 00 e0 c0 00 9a      \tv.and.b32\tvreg3, vreg3, 0xfff\n      30: 00 00 00 01 80 81 40 21      \ts.add.i64\tsreg[2:3], sreg[6:7], sreg[2:3]\n      38: 4a 00 04 00 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x0 + vreg3 * 0x10] @sreg[2:3]\n      40: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      48: 4a 00 04 82 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x820 + vreg3 * 0x10] @sreg[2:3]\n      50: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      58: 4a 00 04 84 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x840 + vreg3 * 0x10] @sreg[2:3]\n      60: 00 00 00 00 00 00 c4 08      \ts.wait\tvldcnt(0)\n      68: 4a 00 04 86 e0 00 01 c9      \tvmem.ld.b32x4.kp2\tvreg[4:7], [0x860 + vreg3 * 0x10] @sreg[2:3]\n      70: 00 00 00 00 00 00 80 7f      \tsimt.exit\n\n0000000000000078"
+      },
+      "times_ms": [
+        22.28491973876953,
+        22.288304646809895,
+        22.28516896565755,
+        22.28648630777995,
+        22.29022216796875,
+        22.282323201497395,
+        22.294395446777344,
+        22.278093973795574,
+        22.285425821940105,
+        22.285802205403645,
+        22.28489939371745,
+        22.286348978678387,
+        22.2869389851888,
+        22.289174397786457
+      ],
+      "steady_gb_s": 2312.6372043001707,
+      "snapshots": [
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "388.52"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "387.17"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "387.02"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.89"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.15"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.06"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.11"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "385.94"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.25"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.53"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.42"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.55"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.59"
+        },
+        {
+          "index": "12",
+          "name": "PPU-ZW810E",
+          "pci.bus_id": "00000000:08:00.0",
+          "memory.used": "49225",
+          "utilization.ppu": "0",
+          "temperature.ppu": "43",
+          "clocks.mem": "1800",
+          "clocks.cu": "1700",
+          "power.draw": "386.14"
+        }
+      ]
+    }
+  ]
+}

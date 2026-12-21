@@ -1,0 +1,1637 @@
+{
+  "meta": {
+    "before": {
+      "index": "12",
+      "name": "PPU-ZW810E",
+      "pci.bus_id": "00000000:08:00.0",
+      "memory.used": "33",
+      "utilization.ppu": "0",
+      "temperature.ppu": "37",
+      "clocks.mem": "1800",
+      "clocks.cu": "1700",
+      "power.draw": "187.32"
+    },
+    "torch": "2.13.0",
+    "triton": "3.7.0",
+    "python": "3.12.3",
+    "sm_count": 64,
+    "seed": 5891,
+    "utc": "2026-12-21T08:13:44Z"
+  },
+  "cases": [
+    {
+      "mode": "bf16",
+      "traffic_bytes": 51539607552,
+      "output_bytes": 50331648,
+      "times_ms": [
+        22.51123555501302,
+        22.538869222005207,
+        22.534713745117188,
+        22.71277109781901,
+        23.2823969523112,
+        23.186045328776043,
+        22.939191182454426,
+        23.171709696451824,
+        23.151715596516926,
+        23.16546122233073,
+        23.171236673990887,
+        23.14782206217448,
+        23.171707153320312,
+        23.160667419433594
+      ],
+      "graphs_per_interval": 24,
+      "wall_seconds": 7.725619186647236,
+      "snapshots": [
+        {
+          "seconds": 0.013079145923256874,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "41",
+            "clocks.mem": "1800",
+            "clocks.cu": "1700",
+            "power.draw": "218.90"
+          }
+        },
+        {
+          "seconds": 0.30620281770825386,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1700",
+            "power.draw": "268.37"
+          }
+        },
+        {
+          "seconds": 0.5982730174437165,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1700",
+            "power.draw": "307.16"
+          }
+        },
+        {
+          "seconds": 0.8920732829719782,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1700",
+            "power.draw": "337.76"
+          }
+        },
+        {
+          "seconds": 1.1865798132494092,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1700",
+            "power.draw": "361.45"
+          }
+        },
+        {
+          "seconds": 1.4796732012182474,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1700",
+            "power.draw": "379.87"
+          }
+        },
+        {
+          "seconds": 1.7717454200610518,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1700",
+            "power.draw": "394.50"
+          }
+        },
+        {
+          "seconds": 2.064469626173377,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1575",
+            "power.draw": "403.04"
+          }
+        },
+        {
+          "seconds": 2.3604284077882767,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1575",
+            "power.draw": "400.81"
+          }
+        },
+        {
+          "seconds": 2.6542833419516683,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1575",
+            "power.draw": "399.14"
+          }
+        },
+        {
+          "seconds": 2.946578628383577,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1575",
+            "power.draw": "397.79"
+          }
+        },
+        {
+          "seconds": 3.2391126370057464,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "398.17"
+          }
+        },
+        {
+          "seconds": 3.5345750292763114,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "401.59"
+          }
+        },
+        {
+          "seconds": 3.8290006471797824,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "402.54"
+          }
+        },
+        {
+          "seconds": 4.124110260978341,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "401.67"
+          }
+        },
+        {
+          "seconds": 4.418025244027376,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "400.95"
+          }
+        },
+        {
+          "seconds": 4.712508133612573,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "400.38"
+          }
+        },
+        {
+          "seconds": 5.0076009994372725,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.96"
+          }
+        },
+        {
+          "seconds": 5.303972061723471,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.56"
+          }
+        },
+        {
+          "seconds": 5.59629265870899,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.31"
+          }
+        },
+        {
+          "seconds": 5.889822314493358,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.15"
+          }
+        },
+        {
+          "seconds": 6.184112470597029,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.88"
+          }
+        },
+        {
+          "seconds": 6.485275550745428,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.82"
+          }
+        },
+        {
+          "seconds": 6.781520828604698,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.77"
+          }
+        },
+        {
+          "seconds": 7.076720607466996,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.54"
+          }
+        },
+        {
+          "seconds": 7.369835711084306,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.50"
+          }
+        },
+        {
+          "seconds": 7.665648961439729,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.56"
+          }
+        }
+      ],
+      "steady_gb_s": 2224.5697208428574
+    },
+    {
+      "mode": "xor",
+      "traffic_bytes": 51539607552,
+      "output_bytes": 1572864,
+      "times_ms": [
+        22.349812825520832,
+        22.378557840983074,
+        22.37449900309245,
+        22.383079528808594,
+        22.37262217203776,
+        22.3718744913737,
+        22.38446553548177,
+        22.37017567952474,
+        22.374013264973957,
+        22.382334391276043,
+        22.376149495442707,
+        22.380215962727863,
+        22.3768793741862,
+        22.37200927734375
+      ],
+      "graphs_per_interval": 24,
+      "wall_seconds": 7.519383991137147,
+      "snapshots": [
+        {
+          "seconds": 0.011090200394392014,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1662",
+            "power.draw": "396.66"
+          }
+        },
+        {
+          "seconds": 0.3054689010605216,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1662",
+            "power.draw": "402.33"
+          }
+        },
+        {
+          "seconds": 0.5999934421852231,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "402.34"
+          }
+        },
+        {
+          "seconds": 0.8939839545637369,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "401.55"
+          }
+        },
+        {
+          "seconds": 1.1868839533999562,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "400.89"
+          }
+        },
+        {
+          "seconds": 1.480763802304864,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "400.45"
+          }
+        },
+        {
+          "seconds": 1.7752030212432146,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "400.08"
+          }
+        },
+        {
+          "seconds": 2.0713770762085915,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.74"
+          }
+        },
+        {
+          "seconds": 2.3662122590467334,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.52"
+          }
+        },
+        {
+          "seconds": 2.662278490141034,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.29"
+          }
+        },
+        {
+          "seconds": 2.956577748991549,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.10"
+          }
+        },
+        {
+          "seconds": 3.2503375597298145,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.05"
+          }
+        },
+        {
+          "seconds": 3.547434251755476,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.92"
+          }
+        },
+        {
+          "seconds": 3.8414551997557282,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.84"
+          }
+        },
+        {
+          "seconds": 4.135333846323192,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.73"
+          }
+        },
+        {
+          "seconds": 4.430052020587027,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.73"
+          }
+        },
+        {
+          "seconds": 4.723671302199364,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.69"
+          }
+        },
+        {
+          "seconds": 5.017233731225133,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.68"
+          }
+        },
+        {
+          "seconds": 5.313008195720613,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.68"
+          }
+        },
+        {
+          "seconds": 5.608158861286938,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.69"
+          }
+        },
+        {
+          "seconds": 5.901553625240922,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.66"
+          }
+        },
+        {
+          "seconds": 6.197898428887129,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.66"
+          }
+        },
+        {
+          "seconds": 6.4934387458488345,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.53"
+          }
+        },
+        {
+          "seconds": 6.788981932215393,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.58"
+          }
+        },
+        {
+          "seconds": 7.084586880169809,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.60"
+          }
+        },
+        {
+          "seconds": 7.377472759224474,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "43",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.46"
+          }
+        }
+      ],
+      "steady_gb_s": 2303.437769732041
+    },
+    {
+      "mode": "xor8",
+      "traffic_bytes": 51539607552,
+      "output_bytes": 25165824,
+      "times_ms": [
+        22.6902592976888,
+        22.873807271321613,
+        22.907076517740887,
+        22.894447326660156,
+        22.890492757161457,
+        22.91046905517578,
+        22.820093790690105,
+        22.741045633951824,
+        22.837788899739582,
+        22.815200805664062,
+        22.847986857096355,
+        22.82129414876302,
+        22.8293940226237,
+        22.845494588216145
+      ],
+      "graphs_per_interval": 24,
+      "wall_seconds": 7.674584134481847,
+      "snapshots": [
+        {
+          "seconds": 0.010569083504378796,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1675",
+            "power.draw": "396.36"
+          }
+        },
+        {
+          "seconds": 0.30408778693526983,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1675",
+            "power.draw": "400.34"
+          }
+        },
+        {
+          "seconds": 0.6002673488110304,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "402.82"
+          }
+        },
+        {
+          "seconds": 0.8945616511628032,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "401.42"
+          }
+        },
+        {
+          "seconds": 1.1926380693912506,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "400.31"
+          }
+        },
+        {
+          "seconds": 1.4891551993787289,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "399.44"
+          }
+        },
+        {
+          "seconds": 1.7821674877777696,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "398.75"
+          }
+        },
+        {
+          "seconds": 2.076388399116695,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "398.29"
+          }
+        },
+        {
+          "seconds": 2.3739250134676695,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "397.98"
+          }
+        },
+        {
+          "seconds": 2.666803806088865,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "397.68"
+          }
+        },
+        {
+          "seconds": 2.9622167395427823,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "397.37"
+          }
+        },
+        {
+          "seconds": 3.295359998010099,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "397.15"
+          }
+        },
+        {
+          "seconds": 3.5891820397228003,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1625",
+            "power.draw": "397.01"
+          }
+        },
+        {
+          "seconds": 3.882644595578313,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1675",
+            "power.draw": "399.72"
+          }
+        },
+        {
+          "seconds": 4.178775645792484,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1675",
+            "power.draw": "402.99"
+          }
+        },
+        {
+          "seconds": 4.473410828970373,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "402.46"
+          }
+        },
+        {
+          "seconds": 4.766483844257891,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "402.03"
+          }
+        },
+        {
+          "seconds": 5.062642336823046,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "401.70"
+          }
+        },
+        {
+          "seconds": 5.357068469747901,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "401.53"
+          }
+        },
+        {
+          "seconds": 5.654240895062685,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "401.36"
+          }
+        },
+        {
+          "seconds": 5.948623497970402,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "401.16"
+          }
+        },
+        {
+          "seconds": 6.242225518450141,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "401.07"
+          }
+        },
+        {
+          "seconds": 6.538528427481651,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "400.99"
+          }
+        },
+        {
+          "seconds": 6.832145011052489,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "400.88"
+          }
+        },
+        {
+          "seconds": 7.126825695857406,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "400.80"
+          }
+        },
+        {
+          "seconds": 7.4197203842923045,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49265",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "400.79"
+          }
+        }
+      ],
+      "steady_gb_s": 2257.1835727034077
+    },
+    {
+      "mode": "sum8",
+      "traffic_bytes": 51539607552,
+      "output_bytes": 25165824,
+      "times_ms": [
+        23.243881225585938,
+        23.291015625,
+        23.273297627766926,
+        23.290634155273438,
+        23.26738993326823,
+        22.996714274088543,
+        23.291346232096355,
+        23.275314331054688,
+        23.28972880045573,
+        23.2902348836263,
+        23.103118896484375,
+        23.163035074869793,
+        23.272267659505207,
+        23.28760019938151
+      ],
+      "graphs_per_interval": 24,
+      "wall_seconds": 7.80917105358094,
+      "snapshots": [
+        {
+          "seconds": 0.010739840567111969,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1662",
+            "power.draw": "403.08"
+          }
+        },
+        {
+          "seconds": 0.3064129548147321,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "401.84"
+          }
+        },
+        {
+          "seconds": 0.6003525489941239,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "400.59"
+          }
+        },
+        {
+          "seconds": 0.8939290950074792,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.70"
+          }
+        },
+        {
+          "seconds": 1.1891486681997776,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.89"
+          }
+        },
+        {
+          "seconds": 1.482813660055399,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.39"
+          }
+        },
+        {
+          "seconds": 1.7755239037796855,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "397.94"
+          }
+        },
+        {
+          "seconds": 2.0710530476644635,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "397.58"
+          }
+        },
+        {
+          "seconds": 2.3648629570379853,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "397.28"
+          }
+        },
+        {
+          "seconds": 2.658812311477959,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "397.03"
+          }
+        },
+        {
+          "seconds": 2.9521275525912642,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "400.09"
+          }
+        },
+        {
+          "seconds": 3.2486754823476076,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "402.74"
+          }
+        },
+        {
+          "seconds": 3.5431727953255177,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "401.36"
+          }
+        },
+        {
+          "seconds": 3.838417016901076,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "400.16"
+          }
+        },
+        {
+          "seconds": 4.133856580592692,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.28"
+          }
+        },
+        {
+          "seconds": 4.427391614764929,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.60"
+          }
+        },
+        {
+          "seconds": 4.72022048663348,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.06"
+          }
+        },
+        {
+          "seconds": 5.0174572337418795,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "397.63"
+          }
+        },
+        {
+          "seconds": 5.310899983160198,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "397.35"
+          }
+        },
+        {
+          "seconds": 5.604863652028143,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "397.10"
+          }
+        },
+        {
+          "seconds": 5.900009750388563,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "397.41"
+          }
+        },
+        {
+          "seconds": 6.192907276563346,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1637",
+            "power.draw": "401.66"
+          }
+        },
+        {
+          "seconds": 6.487010372802615,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "402.12"
+          }
+        },
+        {
+          "seconds": 6.781190422363579,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "45",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "400.85"
+          }
+        },
+        {
+          "seconds": 7.075210348702967,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.86"
+          }
+        },
+        {
+          "seconds": 7.368720053695142,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "399.06"
+          }
+        },
+        {
+          "seconds": 7.661511960439384,
+          "card": {
+            "index": "12",
+            "name": "PPU-ZW810E",
+            "pci.bus_id": "00000000:08:00.0",
+            "memory.used": "49297",
+            "utilization.ppu": "100",
+            "temperature.ppu": "44",
+            "clocks.mem": "1800",
+            "clocks.cu": "1587",
+            "power.draw": "398.53"
+          }
+        }
+      ],
+      "steady_gb_s": 2214.4912946263253
+    }
+  ],
+  "configs": {
+    "bf16": [
+      1024,
+      4,
+      2,
+      ""
+    ],
+    "xor": [
+      8192,
+      16,
+      4,
+      ""
+    ],
+    "sum8": [
+      2048,
+      8,
+      2,
+      ""
+    ],
+    "xor8": [
+      1024,
+      8,
+      2,
+      ""
+    ]
+  }
+}
