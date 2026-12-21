@@ -1,5 +1,7 @@
 # Qwen3.8-27B 单独替换两个 RMSNorm kernel
 
+[实测结果和四步 trace](results/fa1/README.md) 可在本目录用 `python report.py fa1` 离线复核。
+
 对照组与实验组都在单张 ZW810E 上运行原权重，TP=1、BF16、图执行、FlashAttention 3、单请求，关闭前缀缓存。仅实验组在 [Worker 初始化](worker.py) 时调用 [原有的手写实现](../round2/norm.py#L66)，使用完整替换版本（`match=False`）。不合并 QKVZ 和 BA，也不修改 GDN 递推、卷积、MLP 或其他投影。
 
 ## 对照代码

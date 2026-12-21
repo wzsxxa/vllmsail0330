@@ -82,6 +82,10 @@ def trace(out, mode):
         else:
             assert counts["_residual_rms"] == 128 and counts["_gate_rms"] == 48
             assert not counts[POST] and not counts[NEXT] and not counts[GATE]
+        for e in step:
+            if e["name"] in (GATE, "_gate_rms", POST, NEXT, "_residual_rms"):
+                expected = {GATE: (6, 64), "_gate_rms": (48, 32)}.get(e["name"], (1, 512))
+                assert (e["args"]["grid"][0], e["args"]["block"][0]) == expected
         residual = sum(e["dur"] for e in step if e["name"] in (POST, NEXT, "_residual_rms"))
         gate = sum(e["dur"] for e in step if e["name"] in (GATE, "_gate_rms"))
         stats.append((len(step), residual, gate))
@@ -124,6 +128,9 @@ def report(run, publish):
     for key, row in micro["quality"].items():
         assert row["original_vs_hand"]["elements"] == 256 * (6144 if key == "gate" else 5120)
         print(key, row["original_vs_hand"])
+    print("same intermediate", micro["same_intermediate_next"])
+    assert micro["residual_check"]["different"] == 0
+    assert micro["same_intermediate_sum"]["different"] == 0
     pairs = list(zip(a["speed"], b["speed"], strict=True))
     assert all(x["prompt_hash"] == y["prompt_hash"] for x, y in pairs)
     u, v = (median(r["tps"] for r in d["speed"]) for d in (a, b))
