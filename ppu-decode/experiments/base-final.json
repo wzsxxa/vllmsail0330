@@ -1,0 +1,188 @@
+{
+  "base-final": {
+    "rows": [
+      {
+        "name": "run0",
+        "tokens": 256,
+        "ttft_ms": 54.0068494156003,
+        "tpot_ms": 25.947872516425218,
+        "decode_tps": 38.538805035634105,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      },
+      {
+        "name": "run1",
+        "tokens": 256,
+        "ttft_ms": 54.77481335401535,
+        "tpot_ms": 26.00222106876911,
+        "decode_tps": 38.45825313750161,
+        "token_sha256": "4e09ee3cad809e8fc5a6a1bb053662cddad7788dc452ed04c51b5a6da2a4bcb2"
+      },
+      {
+        "name": "run2",
+        "tokens": 256,
+        "ttft_ms": 54.60532661527395,
+        "tpot_ms": 25.947565735116893,
+        "decode_tps": 38.539260684736256,
+        "token_sha256": "550941974589f09cc322bf753f7f530e0923d9ad7425446693fc36a2c1bbd56e"
+      },
+      {
+        "name": "run3",
+        "tokens": 256,
+        "ttft_ms": 54.48278412222862,
+        "tpot_ms": 25.932739751742165,
+        "decode_tps": 38.561293930882094,
+        "token_sha256": "9219a6243a1d5d894f21884cc9c9909e4de974b0a358ea6c1378b1df8f7b423b"
+      },
+      {
+        "name": "run4",
+        "tokens": 256,
+        "ttft_ms": 55.326687172055244,
+        "tpot_ms": 25.96166863964469,
+        "decode_tps": 38.518325377320046,
+        "token_sha256": "600a4de2b536482b409afca3d2b7cf4a2761bf96f27d646c8bb07c9c9bdb4b53"
+      }
+    ],
+    "median_tps": 38.538805035634105,
+    "trace": {
+      "all": {
+        "count_per_step": 900.0,
+        "us_per_step": 25396.2045
+      },
+      "gemvt_op": {
+        "count_per_step": 305.0,
+        "us_per_step": 23382.9955
+      },
+      "_dot": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "FlashAttnFwdSm80": {
+        "count_per_step": 16.0,
+        "us_per_step": 318.1815
+      },
+      "FlashAttnFwdCombine": {
+        "count_per_step": 16.0,
+        "us_per_step": 80.40075
+      },
+      "unified_attention": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "reduce_segments": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      }
+    },
+    "paired_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "identical": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "run4_output": {
+      "first_difference": null,
+      "differing_positions": 0
+    }
+  },
+  "pack-r": {
+    "rows": [
+      {
+        "name": "run0",
+        "tokens": 256,
+        "ttft_ms": 54.811748676002026,
+        "tpot_ms": 25.897582602121084,
+        "decode_tps": 38.61364264624827,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      },
+      {
+        "name": "run1",
+        "tokens": 256,
+        "ttft_ms": 53.965182043612,
+        "tpot_ms": 25.908817193817857,
+        "decode_tps": 38.596898983046266,
+        "token_sha256": "4e09ee3cad809e8fc5a6a1bb053662cddad7788dc452ed04c51b5a6da2a4bcb2"
+      },
+      {
+        "name": "run2",
+        "tokens": 256,
+        "ttft_ms": 52.9631432145834,
+        "tpot_ms": 25.85645387058749,
+        "decode_tps": 38.675063680620596,
+        "token_sha256": "550941974589f09cc322bf753f7f530e0923d9ad7425446693fc36a2c1bbd56e"
+      },
+      {
+        "name": "run3",
+        "tokens": 256,
+        "ttft_ms": 53.7551986053586,
+        "tpot_ms": 25.850136793565515,
+        "decode_tps": 38.68451482426642,
+        "token_sha256": "9219a6243a1d5d894f21884cc9c9909e4de974b0a358ea6c1378b1df8f7b423b"
+      },
+      {
+        "name": "run4",
+        "tokens": 256,
+        "ttft_ms": 52.703309804201126,
+        "tpot_ms": 25.906976743363867,
+        "decode_tps": 38.599640934797705,
+        "token_sha256": "745a7ddddc9276602f156d1fb4549a9e0f209f8af169d91afa8f259c2b548839"
+      }
+    ],
+    "median_tps": 38.61364264624827,
+    "trace": {
+      "all": {
+        "count_per_step": 852.0,
+        "us_per_step": 26124.03725
+      },
+      "gemvt_op": {
+        "count_per_step": 257.0,
+        "us_per_step": 23846.16525
+      },
+      "_dot": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "FlashAttnFwdSm80": {
+        "count_per_step": 16.0,
+        "us_per_step": 344.62225
+      },
+      "FlashAttnFwdCombine": {
+        "count_per_step": 16.0,
+        "us_per_step": 87.37025
+      },
+      "unified_attention": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "reduce_segments": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      }
+    },
+    "paired_pct": [
+      0.19418767796501868,
+      0.3605099926118571,
+      0.35237571627346753,
+      0.31954553601130087,
+      0.21110875584828825
+    ],
+    "identical": [
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "run4_output": {
+      "first_difference": 96,
+      "differing_positions": 161
+    }
+  }
+}

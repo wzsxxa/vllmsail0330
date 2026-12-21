@@ -1,0 +1,281 @@
+{
+  "base-r": {
+    "rows": [
+      {
+        "name": "run0",
+        "tokens": 256,
+        "ttft_ms": 50.48731993883848,
+        "tpot_ms": 25.827353414805497,
+        "decode_tps": 38.71864003792008,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      },
+      {
+        "name": "run1",
+        "tokens": 256,
+        "ttft_ms": 55.275450460612774,
+        "tpot_ms": 25.84578390507137,
+        "decode_tps": 38.69102998279667,
+        "token_sha256": "4e09ee3cad809e8fc5a6a1bb053662cddad7788dc452ed04c51b5a6da2a4bcb2"
+      },
+      {
+        "name": "run2",
+        "tokens": 256,
+        "ttft_ms": 54.573957808315754,
+        "tpot_ms": 25.821493693864813,
+        "decode_tps": 38.72742653294298,
+        "token_sha256": "550941974589f09cc322bf753f7f530e0923d9ad7425446693fc36a2c1bbd56e"
+      },
+      {
+        "name": "run3",
+        "tokens": 256,
+        "ttft_ms": 54.27792575210333,
+        "tpot_ms": 25.804772158609886,
+        "decode_tps": 38.752521969714245,
+        "token_sha256": "9219a6243a1d5d894f21884cc9c9909e4de974b0a358ea6c1378b1df8f7b423b"
+      },
+      {
+        "name": "run4",
+        "tokens": 256,
+        "ttft_ms": 54.21860050410032,
+        "tpot_ms": 25.8322839241694,
+        "decode_tps": 38.71124995898533,
+        "token_sha256": "600a4de2b536482b409afca3d2b7cf4a2761bf96f27d646c8bb07c9c9bdb4b53"
+      }
+    ],
+    "median_tps": 38.71864003792008,
+    "trace": {
+      "all": {
+        "count_per_step": 900.0,
+        "us_per_step": 25489.66375
+      },
+      "gemvt_op": {
+        "count_per_step": 305.0,
+        "us_per_step": 23449.955
+      },
+      "_dot": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "FlashAttnFwdSm80": {
+        "count_per_step": 16.0,
+        "us_per_step": 318.961
+      },
+      "FlashAttnFwdCombine": {
+        "count_per_step": 16.0,
+        "us_per_step": 80.54025
+      },
+      "unified_attention": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "reduce_segments": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      }
+    },
+    "paired_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "identical": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "run4_output": {
+      "first_difference": null,
+      "differing_positions": 0
+    }
+  },
+  "triton-r": {
+    "rows": [
+      {
+        "name": "run0",
+        "tokens": 256,
+        "ttft_ms": 54.838269017636776,
+        "tpot_ms": 25.595404854153884,
+        "decode_tps": 39.06951289491754,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      },
+      {
+        "name": "run1",
+        "tokens": 256,
+        "ttft_ms": 55.80944288522005,
+        "tpot_ms": 25.635585050080337,
+        "decode_tps": 39.00827689504462,
+        "token_sha256": "4e09ee3cad809e8fc5a6a1bb053662cddad7788dc452ed04c51b5a6da2a4bcb2"
+      },
+      {
+        "name": "run2",
+        "tokens": 256,
+        "ttft_ms": 55.7677773758769,
+        "tpot_ms": 25.60940938910433,
+        "decode_tps": 39.04814768689886,
+        "token_sha256": "550941974589f09cc322bf753f7f530e0923d9ad7425446693fc36a2c1bbd56e"
+      },
+      {
+        "name": "run3",
+        "tokens": 256,
+        "ttft_ms": 55.718233808875084,
+        "tpot_ms": 25.60563681683704,
+        "decode_tps": 39.053900793533394,
+        "token_sha256": "9219a6243a1d5d894f21884cc9c9909e4de974b0a358ea6c1378b1df8f7b423b"
+      },
+      {
+        "name": "run4",
+        "tokens": 256,
+        "ttft_ms": 53.49479801952839,
+        "tpot_ms": 25.580007838560086,
+        "decode_tps": 39.0930294592236,
+        "token_sha256": "745a7ddddc9276602f156d1fb4549a9e0f209f8af169d91afa8f259c2b548839"
+      }
+    ],
+    "median_tps": 39.053900793533394,
+    "trace": {
+      "all": {
+        "count_per_step": 884.0,
+        "us_per_step": 25343.41675
+      },
+      "gemvt_op": {
+        "count_per_step": 305.0,
+        "us_per_step": 23539.87875
+      },
+      "_dot": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "FlashAttnFwdSm80": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "FlashAttnFwdCombine": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "unified_attention": {
+        "count_per_step": 16.0,
+        "us_per_step": 128.411
+      },
+      "reduce_segments": {
+        "count_per_step": 16.0,
+        "us_per_step": 65.25
+      }
+    },
+    "paired_pct": [
+      0.906211728133588,
+      0.8199495138511592,
+      0.8281499254360725,
+      0.7777011882083018,
+      0.9862236446582573
+    ],
+    "identical": [
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "run4_output": {
+      "first_difference": 96,
+      "differing_positions": 161
+    }
+  },
+  "fresh": {
+    "rows": [
+      {
+        "name": "run0",
+        "tokens": 256,
+        "ttft_ms": 50.93669053167105,
+        "tpot_ms": 25.871888646746385,
+        "decode_tps": 38.65199072452558,
+        "token_sha256": "1f878b19990a8d9e103beef0ac2ff772db85f04253acbc3d26f48cf3d4a3d121"
+      },
+      {
+        "name": "run1",
+        "tokens": 256,
+        "ttft_ms": 54.391561076045036,
+        "tpot_ms": 25.890743772627093,
+        "decode_tps": 38.62384212605151,
+        "token_sha256": "4e09ee3cad809e8fc5a6a1bb053662cddad7788dc452ed04c51b5a6da2a4bcb2"
+      },
+      {
+        "name": "run2",
+        "tokens": 256,
+        "ttft_ms": 53.80940530449152,
+        "tpot_ms": 25.868868426072833,
+        "decode_tps": 38.656503389692745,
+        "token_sha256": "550941974589f09cc322bf753f7f530e0923d9ad7425446693fc36a2c1bbd56e"
+      },
+      {
+        "name": "run3",
+        "tokens": 256,
+        "ttft_ms": 52.62203700840473,
+        "tpot_ms": 25.907056844409773,
+        "decode_tps": 38.59952159003272,
+        "token_sha256": "9219a6243a1d5d894f21884cc9c9909e4de974b0a358ea6c1378b1df8f7b423b"
+      },
+      {
+        "name": "run4",
+        "tokens": 256,
+        "ttft_ms": 51.76512245088816,
+        "tpot_ms": 25.912176591216348,
+        "decode_tps": 38.591895068320035,
+        "token_sha256": "745a7ddddc9276602f156d1fb4549a9e0f209f8af169d91afa8f259c2b548839"
+      }
+    ],
+    "median_tps": 38.62384212605151,
+    "trace": {
+      "all": {
+        "count_per_step": 900.0,
+        "us_per_step": 25721.69725
+      },
+      "gemvt_op": {
+        "count_per_step": 305.0,
+        "us_per_step": 23558.167
+      },
+      "_dot": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "FlashAttnFwdSm80": {
+        "count_per_step": 16.0,
+        "us_per_step": 325.80125
+      },
+      "FlashAttnFwdCombine": {
+        "count_per_step": 16.0,
+        "us_per_step": 83.6705
+      },
+      "unified_attention": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      },
+      "reduce_segments": {
+        "count_per_step": 0.0,
+        "us_per_step": 0.0
+      }
+    },
+    "paired_pct": [
+      -0.1721375371893874,
+      -0.17365228264804022,
+      -0.18313414961850238,
+      -0.39481399378624715,
+      -0.30832094234040097
+    ],
+    "identical": [
+      false,
+      true,
+      true,
+      true,
+      false
+    ],
+    "run4_output": {
+      "first_difference": 96,
+      "differing_positions": 161
+    }
+  }
+}
