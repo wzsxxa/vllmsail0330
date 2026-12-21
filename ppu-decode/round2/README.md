@@ -1,0 +1,62 @@
+# Qwen3.8-27B 单卡单请求 Decode 第二轮
+
+环境同 [上一轮](../README.md)。使用 ZW810E、BF16、TP=1、图执行、最大上下文 2048、关闭前缀缓存，未启用 MTP 或量化。每个服务只使用一张卡。不同卡各自独立测试，速度增幅只做同卡比较。所有改动仅在测试进程中生效。
+
+## 首批结果
+
+|设备|实验|tok/s 中位数|相对同卡对照|每步 kernel|原版固定前缀的首选 token 一致数|
+|---|---|---:|---:|---:|---:|
+|3|base-d，默认 FlashAttention|38.607|对照|900|477/477|
+|3|triton-d，Triton Attention|38.955|+0.90%|884|474/477|
+|3|pack-d，再合并投影|39.206|+1.55%|836|475/477|
+|3|leanpack-j，再融合 GDN 准备操作|39.399|+2.05%|740|475/477|
+|4|triton-f|38.743|对照|884|474/477|
+|4|lean-f，Triton 加 GDN 优化|39.031|+0.74%|740|474/477|
+|4|leanpack-f|39.194|+1.16%|740|475/477|
+|2|triton-e|38.706|对照|884|474/477|
+|2|static-e，单 token 特化|36.632|−5.36%|725|475/477|
+|2|staticmm-e，特化且保留厂商 GEMV|39.117|+1.06%|837|475/477|
+
+3 号卡另一次测得 base-a 38.605，triton-a 38.940。首批各实验的 16 道短题均为 13 分。短题仅能检查明显退化。更换注意力或拼接投影可能改变舍入结果，长回答不能保证逐 token 一致。3 号卡 leanpack-j 对 base-d 的 8 组都更快，2 组长回答完全相同。
+
+单独看 GDN 优化，4 号卡 lean-f 对 triton-f 以及 3 号卡 leanpack-j 对 pack-d，各自 8 组长回答、16 道短题和三段重放的全词表 logits 文件均完全相同。结果仅代表这些输入。
+
+## 测量
+
+- [prompts.py](prompts.py) 包含 8 个中英文问题和 16 道有确定答案的短题。使用当前模型的聊天模板，关闭思考，温度为零。长回答输入有 42–48 个 token，生成 256 个 token。计时用本机 SSE 首尾 token 间 255 个间隔，不含首 token 等待，保存是否提前遇到 EOS。一次服务先预热 64 个 token，随后 8 个请求串行执行。短题正常停止，去除首尾空白后精确匹配。
+- 另发一个请求采集 prefill 和第 128–131 步 Decode，测速不含采集请求。results 中的精简 trace 保留四步设备时间、网格和 kernel 名称，可用 Perfetto 打开。
+- [replay_worker.py](replay_worker.py) 只在单独的诊断请求中拦截 V2 sampler。对第 1、4、7 个问题固定使用 base-a 实际生成的前 160 个 token，在强制写入输出 ID 之前保存全词表 logits，客户端检查收到的 ID 和目标逐个相同。以 base-d 的 logits 为参考，排除各自 prefill 的首个预测，共 477 个 Decode 位置。以 FP64 计算 KL(原版 || 候选)、首选 ID 一致数和指定 token 的平均负对数似然差，单位为 nat。原始 .npy 只保留在本地。仓库保存摘要和三个文件的 SHA256。
+- 所有模式关闭 AOT 复用、隔离各模式的 vLLM 缓存。相同模式的复测会复用自己的缓存。基础方案由进程启动时绑定，未改容器安装目录。
+
+## 实现
+
+1. triton 只添加 `--attention-backend TRITON_ATTN`。pack 在此基础上复用 [上一轮代码](../ops_worker.py)，把 48 层的 QKVZ 和 BA 投影拼接。当前只支持固定权重。
+2. lean 将 BA 的连续化推迟到 GDN 内部，单行直接使用视图。把输出缓冲区初始化合入 [四点因果卷积](conv.py)，并复用 [PLA 索引缓存](../../ppu-arange/cache_worker.py)。每个槽位保留原有清零语义，其他路径在调用原实现前清零。prefill 和回退路径均不依赖未初始化内存。leanpack 同时合并投影。leanfa 保留默认 FlashAttention。
+3. static 添加 `--compilation-config '{"compile_sizes":[1]}'`。当前版本单 token M-RoPE 视图首维步幅 2049 与编译图要求的 1 冲突，[专用 Worker](static_worker.py) 保留一个固定地址的连续缓冲区。默认特化将主干 GEMV 改写成 Triton 归约，虽减少 kernel，耗时却上升。staticmm 关闭坐标下降调优和最大自动调优，trace 确认每步保留 305 个厂商 GEMV。
+4. [注意力扫描](sweep.py) 使用随机 BF16、页长 784、打乱页表，扫描 144 组分段数、tile、主 kernel 和归并 kernel 的 warp 数。每个 rows 值分别为微秒和相对 FP32 的 L2 误差。前 5 个短上下文的平均最佳值与原生仅相差约 0.16 µs/层，未部署该参数。卷积微测覆盖两种存储布局、空槽、连续状态更新与 32 组 launch 参数。归一化微测对比 FP32 表达式，记录转回 BF16 后不同的元素数。
+
+## 复核和复现
+
+在本目录使用 Python 3.11 或更新版本复核已发布的统计和每步 kernel 数，不需要设备。两参数时以第一个为基线。
+
+```bash
+python3 verify.py
+python3 verify.py base-d triton-d pack-d leanpack-j
+python3 verify.py triton-f lean-f leanpack-f
+```
+
+容器内实测需要当前 vLLM SAIL 环境、同仓库的 ppu-arange、ppu-profiler 和上一轮代码。选择空闲卡，按顺序执行。首次运行前检查 .local 中无同名记录。每个重放服务会额外写约 477 MB 的临时数据。若只测速，不设置 REPLAY 即可。
+
+```bash
+export MODEL=/path/to/Qwen3.8-27B
+export CUDA_VISIBLE_DEVICES=3 PORT=18603
+bash run.sh base-a triton-a
+export REPLAY=base-d
+bash run.sh base-d triton-d pack-d leanpack-j
+python collect.py base-a triton-a base-d triton-d pack-d leanpack-j
+# 也可以单独开一个服务，不启动客户端
+unset REPLAY
+bash serve.sh lean-manual
+```
+
+每个模式名后可用连字符加一个唯一标签，例如 triton-next。独立微测使用 `python sweep.py`、`python check_conv.py`、`python check_norm.py`。原始日志有厂商诊断输出，JSON 行分别以 {"spec"、{"ds"、{"kind" 开头。
