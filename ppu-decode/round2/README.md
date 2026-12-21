@@ -75,3 +75,23 @@ bash serve.sh leanfa-manual
 ```
 
 模式名中 view 保留合并投影的切片视图，消除 48 次 clone，fixed 启用保留厂商 GEMV 的特化图，norm 使用 [自写残差 RMSNorm 和门控 RMSNorm](norm.py)。2 号卡 norm-e 对 triton-e 从 38.706 提升到 39.041 tok/s，含 GDN 和投影融合的 leanpacknorm-e 达 39.530 tok/s。以上涉及归约顺序变化，不保持逐 token 一致。MLP 和其他组合见 [第三轮](../round3/README.md)。
+
+## 页边界和长输出
+
+[stress.py](stress.py) 测试 1、2、15、16、17、64、512、768、783、784、785、1024、1536、1984 个输入 token，分别固定生成 48 个 token。再串行生成 3 条 1024 token 回答，重试最短输入，验证状态复用。页长为 784。每次均有独立预热，开启 ignore_eos，同时检查生成记录中的停止 ID。长请求 1023 个间隔用于全程速度，每个 256 token 分段单独使用 255 个间隔。下表均为 3 个请求的中位数，设备为 4 号卡。
+
+|模式|全程 tok/s|1–256|257–512|513–768|769–1024|与原版完整 ID 相同|
+|---|---:|---:|---:|---:|---:|---:|
+|base-long|38.292|38.358|38.351|38.254|38.193|对照|
+|leanfa-long|38.618|38.667|38.678|38.606|38.528|18/18|
+|leanpackviewnormglumv-long|40.395|40.498|40.419|40.367|40.313|8/18|
+
+这三组的长请求都没有提前出现 EOS。保守方案提高了 0.85%，第三轮组合提高了 5.49%，后者的三条长回答均与原版有差异。所有原始输出 ID 和逐 token SSE 时间见 [results/stress](results/stress)。
+
+```bash
+python3 check_stress.py base-long leanfa-long leanpackviewnormglumv-long
+# 在独立的空闲卡复测
+export MODEL=/path/to/Qwen3.8-27B CUDA_VISIBLE_DEVICES=4 PORT=18604
+STRESS=1 bash run.sh base-retest leanfa-retest
+python3 check_stress.py --collect-device "$CUDA_VISIBLE_DEVICES" base-retest leanfa-retest
+```

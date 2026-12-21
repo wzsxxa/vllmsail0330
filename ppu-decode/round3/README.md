@@ -41,3 +41,20 @@ python verify.py base-mytest leanpacknorm-mytest leanpacknormglu-mytest
 ```
 
 如需固定前缀重放，先按 [第二轮](../round2/README.md) 生成本地 base-a 与 base-d 记录，然后为服务设置 REPLAY=base-d。
+
+## 自写投影叠加效果
+
+在 3 号卡使用相同的 8 条真实提示，16 道短题的输出全部与原版相同，均答对 13 道。三个组合的自由长回答都与原版不同。与 base-j 比较时，每组的 8 次配对测速都提高了。
+
+|模式|tok/s 中位数|相对 base-j|kernel/步|自写 GEMV|融合 SwiGLU|厂商 GEMV|
+|---|---:|---:|---:|---:|---:|---:|
+|leanpacknormmv-m|40.651|+5.35%|740|208|0|49|
+|leanpacknormglumv-m|40.750|+5.61%|676|144|64|49|
+|leanpackviewnormglumvfixed-v|40.872|+5.92%|629|144|64|49|
+
+各组重放与 base-d 相比，首选 token 均为 474/477 一致。最后一项保留切片视图并特化单 token 图。64 个融合 SwiGLU 每个替代原来的 gate/up GEMV 和激活。仅把自写 GEMV 换成带激活的版本，在上述第二行比第一行再快约 0.25%。比较时要注意计数口径，Inductor 生成的激活 kernel 可能也带有 striped_mv 字样，统计脚本对自写 _mv 使用完整名称匹配。
+
+```bash
+cd ../round2
+python3 verify.py base-j leanpacknormmv-m leanpacknormglumv-m leanpackviewnormglumvfixed-v
+```

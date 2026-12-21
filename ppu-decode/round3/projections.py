@@ -5,11 +5,17 @@ from swizzle import candidate
 
 def install(mode):
     from vllm.model_executor.layers.linear import UnquantizedLinearMethod
+    from vllm.model_executor.layers.vocab_parallel_embedding import UnquantizedEmbeddingMethod
     from vllm.model_executor.models.qwen2_moe import Qwen2MoeMLP
 
     choices = {(5120,6144):128, (14336,5120):128, (5120,17408):256}
     if "glu" not in mode:
         choices[(34816,5120)] = 64
+    if "wide" in mode:
+        choices[(16480,5120)] = 32
+    if "head" in mode:
+        choices[(248320,5120)] = 128
+    original_embedding = UnquantizedEmbeddingMethod.apply
     original = UnquantizedLinearMethod.apply
     old_mlp = Qwen2MoeMLP.forward
 
@@ -45,6 +51,12 @@ def install(mode):
             return project(x,layer.weight)
         return original(self,layer,x,bias)
 
+    def embedding(self,layer,x,bias=None):
+        if (bias is None and layer.weight.dtype == x.dtype == torch.bfloat16
+                and tuple(layer.weight.shape) == (248320,5120)):
+            return project(x,layer.weight)
+        return original_embedding(self,layer,x,bias)
+
     def mlp(self,x):
         layer = self.gate_up_proj
         if (layer.bias is not None or self.expert_gate is not None
@@ -56,5 +68,7 @@ def install(mode):
 
     if "mv" in mode:
         UnquantizedLinearMethod.apply = apply
+    if "head" in mode:
+        UnquantizedEmbeddingMethod.apply = embedding
     if "glu" in mode:
         Qwen2MoeMLP.forward = mlp

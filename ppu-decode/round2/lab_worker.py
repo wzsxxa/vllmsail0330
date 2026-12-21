@@ -17,7 +17,7 @@ def rewrite_once(code, old, new):
     return code.replace(old, new)
 
 
-def fuse_gdn(gdn, packed, keep_view=False):
+def fuse_gdn(gdn, packed, keep_view=False, wide=False):
     cls = gdn.QwenGatedDeltaNetAttention
     original = cls.forward_cuda
     src = dedent(inspect.getsource(original))
@@ -26,6 +26,9 @@ def fuse_gdn(gdn, packed, keep_view=False):
     ba, _ = self.in_proj_ba(hidden_states)""", """    packed = torch.nn.functional.linear(hidden_states, self.packed_weight)
     mixed_qkvz, ba = packed.split([16384, 96], dim=-1)
     mixed_qkvz = mixed_qkvz.contiguous()""")
+        if wide:
+            src = rewrite_once(src, "torch.nn.functional.linear(hidden_states, self.packed_weight)",
+                               "torch.ops.decode_lab.striped_mv(hidden_states, self.packed_weight)")
         if keep_view:
             src = rewrite_once(src, "    mixed_qkvz = mixed_qkvz.contiguous()", "")
     # The non-spec core below owns initialization for *every* path.
@@ -77,7 +80,7 @@ class LabWorker(Diagnostics, OpsWorker):
             install_norm()
         if test.startswith("lean"):
             self.decode_torch = install(self.device)
-            fuse_gdn(gdn, self.mode == "pack", "view" in test)
+            fuse_gdn(gdn, self.mode == "pack", "view" in test, "wide" in test)
         elif test not in ("norm",):
             raise ValueError(test)
         return result

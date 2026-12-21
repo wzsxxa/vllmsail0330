@@ -48,7 +48,10 @@ def load(tag):
         if "glu" in mode:
             assert r["counts"]["swiglu"] == 64
         if "mv" in mode:
-            assert r["counts"]["mv"] == (144 if "glu" in mode else 208)
+            expected = 144 if "glu" in mode else 208
+            expected += 48 if "wide" in mode else 0
+            expected += 1 if "head" in mode else 0
+            assert r["counts"]["mv"] == expected
     return d
 
 

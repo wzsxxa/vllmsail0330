@@ -13,9 +13,11 @@ OUT = ROOT / "results"
 
 
 def pick(name):
+    # Inductor often embeds adjacent op names (e.g. striped_mv) in unrelated kernels.
+    if name == "_mv":
+        return "mv"
     matchers = {
         "gemv": "gemvt_op",
-        "mv": "_mv",
         "swiglu": "_swiglu",
         "gate_rms": "_gate_rms",
         "residual_rms": "_residual_rms",
