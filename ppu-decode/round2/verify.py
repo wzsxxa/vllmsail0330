@@ -37,8 +37,18 @@ def load(tag):
             assert len(durations)==v and abs(sum(durations)-r["us"][k]) < 1e-5
         if tag.startswith("lean"):
             assert r["counts"]["conv_clear"] == 48 and r["counts"]["arange"] == 1
-        if "pack" in tag:
-            assert r["counts"]["gemv"] == 257
+        mode = tag.split("-")[0]
+        if "pack" in mode:
+            # Count one fused SwiGLU per replaced gate projection.
+            assert sum(r["counts"].get(name,0) for name in ("gemv","mv","swiglu")) == 257
+        if "norm" in mode:
+            assert r["counts"]["residual_rms"] == 128 and r["counts"]["gate_rms"] == 48
+        if "view" in mode:
+            assert "pack_copy" not in r["counts"]
+        if "glu" in mode:
+            assert r["counts"]["swiglu"] == 64
+        if "mv" in mode:
+            assert r["counts"]["mv"] == (144 if "glu" in mode else 208)
     return d
 
 

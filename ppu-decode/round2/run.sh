@@ -22,7 +22,7 @@ for tag in "$@"; do
     sleep 2
   done
   [[ "$ready" == 1 ]] || exit 1
-  python client.py "$tag"
+  if [[ "${STRESS:-0}" == 1 ]]; then python stress.py "$tag"; else python client.py "$tag"; fi
   stop_service
   trap - EXIT
   sleep 3

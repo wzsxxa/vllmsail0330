@@ -15,6 +15,11 @@ OUT = ROOT / "results"
 def pick(name):
     matchers = {
         "gemv": "gemvt_op",
+        "mv": "_mv",
+        "swiglu": "_swiglu",
+        "gate_rms": "_gate_rms",
+        "residual_rms": "_residual_rms",
+        "pack_copy": "clone_split_with_sizes",
         "flash": "FlashAttnFwd",
         "unified": "kernel_unified_attention",
         "combine": "reduce_segments",

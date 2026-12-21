@@ -60,3 +60,18 @@ bash serve.sh lean-manual
 ```
 
 每个模式名后可用连字符加一个唯一标签，例如 triton-next。独立微测使用 `python sweep.py`、`python check_conv.py`、`python check_norm.py`。原始日志有厂商诊断输出，JSON 行分别以 {"spec"、{"ds"、{"kind" 开头。
+
+## 仅优化 GDN 的交叉验证
+
+在 4 号卡按 base-g → leanfa-g → leanfa-h → base-h 的顺序各自重启。保留原版 FlashAttention 和全部 305 次厂商 GEMV。GDN 的每层 3 次独立操作被消除，分别是 BA 整理、输出初始化和 PLA 索引生成，总 kernel 数从 900 降到 756。第一轮为 38.405 → 38.689 tok/s，第二轮为 38.400 → 38.672 tok/s，增幅分别为 0.738% 和 0.710%。每轮 8 个输入全部更快，全部生成 ID、短题答案和三个重放文件的 SHA256 一致。4 号卡与 3 号卡上的 lean 对 Triton 基线也分别快了 0.74% 和 0.77%，同样没有检测出输出差异。
+
+```bash
+python3 verify.py base-g leanfa-g
+python3 verify.py base-h leanfa-h
+python3 verify.py triton-j lean-j
+# 从本目录启动 GDN 优化版，服务默认只监听本机
+export MODEL=/path/to/Qwen3.8-27B CUDA_VISIBLE_DEVICES=3 PORT=18603
+bash serve.sh leanfa-manual
+```
+
+模式名中 view 保留合并投影的切片视图，消除 48 次 clone，fixed 启用保留厂商 GEMV 的特化图，norm 使用 [自写残差 RMSNorm 和门控 RMSNorm](norm.py)。2 号卡 norm-e 对 triton-e 从 38.706 提升到 39.041 tok/s，含 GDN 和投影融合的 leanpacknorm-e 达 39.530 tok/s。以上涉及归约顺序变化，不保持逐 token 一致。MLP 和其他组合见 [第三轮](../round3/README.md)。

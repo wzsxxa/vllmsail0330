@@ -1,0 +1,43 @@
+# ZW810E 的 GEMV 读取顺序与 SwiGLU 融合
+
+这一轮针对单请求的 MLP。所有投影权重仍是 BF16，乘加使用 FP32 累积，不减少词表、参数或层数。服务配置沿用 [第二轮](../round2/README.md)，单次只使用一张卡。端到端的请求记录与精简 trace 均放在 [第二轮结果目录](../round2/results)。
+
+## 首个端到端结果
+
+3 号卡短上下文，8 个中英文提示词，每个生成 256 个 token。每个服务独立启动，预热后串行请求，采集与重放另发请求。
+
+|模式|tok/s 中位数|相对 base-j|kernel/步|固定输入首选 token 与原版一致|
+|---|---:|---:|---:|---:|
+|base-j|38.587|基线|900|477/477|
+|leanpack-j|39.399|+2.10%|740|475/477|
+|leanpacknorm-m|39.790|+3.12%|740|474/477|
+|leanpacknormglu-m|40.241|+4.29%|676|472/477|
+
+最后两行只差 SwiGLU 融合。每步有 64 个 _swiglu，完整服务中每个平均约 156 µs。最终组合的 16 道短题与原版答案相同。8 条自由长回答均出现分叉。数值变化来自不同投影形状、归约顺序和注意力后端等因素，不能把组合的所有差异归因于该融合。若希望尽可能复现原版，优先用第二轮的 leanfa。
+
+## 代码对应关系
+
+- [memory.py](memory.py) 交替访问 8 个不同的矩阵。read 是顺序读取加局部归约，用于估计这类 kernel 的数据读取速度，不能代表硬件标称带宽。mm 测试原生 GEMV 与不同行尾填充，mv 改变行数、列分块、warp 数、缓存请求、程序到行的映射以及累加器配置。记录 GB/s 时只计算权重有效字节数。
+- [swizzle.py](swizzle.py) 为每个程序分配一个输出行。交错访问只是重新排列行的计算顺序，权重不重排。融合版本同时处理 gate 和 up 对应行，按 BF16 边界舍入点积，再以 FP32 计算 SiLU 和乘积，最终写回 BF16。词表大矩阵用两份权重，其余用八份。
+- [native.cu](native.cu) 用容器 nvcc 编译。检查 128 位读取、不同线程块形状、行顺序和分组累加。结果保存在 native.jsonl。这个实现仅用于微测，不作为实际服务依赖。
+- [mlp.py](mlp.py) 从本地 checkpoint 每四层取一层，共 16 层。随机输入固定，各层独立计算，每层包含两个投影和中间激活。初测有明显时间漂移，追加 [compare_mlp.py](compare_mlp.py) 在每个候选前后插入原版，取两侧基线均值除以候选时间再减一。四轮中位数显示，随机权重微测最快的 16 warp 连续读取融合在实际 MLP 上慢约 0.86%，改用 8 warp、64 组交错读取后快约 1.57%。这类微测只用来筛选候选。
+- [projections.py](projections.py) 在测试 Worker 内注册算子。模式中 glu 只替换 MLP 的 gate/up 和中间激活，mv 处理适用的单 token 投影，两者可组合。多 token 的 gate/up 仍用原生线性层和 FP32 激活。编译缓存按模式隔离。只在当前单卡固定权重的 Qwen3.8-27B 环境中测试。
+
+## 复现
+
+```bash
+export CUDA_VISIBLE_DEVICES=3 MODEL=/path/to/Qwen3.8-27B
+python memory.py
+python swizzle.py
+bash build.sh && python native.py
+python mlp.py
+python compare_mlp.py
+cd ../round2
+python verify.py base-j leanpacknorm-m leanpacknormglu-m
+# 测速，重新启动三个服务
+bash run.sh base-mytest leanpacknorm-mytest leanpacknormglu-mytest
+python collect.py base-mytest leanpacknorm-mytest leanpacknormglu-mytest
+python verify.py base-mytest leanpacknorm-mytest leanpacknormglu-mytest
+```
+
+如需固定前缀重放，先按 [第二轮](../round2/README.md) 生成本地 base-a 与 base-d 记录，然后为服务设置 REPLAY=base-d。

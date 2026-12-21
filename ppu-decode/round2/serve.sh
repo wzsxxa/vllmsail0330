@@ -6,18 +6,18 @@ mode=${tag%%-*}
 [[ "$tag" =~ ^[a-z0-9_]+(-[a-zA-Z0-9_]+)?$ ]] || exit 2
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-3}
 [[ "$CUDA_VISIBLE_DEVICES" =~ ^[0-9]+$ ]] || exit 2
-export PYTHONPATH="$PWD:$PWD/..:$PWD/../../ppu-arange:$PWD/../../ppu-profiler${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD:$PWD/../round3:$PWD/..:$PWD/../../ppu-arange:$PWD/../../ppu-profiler${PYTHONPATH:+:$PYTHONPATH}"
 export PPU_PROFILE_DIR="$PWD/.local/$tag"
 export VLLM_USE_AOT_COMPILE=0 VLLM_CACHE_ROOT="$PWD/.local/cache/$mode"
 mkdir -p "$PPU_PROFILE_DIR"
 export EXPERIMENT="$mode"
 worker=window_worker.WindowWorker
-if [[ "$mode" == staticmm ]]; then
+if [[ "$mode" == staticmm || "$mode" == *fixed ]]; then
   export VLLM_ENABLE_INDUCTOR_COORDINATE_DESCENT_TUNING=0 VLLM_ENABLE_INDUCTOR_MAX_AUTOTUNE=0
 fi
 backend=TRITON_ATTN
 extra=()
-if [[ "$mode" == static* ]]; then
+if [[ "$mode" == static* || "$mode" == *fixed ]]; then
   extra=(--compilation-config '{"compile_sizes":[1]}')
 fi
 case "$mode" in
@@ -35,6 +35,7 @@ if [[ -n "${REPLAY:-}" ]]; then
 fi
 case "$mode" in
   static|staticmm) worker=static_worker.StaticWorker ;;
+  *fixed) worker=static_worker.SpecializedLabWorker ;;
   staticpack) worker=static_worker.StaticPackWorker ;;
 esac
 echo $$ >"$PPU_PROFILE_DIR/pid"

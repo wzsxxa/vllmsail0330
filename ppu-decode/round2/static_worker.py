@@ -1,5 +1,6 @@
 """Use a stable contiguous [3, 1] M-RoPE input for compile_sizes=[1]."""
 import torch
+from lab_worker import LabWorker
 from replay_worker import CheckWorker, CheckPackWorker
 
 
@@ -27,4 +28,8 @@ class StaticWorker(StaticPosition, CheckWorker):
 
 
 class StaticPackWorker(StaticPosition, CheckPackWorker):
+    pass
+
+
+class SpecializedLabWorker(StaticPosition, LabWorker):
     pass
