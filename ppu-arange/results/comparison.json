@@ -1,0 +1,311 @@
+{
+  "base": {
+    "requests": {
+      "run0": {
+        "name": "run0",
+        "tokens": 256,
+        "ttft_ms": 59.541450813412666,
+        "tpot_ms": 25.901378008226555,
+        "decode_tps": 38.60798447412293,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      },
+      "run1": {
+        "name": "run1",
+        "tokens": 256,
+        "ttft_ms": 56.793082505464554,
+        "tpot_ms": 25.945457527596577,
+        "decode_tps": 38.54239220627973,
+        "token_sha256": "4e09ee3cad809e8fc5a6a1bb053662cddad7788dc452ed04c51b5a6da2a4bcb2"
+      },
+      "run2": {
+        "name": "run2",
+        "tokens": 256,
+        "ttft_ms": 57.702199555933475,
+        "tpot_ms": 25.95866913450699,
+        "decode_tps": 38.522776141504686,
+        "token_sha256": "550941974589f09cc322bf753f7f530e0923d9ad7425446693fc36a2c1bbd56e"
+      },
+      "run3": {
+        "name": "run3",
+        "tokens": 256,
+        "ttft_ms": 61.76150683313608,
+        "tpot_ms": 25.916802492357938,
+        "decode_tps": 38.585006784493146,
+        "token_sha256": "9219a6243a1d5d894f21884cc9c9909e4de974b0a358ea6c1378b1df8f7b423b"
+      },
+      "run4": {
+        "name": "run4",
+        "tokens": 256,
+        "ttft_ms": 64.459347166121,
+        "tpot_ms": 25.89171942615626,
+        "decode_tps": 38.6223866998104,
+        "token_sha256": "600a4de2b536482b409afca3d2b7cf4a2761bf96f27d646c8bb07c9c9bdb4b53"
+      },
+      "early": {
+        "name": "early",
+        "tokens": 256,
+        "ttft_ms": 564.4857240840793,
+        "tpot_ms": 26.77054364307254,
+        "decode_tps": 37.35448982033549,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      },
+      "middle": {
+        "name": "middle",
+        "tokens": 256,
+        "ttft_ms": 700.948785059154,
+        "tpot_ms": 27.20403322840438,
+        "decode_tps": 36.75925520322759,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      }
+    },
+    "median_tps": 38.585006784493146,
+    "median_tpot_ms": 25.91680249235794,
+    "early": [
+      {
+        "step": 1,
+        "kernels": 900,
+        "arange": 49,
+        "paired": 48,
+        "delta": 48,
+        "paired_us": 57.28,
+        "gemv_us": 23340.706,
+        "kernel_us": 25315.94,
+        "span_us": 27145.65625
+      },
+      {
+        "step": 2,
+        "kernels": 900,
+        "arange": 49,
+        "paired": 48,
+        "delta": 48,
+        "paired_us": 56.800000000000004,
+        "gemv_us": 23331.105,
+        "kernel_us": 25303.181,
+        "span_us": 25548.1015625
+      },
+      {
+        "step": 3,
+        "kernels": 900,
+        "arange": 49,
+        "paired": 48,
+        "delta": 48,
+        "paired_us": 57.0,
+        "gemv_us": 23318.745,
+        "kernel_us": 25289.38,
+        "span_us": 25535.6181640625
+      },
+      {
+        "step": 4,
+        "kernels": 900,
+        "arange": 49,
+        "paired": 48,
+        "delta": 48,
+        "paired_us": 57.04,
+        "gemv_us": 23335.107,
+        "kernel_us": 25307.062,
+        "span_us": 25553.9404296875
+      }
+    ],
+    "middle": [
+      {
+        "step": 128,
+        "kernels": 900,
+        "arange": 49,
+        "paired": 48,
+        "delta": 48,
+        "paired_us": 60.56,
+        "gemv_us": 23402.295000000002,
+        "kernel_us": 25435.387,
+        "span_us": 26839.39453125
+      },
+      {
+        "step": 129,
+        "kernels": 900,
+        "arange": 49,
+        "paired": 48,
+        "delta": 48,
+        "paired_us": 57.68,
+        "gemv_us": 23397.217,
+        "kernel_us": 25434.267,
+        "span_us": 25684.3076171875
+      },
+      {
+        "step": 130,
+        "kernels": 900,
+        "arange": 49,
+        "paired": 48,
+        "delta": 48,
+        "paired_us": 58.160000000000004,
+        "gemv_us": 23420.415,
+        "kernel_us": 25452.147,
+        "span_us": 25700.70703125
+      },
+      {
+        "step": 131,
+        "kernels": 900,
+        "arange": 49,
+        "paired": 48,
+        "delta": 48,
+        "paired_us": 57.88,
+        "gemv_us": 23412.013,
+        "kernel_us": 25442.588,
+        "span_us": 25694.1884765625
+      }
+    ]
+  },
+  "cached": {
+    "requests": {
+      "run0": {
+        "name": "run0",
+        "tokens": 256,
+        "ttft_ms": 59.78832673281431,
+        "tpot_ms": 25.880327419030902,
+        "decode_tps": 38.63938750885576,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      },
+      "run1": {
+        "name": "run1",
+        "tokens": 256,
+        "ttft_ms": 54.84744440764189,
+        "tpot_ms": 25.973445892918345,
+        "decode_tps": 38.500859844424795,
+        "token_sha256": "4e09ee3cad809e8fc5a6a1bb053662cddad7788dc452ed04c51b5a6da2a4bcb2"
+      },
+      "run2": {
+        "name": "run2",
+        "tokens": 256,
+        "ttft_ms": 56.55432678759098,
+        "tpot_ms": 25.935944261065885,
+        "decode_tps": 38.55652949953183,
+        "token_sha256": "550941974589f09cc322bf753f7f530e0923d9ad7425446693fc36a2c1bbd56e"
+      },
+      "run3": {
+        "name": "run3",
+        "tokens": 256,
+        "ttft_ms": 55.47016113996506,
+        "tpot_ms": 25.933010342950915,
+        "decode_tps": 38.560891573153555,
+        "token_sha256": "9219a6243a1d5d894f21884cc9c9909e4de974b0a358ea6c1378b1df8f7b423b"
+      },
+      "run4": {
+        "name": "run4",
+        "tokens": 256,
+        "ttft_ms": 53.61097306013107,
+        "tpot_ms": 25.93487459143587,
+        "decode_tps": 38.55811974237256,
+        "token_sha256": "600a4de2b536482b409afca3d2b7cf4a2761bf96f27d646c8bb07c9c9bdb4b53"
+      },
+      "early": {
+        "name": "early",
+        "tokens": 256,
+        "ttft_ms": 597.2306737676263,
+        "tpot_ms": 26.633245432201555,
+        "decode_tps": 37.54705758806722,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      },
+      "middle": {
+        "name": "middle",
+        "tokens": 256,
+        "ttft_ms": 511.1048547551036,
+        "tpot_ms": 26.656975516793775,
+        "decode_tps": 37.513633134036695,
+        "token_sha256": "348c02dfb67f0acdf9a7f3bc4233a3c47497419ea0f8411e2f5f30c3d687d0a2"
+      }
+    },
+    "median_tps": 38.55811974237256,
+    "median_tpot_ms": 25.93487459143587,
+    "early": [
+      {
+        "step": 1,
+        "kernels": 852,
+        "arange": 1,
+        "paired": 0,
+        "delta": 48,
+        "paired_us": 0,
+        "gemv_us": 23339.725,
+        "kernel_us": 25256.081,
+        "span_us": 27243.517578125
+      },
+      {
+        "step": 2,
+        "kernels": 852,
+        "arange": 1,
+        "paired": 0,
+        "delta": 48,
+        "paired_us": 0,
+        "gemv_us": 23330.484,
+        "kernel_us": 25245.682,
+        "span_us": 25478.2001953125
+      },
+      {
+        "step": 3,
+        "kernels": 852,
+        "arange": 1,
+        "paired": 0,
+        "delta": 48,
+        "paired_us": 0,
+        "gemv_us": 23329.405,
+        "kernel_us": 25241.681,
+        "span_us": 25475.0810546875
+      },
+      {
+        "step": 4,
+        "kernels": 852,
+        "arange": 1,
+        "paired": 0,
+        "delta": 48,
+        "paired_us": 0,
+        "gemv_us": 23332.166,
+        "kernel_us": 25245.682,
+        "span_us": 25478.0009765625
+      }
+    ],
+    "middle": [
+      {
+        "step": 128,
+        "kernels": 852,
+        "arange": 1,
+        "paired": 0,
+        "delta": 48,
+        "paired_us": 0,
+        "gemv_us": 23626.81,
+        "kernel_us": 25651.742,
+        "span_us": 27010.7900390625
+      },
+      {
+        "step": 129,
+        "kernels": 852,
+        "arange": 1,
+        "paired": 0,
+        "delta": 48,
+        "paired_us": 0,
+        "gemv_us": 23605.052,
+        "kernel_us": 25626.662,
+        "span_us": 25873.18359375
+      },
+      {
+        "step": 130,
+        "kernels": 852,
+        "arange": 1,
+        "paired": 0,
+        "delta": 48,
+        "paired_us": 0,
+        "gemv_us": 23614.369,
+        "kernel_us": 25643.024,
+        "span_us": 25892.5849609375
+      },
+      {
+        "step": 131,
+        "kernels": 852,
+        "arange": 1,
+        "paired": 0,
+        "delta": 48,
+        "paired_us": 0,
+        "gemv_us": 23616.89,
+        "kernel_us": 25648.623,
+        "span_us": 25894.7431640625
+      }
+    ]
+  },
+  "identical_token_streams": true
+}

@@ -1,0 +1,2 @@
+PASS batch 1 8 steps: output, state, offsets
+PASS batch 2 8 steps: output, state, offsets
