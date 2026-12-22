@@ -1,6 +1,9 @@
 # 单独替换 Qwen3.8-27B 的 BF16 GEMV
 
-当前使用 [支持动态输入行数的版本](batched/README.md)。服务和实验入口默认指向该版本，完整实现见 [projection.py](batched/projection.py)。单请求仅用于测速，权重形状固定，输入行数来自运行时张量。
+当前版本支持动态输入行数。单请求仅用于测速。
+
+- [GEMV 优化源码](gemv_adapter/README.md) 包含独立 Worker、线性层替换逻辑、Triton kernel 和权重形状表。
+- [实验与验证](batched/README.md) 包含带采集功能的 Worker、随机矩阵测试、GSM8K 和[已有结果](batched/results/b1/README.md)。下方脚本使用实验入口，和独立 Worker 共用同一份优化代码。
 
 ```bash
 export MODEL=/path/to/Qwen3.8-27B CUDA_VISIBLE_DEVICES=3 PORT=18603

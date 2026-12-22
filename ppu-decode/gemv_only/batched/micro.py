@@ -10,8 +10,8 @@ import torch
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT.parent), str(ROOT.parent.parent / "round3")]
 from memory import timing
-from projection import launch
-from shapes import PROJECTIONS
+from gemv_adapter.kernels import launch
+from gemv_adapter.shapes import PROJECTIONS
 
 
 SEED = 20261221

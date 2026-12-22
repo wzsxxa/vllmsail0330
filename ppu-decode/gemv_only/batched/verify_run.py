@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 import report
-from shapes import PROJECTIONS
+from gemv_adapter.shapes import PROJECTIONS
 
 
 def verify(run, export):

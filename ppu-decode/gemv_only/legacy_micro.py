@@ -6,7 +6,7 @@ from statistics import median
 import sys
 
 import torch
-from shapes import PROJECTIONS
+from gemv_adapter.shapes import PROJECTIONS
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "round3"))

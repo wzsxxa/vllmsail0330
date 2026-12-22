@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 LOCAL = ROOT / ".local"
 sys.path.insert(0, str(ROOT.parent))
 from gdn_pack import gsm8k
-from shapes import PROJECTIONS
+from gemv_adapter.shapes import PROJECTIONS
 
 POST = "triton_red_fused__to_copy_add_fused_add_rms_norm_1"
 NEXT = "triton_red_fused__to_copy_add_fused_add_rms_norm_3"

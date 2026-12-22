@@ -60,6 +60,6 @@ class CheckWorker(Worker):
 class GemvWorker(CheckWorker):
     def init_device(self):
         result = super().init_device()
-        from projection import install
+        from gemv_adapter.patch import install
         install()
         return result
