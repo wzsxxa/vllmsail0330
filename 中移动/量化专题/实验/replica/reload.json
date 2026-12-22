@@ -1,0 +1,307 @@
+{
+  "records": [
+    {
+      "n": 12288,
+      "k": 5120,
+      "b": 8,
+      "g": 5120,
+      "name": "self_attn.q_proj",
+      "version": 1,
+      "layout": "row-int8",
+      "sha256": "e470cc1dedff163e9f47e9e4d22b2fd3dfbdc9dfa00f9565bf3511257f4f3ae5",
+      "file": 62939408,
+      "payload": 62939136,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 12288,
+      "k": 5120,
+      "b": 4,
+      "g": 64,
+      "name": "self_attn.q_proj",
+      "version": 1,
+      "layout": "half-row-pair-offset8",
+      "sha256": "1d1255ffe76ac46d38b9414a07b6399e001e0e9685e728dbd8234aae3be06cba",
+      "file": 33423648,
+      "payload": 33423360,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 1024,
+      "k": 5120,
+      "b": 8,
+      "g": 5120,
+      "name": "self_attn.k_proj",
+      "version": 1,
+      "layout": "row-int8",
+      "sha256": "37b289604aafd349bafc59b23b382196a75bb251e390753aaec8e8d5189d80b4",
+      "file": 5245192,
+      "payload": 5244928,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 1024,
+      "k": 5120,
+      "b": 4,
+      "g": 64,
+      "name": "self_attn.k_proj",
+      "version": 1,
+      "layout": "half-row-pair-offset8",
+      "sha256": "c5ad868e866d18ab66be7da24e57b8d2235d38ac0cd76f3fcaa8b7aa7a811e9e",
+      "file": 2785560,
+      "payload": 2785280,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 1024,
+      "k": 5120,
+      "b": 8,
+      "g": 5120,
+      "name": "self_attn.v_proj",
+      "version": 1,
+      "layout": "row-int8",
+      "sha256": "c3d8406c48cf9b5666cb5066012e08a1f42cfdaffa6e334c4951dd18494b87bf",
+      "file": 5245192,
+      "payload": 5244928,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 1024,
+      "k": 5120,
+      "b": 4,
+      "g": 64,
+      "name": "self_attn.v_proj",
+      "version": 1,
+      "layout": "half-row-pair-offset8",
+      "sha256": "9c1c7a0457a1be167441313143128755e615b73f697f86a40eae0165cae8c24a",
+      "file": 2785560,
+      "payload": 2785280,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 5120,
+      "k": 17408,
+      "b": 8,
+      "g": 17408,
+      "name": "mlp.down_proj",
+      "version": 1,
+      "layout": "row-int8",
+      "sha256": "75d391d1b8885276d7c2c4b71abb0a715d13b1e2fcfbd0a3e06b936677a694fe",
+      "file": 89139472,
+      "payload": 89139200,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 5120,
+      "k": 17408,
+      "b": 4,
+      "g": 64,
+      "name": "mlp.down_proj",
+      "version": 1,
+      "layout": "half-row-pair-offset8",
+      "sha256": "f636e26999a644affd48b391d9bb97633d692185a806d102eb54100c5f236317",
+      "file": 47350048,
+      "payload": 47349760,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 17408,
+      "k": 5120,
+      "b": 8,
+      "g": 5120,
+      "name": "mlp.gate_proj",
+      "version": 1,
+      "layout": "row-int8",
+      "sha256": "4be87ad28d15a2ce6cffa0f162595b767748290b9d31cf1e70c336cc732ff378",
+      "file": 89164048,
+      "payload": 89163776,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 17408,
+      "k": 5120,
+      "b": 4,
+      "g": 64,
+      "name": "mlp.gate_proj",
+      "version": 1,
+      "layout": "half-row-pair-offset8",
+      "sha256": "ee8f12c07219f5d433cd6cccc7e1eefd2b268e70be1c270f382ed3d4a00bef9d",
+      "file": 47350048,
+      "payload": 47349760,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 17408,
+      "k": 5120,
+      "b": 8,
+      "g": 5120,
+      "name": "mlp.up_proj",
+      "version": 1,
+      "layout": "row-int8",
+      "sha256": "18b0ffd696c6b501f5b1f2711cd8bdd4861c0d29e390eec97be6199a1d12f262",
+      "file": 89164048,
+      "payload": 89163776,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    },
+    {
+      "n": 17408,
+      "k": 5120,
+      "b": 4,
+      "g": 64,
+      "name": "mlp.up_proj",
+      "version": 1,
+      "layout": "half-row-pair-offset8",
+      "sha256": "00bb603a7a6ecac11d194887a39a9590ff862b1acb475ff9748a02d6f679b2c8",
+      "file": 47350040,
+      "payload": 47349760,
+      "max_diff": 0.0,
+      "negative": [
+        "version",
+        "g",
+        "name",
+        "content"
+      ]
+    }
+  ],
+  "pairs": 225,
+  "cases": [
+    [
+      4,
+      0,
+      1.1920928955078125e-07,
+      0.0
+    ],
+    [
+      4,
+      1e-09,
+      1.1920928955078125e-07,
+      0.0
+    ],
+    [
+      4,
+      -1e-07,
+      1.1920928955078125e-07,
+      -1.1920928955078125e-07
+    ],
+    [
+      4,
+      1e-05,
+      1.430511474609375e-06,
+      1.0013580322265625e-05
+    ],
+    [
+      4,
+      -0.125,
+      0.017852783203125,
+      -0.125
+    ],
+    [
+      4,
+      0.25,
+      0.03570556640625,
+      0.25
+    ],
+    [
+      8,
+      0,
+      1.1920928955078125e-07,
+      0.0
+    ],
+    [
+      8,
+      1e-09,
+      1.1920928955078125e-07,
+      0.0
+    ],
+    [
+      8,
+      -1e-07,
+      1.1920928955078125e-07,
+      -1.1920928955078125e-07
+    ],
+    [
+      8,
+      1e-05,
+      1.1920928955078125e-07,
+      1.0013580322265625e-05
+    ],
+    [
+      8,
+      -0.125,
+      0.00098419189453125,
+      -0.125
+    ],
+    [
+      8,
+      0.25,
+      0.0019683837890625,
+      0.25
+    ]
+  ]
+}
