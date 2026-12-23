@@ -1,0 +1,55 @@
+{
+ "tag": "resumeA",
+ "seed": 987653,
+ "created": 1798012311.216314,
+ "arms": [
+  [
+   "raw",
+   1,
+   1440,
+   "reference"
+  ],
+  [
+   "ui",
+   6,
+   960,
+   "grammar"
+  ],
+  [
+   "joint",
+   6,
+   960,
+   "grammar"
+  ],
+  [
+   "focus",
+   6,
+   640,
+   "grammar"
+  ]
+ ],
+ "port": 38105,
+ "file": "a51ab4d5edd591f8952760149f838153b64a0cbc4239a76c1bf70fd685eca819",
+ "code": {
+  "actions.py": "42fdfeeadec37d7cafc9883465a25075f79eaf6409690f3128ed8646fd8c8bc1",
+  "agent.py": "4b3e9d94f5189c118507aa6dcb0ebcac52076b3ac014b309a89b3442a40a2c6a",
+  "bridge.py": "77cad53773c5656dffdf184d6da2efabbdabd0acdbea34e0efdf6897dc7dfb34",
+  "slides_agent.py": "1989afb62e83357e22a98867af9aad1d85c2206689d41cb920b9328e5196da64",
+  "fast.py": "2e3515bac80035035aa5e9224b50a1aeb092d416a04832c1ab5543457d1387c8",
+  "visual.py": "bea4820ac0bafc073ff9b4e2ecc1564424d060e6001c1bbcccff9c4bdcb9b9d0",
+  "equal.py": "d7620f3f2c02c118181c6df394c2b973a309045866fc0e222c74ffddde81e08c",
+  "both_apps.py": "a9642459488b919b16bb52eaa09633f9d99cd2959bf9f19e035f00f40b94f975",
+  "assurance.py": "7117f32d59e796f6d5a5fa0a8ae08315a875560fbe7549f17d141d20914217c2",
+  "flexible.py": "d6ed9a384fbc68bb15780fb9f3ce147e88ac31a86f5d0fab066a5c65ab9deb79",
+  "scopeedit.py": "c6cdc7e27b017f09cce22a92c5cc881dadde6973dd66ae61438f3106a6cbb804",
+  "plan20.py": "70bce948c2505057445b120b2c0ebd3dd7474def636d658f1205caa2b2c38416",
+  "fullscore.py": "eb7b6d0f820da7277b77fa4ae434ebd3bfc604aeff830bfe77822214da224b69",
+  "judge.py": "e906ab7f4fef7acdbe898d85a0351f9a1abaf67b456585977835747f9d573115",
+  "audit.py": "7f64e76802713e06c6a2b9283ad98e7998fc4c19634f391caddad147a14763a7",
+  "repair20.py": "443ad81a734a55e3845ffee27d8ba2054b43643bc61421e4d704ef7481359c88"
+ },
+ "panels": {
+  "selection": "4caa8e2d0d542cf9db72c7e31ec27566549e08c98ad53d7a20e0a531d4c1a424",
+  "transfer": "94a0e8876bab468187e02d3385a5a0343a5d2a550af7c08740dfe3c3b91972a5"
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "tag": "ept23a",
+  "cards": [
+    2,
+    3
+  ],
+  "port": 34092,
+  "argv": [
+    "ept23a",
+    "2,3",
+    "--mdl",
+    "models/ds16",
+    "--auto-attn",
+    "--port",
+    "34092",
+    "--enable-expert-parallel"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "models/ds16",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "34092",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "2",
+    "--pipeline-parallel-size",
+    "1",
+    "--enable-prefix-caching",
+    "--enable-expert-parallel"
+  ],
+  "checkpoint": {
+    "config.json": "f346286b0f1c8b044252fd54cb4fa78b9fab6472a6e8bebb9edfe03d414ea03d",
+    "model.safetensors.index.json": "d2cdb2f325f6682cf3ad1ad2526a9f979d857390b579380c0331d975136e0acf",
+    "tokenizer.json": "41f3bf64213da8c012d8bd0871a58a1fdf70463e8f08f110ddbb1082f529f669"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "2,3",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/ept23a",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797964660.2773032,
+  "pid": 1969760,
+  "runner": 1969757,
+  "ready": 287.9401873284951,
+  "rc": 0,
+  "end_ts": 1797965272.1325634
+}

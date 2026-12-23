@@ -1,0 +1,421 @@
+{
+  "origin": "https://github.com/xlang-ai/OSWorld",
+  "revision": "c357695dc49cef6aef5c9fd80fd47e3dcc65764d",
+  "manifest": "evaluation_examples/test_all.json",
+  "sha256": "47c54203369bd438abf279f6b9836bffc5aa43de6cbaccdfed546993f3fe9149",
+  "total": 368,
+  "cases": [
+    {
+      "domain": "libreoffice_impress",
+      "id": "5d901039-a89c-4bfb-967b-bf66f4df075e",
+      "name": "CPD_Background_Investigation_Process.pptx",
+      "sha256": "2f7644c666168178f7017b3fa47ba2f3c15bda2ae33740d11d9817169b7e469d",
+      "config_sha256": "23b1f8de916f3cf5940a147b45b02207dc9ea2f03ccad65be033e7cd84b5e408",
+      "eligibility": "single_input_in_place",
+      "metric": "check_image_stretch_and_center"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "af23762e-2bfd-4a1d-aada-20fa8de9ce07",
+      "name": "Forests.pptx",
+      "sha256": "6e419bdad3125280c829383cce1da1fa248081f5f6ed6a18e1890a11d4b48e10",
+      "config_sha256": "cb479b602a4db75f8e79b047ce12806c9d949dd5b12747a6deea0318e48b394f",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "9ec204e4-f0a3-42f8-8458-b772a6797cab",
+      "name": "MLA_Workshop_061X_Works_Cited.pptx",
+      "sha256": "15c5875d7731c3459a2b54e0934a53770e8c84fd206917ad280001bd821ff008",
+      "config_sha256": "65ba74a923f24a8e7bd4c774d6506a2be0af2331e68b7854e59c44eed3058903",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "ce88f674-ab7a-43da-9201-468d38539e4a",
+      "name": "AM_Last_Page_Template.pptx",
+      "sha256": "c5945a6b459e337e984fe20cd653527f544acc5ee5784802386fb07198d6c4ac",
+      "config_sha256": "21198431a3645242f715224c5d8d038abde98be268d1d2493e06340dc9cd4f17",
+      "eligibility": "single_input_in_place",
+      "metric": "check_slide_orientation_Portrait"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "3b27600c-3668-4abd-8f84-7bcdebbccbdb",
+      "name": "lec17-gui-events.pptx",
+      "sha256": "97439c9e711e67ad20a4223916c7f47e4ff8000b30d442035c9fe0eae4f14f76",
+      "config_sha256": "edd35392abce270634a2221dc86d7e067c802b582f910224691bb23c51ce7696",
+      "eligibility": "single_input_in_place",
+      "metric": "evaluate_presentation_fill_to_rgb_distance"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "ac9bb6cb-1888-43ab-81e4-a98a547918cd",
+      "name": "saa-format-guide.pptx",
+      "sha256": "edd9fc166f619bc7534ea1a5f6d8d10c365015ea2a022c8259e11965212a729c",
+      "config_sha256": "a66e099fa1f9ef67e4b54e815eededb479436ccddcdf7cd0a64862a679dc9010",
+      "eligibility": "single_input_in_place",
+      "metric": "check_page_number_colors"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "358aa0a7-6677-453f-ae35-e440f004c31e",
+      "name": "note-taking-strategies.pptx",
+      "sha256": "9928b7d3de0cf049a5c7b23c8d81c48287478b3ec82d49aa59a9ec404cc1a23c",
+      "config_sha256": "f78c79a312a63b1c054f0e44978f67f729bd10c2882a4548c69f05eca239a09e",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "73c99fb9-f828-43ce-b87a-01dc07faa224",
+      "name": "109_4.pptx",
+      "sha256": "7fe366f2e8115d3a92b027451dca5f698bd21be7320713faab1551b699075d22",
+      "config_sha256": "4e39170594bf42539c8d98c7b7172bebded1f411565f99720184dc79cba1ef22",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "15aece23-a215-4579-91b4-69eec72e18da",
+      "name": "134_2.pptx",
+      "sha256": "1c427fbc84bddf1354e1d9a4e48155ce0a90a30398d7eb3040ffce8f07cae285",
+      "config_sha256": "388fcc320c900cf2fe30771e15ca7b5f23bf46c51c35eefe3bccae6d38cfafdc",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "986fc832-6af2-417c-8845-9272b3a1528b",
+      "name": "154_3.pptx",
+      "sha256": "5ea88b468b11c3d4171b76eb614adf780b8aaf40b9dd0625930225e2fd399ccd",
+      "config_sha256": "513757644f7ff6766bec0b5040c5cf7f81632b7da6e16c634bdb2f1fd7fb1d2f",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "a434992a-89df-4577-925c-0c58b747f0f4",
+      "name": "16_2.pptx",
+      "sha256": "63093912c1dc5da7cf0bc6b7fca084f91796092ab5a9f2e83de82451be87ed55",
+      "config_sha256": "e8059005080b2fe8e339159d2521532dd751cb3ff2995908d1d4c21d89022ea2",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files_tolerant"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "7dbc52a6-11e0-4c9a-a2cb-1e36cfda80d8",
+      "name": "164_3.pptx",
+      "sha256": "54795256cccce007a440d43f71790722005000c29179a6f9b94f3efb608d2b25",
+      "config_sha256": "4fdf1d384383d641fe9b3f81fb9be5752c82d842b29cd94e50eb752efea5f615",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+      "name": "181_2.pptx",
+      "sha256": "3fbf86fae1ab28a8cec5a3193e788c65702f971a955eb0c9179e8c5c8eb2a3a7",
+      "config_sha256": "bff77e4b0e28f169db7a2b9bc78f6b31c2700cdc84989e93f82c858d4db04df3",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "8979838c-54a5-4454-a2b8-3d135a1a5c8f",
+      "name": "186_3.pptx",
+      "sha256": "2ada7eadb4250532b93db461592235b85c51e978c04676584b370f34f225ab4e",
+      "config_sha256": "752c4de6c3ef9b8837d5470fe38fcab30f508941cbec323834da758be6de8ebd",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "b8adbc24-cef2-4b15-99d5-ecbe7ff445eb",
+      "name": "189_4.pptx",
+      "sha256": "fe492d73a833ce61dc6342037c2fb34aa1494058a2136ca14ca68414560814fa",
+      "config_sha256": "a93c3b7cdea2f5aec211d0ed3b983e9437d8b9b28c806a2339883aed4a3702f3",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "2b94c692-6abb-48ae-ab0b-b3e8a19cb340",
+      "name": "201_6.pptx",
+      "sha256": "c253953b7f638a1731765c72d710efda473b33ebdd09d7216acdceae4d9b82b7",
+      "config_sha256": "553fdd2790235255ba2514c82e73914c959e33f95d854e58fac7291550ce8380",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "9cf05d24-6bd9-4dae-8967-f67d88f5d38a",
+      "name": "214_9.pptx",
+      "sha256": "60e215c7535332de2cf1fbb768f582cb079e75a679088ae70843cbacb191a5b8",
+      "config_sha256": "81097945d17c4bbe9a8a67c1f0e95ed3f78ba87b2037bfc8c8627db0fd2e3e59",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "08aced46-45a2-48d7-993b-ed3fb5b32302",
+      "name": "22_6.pptx",
+      "sha256": "87503abd332bdcd0bd505a3b1a057545b5a6c282a6aafc797111b98a9e8b6cf9",
+      "config_sha256": "ed01cef07e1c1a000326b245f8aba48cf6f02918c648e78aaeafb223e1e307c2",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "edb61b14-a854-4bf5-a075-c8075c11293a",
+      "name": "24_8.pptx",
+      "sha256": "5b9ca291664615d8344293cdfba2fc5b9dfa472c0b3ac9afa3bb12475e4be546",
+      "config_sha256": "686a848ef6597d97684f7a8564654339b5e6e33ed5eb97fea4c751111c71042b",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "39be0d19-634d-4475-8768-09c130f5425d",
+      "name": "41_3.pptx",
+      "sha256": "eb02ccbbf5f1c6f706663c1594077b25e8bfc2bafa2c0364e914345b105bc77a",
+      "config_sha256": "875be11cd9b384b5edb102a6e17556804c8677debcc8a610a55078ce1fd7cad4",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "ac1b39ff-ee4d-4483-abce-c117e98942f0",
+      "name": "55_10.pptx",
+      "sha256": "544ebdcebfcd8e2580e68a006650063cff7fd0bf080f24f5c8f2004b8a6a9a43",
+      "config_sha256": "d127aabadd790457854234980dc2772be2743fe2f4f6e7c69cb76d0083e6b4e1",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "f23acfd2-c485-4b7c-a1e7-d4303ddfe864",
+      "name": "69_4.pptx",
+      "sha256": "c443ffe641805559b1ac6e97882a1ae68cd337ac453554c8da44532d9d7b8fbb",
+      "config_sha256": "8ab7c55ffb7fbf89d5c25ba3c74160366015253d5eda75d81f7698b3f28cbd4c",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files",
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "70bca0cc-c117-427e-b0be-4df7299ebeb6",
+      "name": "71_6.pptx",
+      "sha256": "9a7345e1fa80d38659414aed0fc3b4d488fdd944d607a66c44a4b78d5bcbd684",
+      "config_sha256": "32b5f1f4ab24eea8563f60f72acbd7a26ae777d2c3b9cdb210a1520e24e65efb",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "af2d657a-e6b3-4c6a-9f67-9e3ed015974c",
+      "name": "9_1.pptx",
+      "sha256": "af0ba4350a65bb9c0529f3f7489d8de7153325b46ecfcff0c7844290d7b8d9bc",
+      "config_sha256": "5764462f0976e873e8d794ec96fdc7fd60cfc03545ac15f4b192138da0b6a4e3",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "57667013-ea97-417c-9dce-2713091e6e2a",
+      "name": "1_2.pptx",
+      "sha256": "94e039afca1b6088d72158aa16b8222c8a1fef0d48926c971cf6f420e7db56c5",
+      "config_sha256": "d395449ce347444b60751afaaba6711811cdedf6c1a8c8e4fc43451022f3f08b",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "0a211154-fda0-48d0-9274-eaac4ce5486d",
+      "name": "13_0.pptx",
+      "sha256": "ee71e0e479db834ca959f260c70e1058f3e47dce28b62a4b2faf8c42715c1958",
+      "config_sha256": "ed5b6fe1582842569f97acc70f6bc5d4e5eba65559ee136f98c635f69139e501",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "a53f80cd-4a90-4490-8310-097b011433f6",
+      "name": "21_0.pptx",
+      "sha256": "ad783898cd02f817ddc9628718d8ac3a4a323a56db88bf7862d1390a2ae9ca5a",
+      "config_sha256": "0044fa4603be297c90b60c48243fa07c9c3ba5eeebb5b0f8ccd2c09008edafee",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "7ae48c60-f143-4119-b659-15b8f485eb9a",
+      "name": "30_1.pptx",
+      "sha256": "0bcf7b2da2eb4f202f87d4627a939dcbc8a07708317364a8b6dc940dafb1ef6a",
+      "config_sha256": "5887a28588ca45885d8c75c9a4ae4f398428c8839d6f7687ed01e837387c3d68",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "5cfb9197-e72b-454b-900e-c06b0c802b40",
+      "name": "33_1.pptx",
+      "sha256": "5c65149ef9a50d76862812b1b445c8923c92122bbf603afc854451ad07cf4c9c",
+      "config_sha256": "ecc61ae99319cd94f496366a6336710c3df45cc719b78c735fb268ccb0098a98",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "05dd4c1d-c489-4c85-8389-a7836c4f0567",
+      "name": "38_1.pptx",
+      "sha256": "67b6e43fd65bde152c532c5f579cfd04e23855f39bee6c9cb4d0cb6f12e2dd7d",
+      "config_sha256": "ac8fe4b98fb5d3497939f5f5cd5a0897dd5ab0c401551d1fa249d13c6e3094fd",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "5c1a6c3d-c1b3-47cb-9b01-8d1b7544ffa1",
+      "name": "39_2.pptx",
+      "sha256": "731e79b5e13883c2878015d34b28fb7746f1b6aa15fb9db16116c9ba60ec8013",
+      "config_sha256": "58e5e9e08fae018726719b51de8c317d855a1172dd8f38daf47b2385b81aa395",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "4ed5abd0-8b5d-47bd-839f-cacfa15ca37a",
+      "name": "4_1.pptx",
+      "sha256": "06e8211fd5386b02c902c19657557e38b42fcc533619203b231cccb4bb8eceec",
+      "config_sha256": "647fb6716425e7e0adda5808a3ddc5eb2732145b67f78190de67d3006cfb6b93",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files_robust",
+        "compare_pptx_files_robust"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "e4ef0baf-4b52-4590-a47e-d4d464cca2d7",
+      "name": "42_2.pptx",
+      "sha256": "01c26359cd9c6eb7c23dea21b55fb9f1557da8b7d437c1c8ece74bab1e8da1e3",
+      "config_sha256": "2a33f7fbe59c242f606f8c2da453317a494e5680b5e83347740637f56370c19c",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_pptx_files",
+        "compare_pptx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "ed43c15f-00cb-4054-9c95-62c880865d68",
+      "name": "43_1.pptx",
+      "sha256": "d83184b6503d9ee484dc80064cf293a6210a2778af188efd04312abeb5df1e2e",
+      "config_sha256": "2012d11aee2849a97dcd39d56aa231e8cd3e81462ffa8705e6a26d58d82e88b6",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "3161d64e-3120-47b4-aaad-6a764a92493b",
+      "name": "45_1.pptx",
+      "sha256": "84b314cfe102d230633cd02866a146cecdf6eac1aa1e9392e89541b53e10a0ea",
+      "config_sha256": "c31daf51496b2c61ea671a3a15344f916b34f95ea41a99f349c8496e4ceb5187",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_pptx_files"
+    }
+  ],
+  "skipped": [
+    {
+      "domain": "libreoffice_impress",
+      "id": "550ce7e7-747b-495f-b122-acdc4d0b8e54",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "455d3c66-7dc6-4537-a39a-36d3e9119df7",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "ef9d12bd-bcee-4ba0-a40e-918400f43ddf",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "0f84bef9-9790-432e-92b7-eece357603fb",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "a097acff-6266-4291-9fbd-137af7ecd439",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "bf4e9888-f10f-47af-8dba-76413038b73c",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "21760ecb-8f62-40d2-8d85-0cee5725cb72",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "2cd43775-7085-45d8-89fa-9e35c0a915cf",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "a669ef01-ded5-4099-9ea9-25e99b569840",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "c82632a4-56b6-4db4-9dd1-3820ee3388e4",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "id": "04578141-1d42-4146-b9cf-6fab4ce5fd74",
+      "reason": "extra_environment_steps"
+    }
+  ]
+}

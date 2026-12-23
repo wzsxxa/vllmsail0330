@@ -1,0 +1,20 @@
+{
+ "rank": 1,
+ "enabled": true,
+ "first": false,
+ "tied": false,
+ "model_type": "qwen3_5_text",
+ "has_lora": false,
+ "spec": false,
+ "supports_mm": false,
+ "embed_class": true,
+ "mm": true,
+ "constructor": "6138d83f38d991bec802bf1de0bccd04ab9a0a9025ac04c57ef92c201e1aee78",
+ "skipped": 1,
+ "weights": {
+  "language_model.lm_head.weight": [
+   248320,
+   5120
+  ]
+ }
+}

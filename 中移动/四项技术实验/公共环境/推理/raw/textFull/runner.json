@@ -1,0 +1,61 @@
+{
+  "tag": "textFull",
+  "cards": [
+    14
+  ],
+  "port": 24734,
+  "argv": [
+    "textFull",
+    "14",
+    "--port",
+    "24734",
+    "--mdl",
+    "models/k16text",
+    "--auto-attn",
+    "--language-model-only"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "models/k16text",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "24734",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--pipeline-parallel-size",
+    "1",
+    "--enable-prefix-caching",
+    "--language-model-only"
+  ],
+  "checkpoint": {
+    "config.json": "af3810295de6b08232776b74110ed482fa0183f4aeaec586ff4f7593910951cb",
+    "model.safetensors.index.json": "178ba3a15cb12f6ceac42aecfe665a8f041d47e948220d75b073088957efedd8",
+    "tokenizer.json": "a30ab0699661fd501ccda172bacc521d3a355af4adc2de20e0eb74b9ab798440"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "14",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/textFull",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797970587.4649343,
+  "pid": 2262358,
+  "runner": 2262357,
+  "ready": 285.1700851591304,
+  "rc": 0,
+  "end_ts": 1797971183.5999253
+}

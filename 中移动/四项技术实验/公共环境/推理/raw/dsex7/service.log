@@ -1,0 +1,2 @@
+pydantic_core._pydantic_core.ValidationError: 1 validation error for VllmConfig
+  Value error, AuxOutput Connector requires prefix caching. [type=value_error, input_value=ArgsKwargs((), {'model_co... 'shutdown_timeout': 0}), input_type=ArgsKwargs]

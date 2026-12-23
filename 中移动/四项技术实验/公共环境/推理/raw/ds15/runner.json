@@ -1,0 +1,59 @@
+{
+  "tag": "ds15",
+  "cards": [
+    15
+  ],
+  "port": 29115,
+  "argv": [
+    "ds15",
+    "15",
+    "--mdl",
+    "models/ds16",
+    "--port",
+    "29115",
+    "--auto-attn"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "models/ds16",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "29115",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--pipeline-parallel-size",
+    "1",
+    "--enable-prefix-caching"
+  ],
+  "checkpoint": {
+    "config.json": "f346286b0f1c8b044252fd54cb4fa78b9fab6472a6e8bebb9edfe03d414ea03d",
+    "model.safetensors.index.json": "d2cdb2f325f6682cf3ad1ad2526a9f979d857390b579380c0331d975136e0acf",
+    "tokenizer.json": "41f3bf64213da8c012d8bd0871a58a1fdf70463e8f08f110ddbb1082f529f669"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "15",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/ds15",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797959332.4196281,
+  "pid": 1670406,
+  "runner": 1670404,
+  "ready": 296.9519110415131,
+  "rc": 0,
+  "end_ts": 1797959663.5956495
+}

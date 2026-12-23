@@ -1,0 +1,33 @@
+(EngineCore pid=3065458) INFO 12-23 12:53:15 [core.py:139] Initializing a V1 LLM engine (v0.33.1.dev0+g4ba787ec9959e566d3b587a796dff07673324da5.d20261122) with config: model='$HYBRID', speculative_config=None
+(Worker pid=3065557) INFO 12-23 12:53:35 [pynccl.py:148] vLLM is using nccl==2.27.3
+(Worker pid=3065557) INFO 12-23 12:53:36 [cuda_communicator.py:353] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=3065557) INFO 12-23 12:53:36 [parallel_state.py:2385] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker_TP0 pid=3065557) INFO 12-23 12:53:41 [default_loader.py:506] Loading weights took 1.74 seconds
+(Worker_TP4 pid=3065559) INFO 12-23 12:53:41 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.149325 seconds
+(Worker_TP6 pid=3065562) INFO 12-23 12:53:42 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.680278 seconds
+(Worker_TP5 pid=3065561) INFO 12-23 12:53:42 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.681269 seconds
+(Worker_TP3 pid=3065560) INFO 12-23 12:53:42 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.681669 seconds
+(Worker_TP0 pid=3065557) INFO 12-23 12:53:42 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.694401 seconds
+(Worker_TP7 pid=3065563) INFO 12-23 12:53:42 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.695528 seconds
+(Worker_TP1 pid=3065556) INFO 12-23 12:53:42 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.701756 seconds
+(Worker_TP2 pid=3065558) INFO 12-23 12:53:42 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.945294 seconds
+(Worker_TP4 pid=3065559) INFO 12-23 12:54:00 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP1 pid=3065556) INFO 12-23 12:54:00 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP3 pid=3065560) INFO 12-23 12:54:00 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP5 pid=3065561) INFO 12-23 12:54:00 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP6 pid=3065562) INFO 12-23 12:54:00 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP7 pid=3065563) INFO 12-23 12:54:00 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP0 pid=3065557) INFO 12-23 12:54:00 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP2 pid=3065558) INFO 12-23 12:54:00 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.07 GiB
+(Worker_TP0 pid=3065557) INFO 12-23 12:54:01 [gpu_worker.py:772] Available KV cache memory: 73.32 GiB
+(EngineCore pid=3065458) INFO 12-23 12:54:01 [kv_cache_utils.py:1147] GPU KV cache size: 3,644,529 tokens, Maximum concurrency for 8,192 tokens per request: 444.89x
+(Worker_TP4 pid=3065559) INFO 12-23 12:54:04 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP1 pid=3065556) INFO 12-23 12:54:04 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP3 pid=3065560) INFO 12-23 12:54:04 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP7 pid=3065563) INFO 12-23 12:54:04 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP6 pid=3065562) INFO 12-23 12:54:04 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP5 pid=3065561) INFO 12-23 12:54:04 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP0 pid=3065557) INFO 12-23 12:54:04 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+(Worker_TP2 pid=3065558) INFO 12-23 12:54:05 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.07 GiB
+INFO:     Application startup complete.
+INFO:     Application shutdown complete.

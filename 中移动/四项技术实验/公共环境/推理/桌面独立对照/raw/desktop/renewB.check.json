@@ -1,0 +1,65 @@
+{
+  "version": "3.12.3",
+  "evaluators": {
+    "utils": "2476e28f1c4ae2b423bb5bd478b8bb1c7d1f0eb383ace9faf3f828e300ad183a",
+    "docs": "fcfcb2bdc0af1df69d24acfc20be1aa2a3b7fb8992bcda5b171df74284c82166",
+    "table": "2d04a95c198ae58c95708992c6f0b36df106372401c7885751e25c874349fb11",
+    "slides": "ea4cdbbc63cc35a172ddcb36af57a0fa6efd880bfa512cb7c27e36f5fd37813e"
+  },
+  "measurements": [
+    {
+      "name": "renewB_focus",
+      "n": 91,
+      "files_passed": 20.0,
+      "passed": 20.0,
+      "early_stops": 4,
+      "initial_not_scored": 0,
+      "original_scores": "91ee061b46a8efe1b93a4490bd9376a14e913dbd575c3b4d59b0b4c4360df1e8",
+      "results": "95cc36827607d0427427994b789437c51ac5b98f19a13d16307fc9e97301a212",
+      "file_only": []
+    },
+    {
+      "name": "renewB_joint",
+      "n": 91,
+      "files_passed": 19.0,
+      "passed": 19.0,
+      "early_stops": 7,
+      "initial_not_scored": 0,
+      "original_scores": "dadce1268efff6de2fa406bfb492ec99ab0f190c0af8def29a01849c1aefe3b1",
+      "results": "24ce95e3873ce7560e75bced6d7d9f178716af1bcfe9513b0dfa5e976b2c2b0f",
+      "file_only": []
+    },
+    {
+      "name": "renewB_raw",
+      "n": 91,
+      "files_passed": 19.0,
+      "passed": 17.0,
+      "early_stops": 9,
+      "initial_not_scored": 0,
+      "original_scores": "eb183dae4990bfa57fb8197bfbe8f15272adc19cb8f187c074c75a10e8f35e37",
+      "results": "8d9859e43568e26c132a7df8284339116162ed03a7696e2012c61163bbd2da15",
+      "file_only": [
+        "1273e544-688f-496b-8d89-3e0f40aa0606",
+        "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17"
+      ]
+    },
+    {
+      "name": "renewB_ui",
+      "n": 91,
+      "files_passed": 19.0,
+      "passed": 19.0,
+      "early_stops": 8,
+      "initial_not_scored": 0,
+      "original_scores": "e9eb18a370bc13142a5fabb78fd861903f0afcf3e175000478333f2655cb1956",
+      "results": "29c0b0a533241b586d73f00b272cde15486216aaffea73eea457650915fb0e39",
+      "file_only": []
+    }
+  ],
+  "totals": {
+    "n": 364,
+    "passed": 75.0,
+    "files_passed": 77.0,
+    "early_stops": 28,
+    "initial_not_scored": 0
+  }
+}

@@ -1,0 +1,55 @@
+"""在独立输出目录编译 ZW810E 算子。仅允许使用空闲的单张 PPU。"""
+
+import fcntl
+import os
+import re
+import subprocess
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+
+def check_idle(card):
+    status = subprocess.check_output(["ppu-smi", "-i", str(card)], text=True, timeout=10)
+    memory = re.search(r"(\d+)MiB\s*/\s*\d+MiB\s*\|\s*(\d+)%", status)
+    if not (
+        "No running processes found" in status
+        and memory
+        and int(memory[1]) <= 80
+        and int(memory[2]) == 0
+    ):
+        raise RuntimeError(f"PPU {card} 正在使用或无法确认空闲，取消启动\n{status}")
+
+
+@contextmanager
+def idle_card(card):
+    # 仅协调使用相同文件锁的进程，不能替代集群调度器。
+    with open(f"/tmp/ppu-{card}.lock", "a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError(f"PPU {card} 已被其他实验预留") from exc
+        check_idle(card)
+        time.sleep(0.5)
+        check_idle(card)
+        yield
+
+
+def build(runtime):
+    library = Path(runtime).resolve() / "decode.so"
+    subprocess.run(
+        [
+            "nvcc",
+            "-O3",
+            "-std=c++17",
+            "--shared",
+            "-Xcompiler",
+            "-fPIC",
+            str(Path(__file__).resolve().with_name("decode.cu")),
+            "-o",
+            str(library),
+        ],
+        check=True,
+        env=dict(os.environ, CUDA_VISIBLE_DEVICES=""),
+    )
+    return str(library)

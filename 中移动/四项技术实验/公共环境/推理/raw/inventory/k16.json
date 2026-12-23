@@ -1,0 +1,123 @@
+{
+ "tensors": 5679,
+ "volume": {
+  "embedding": 671088640,
+  "decoder": 30578042496,
+  "vision": 895091680,
+  "output": 671088640,
+  "other": 4096
+ },
+ "count": {
+  "embedding": 1,
+  "decoder": 5341,
+  "vision": 335,
+  "output": 1,
+  "other": 1
+ },
+ "perlayer": {
+  "0": 165946496,
+  "10": 1169696000,
+  "11": 1169696000,
+  "9": 1169696000,
+  "12": 1169696000,
+  "13": 1169696000,
+  "14": 1169696000,
+  "15": 1169696000,
+  "16": 1169696000,
+  "1": 1169696000,
+  "17": 1169696000,
+  "18": 1169696000,
+  "19": 1169696000,
+  "20": 1169696000,
+  "21": 1169696000,
+  "22": 1169696000,
+  "23": 1169696000,
+  "2": 1169696000,
+  "24": 1169696000,
+  "25": 1169696000,
+  "26": 1169696000,
+  "3": 1169696000,
+  "4": 1169696000,
+  "5": 1169696000,
+  "6": 1169696000,
+  "7": 1169696000,
+  "8": 1169696000
+ },
+ "total_values": 16407657776,
+ "shards": [
+  {
+   "name": "model-00001-of-00007.safetensors",
+   "total": 4994390288,
+   "header": 120496,
+   "tensors": 918,
+   "digest": "1608873ed674999634a12dad38d93bd1c2a84a564324535fed4aa8c50abc8be6"
+  },
+  {
+   "name": "model-00002-of-00007.safetensors",
+   "total": 4995061424,
+   "header": 122288,
+   "tensors": 877,
+   "digest": "0e6af4a5ddf95d0b086f3cad74b06bd8dba417e1b02688f81f2a636be8a976f0"
+  },
+  {
+   "name": "model-00003-of-00007.safetensors",
+   "total": 4996100112,
+   "header": 121872,
+   "tensors": 875,
+   "digest": "ffb765498cfa083adc0e0d16f6ead9a1fd7b17583206cc430a94ae6e8ae70f7d"
+  },
+  {
+   "name": "model-00004-of-00007.safetensors",
+   "total": 4996100320,
+   "header": 122080,
+   "tensors": 875,
+   "digest": "8fe268ab0b6d8b3c21c25af7ca857ab7cf0afab9151d96c27d027c7a8bb456c2"
+  },
+  {
+   "name": "model-00005-of-00007.safetensors",
+   "total": 4998185720,
+   "header": 106232,
+   "tensors": 761,
+   "digest": "51d76bd10fa031df41878205f314c9f70ef43fee029731c74dfbf484145c8beb"
+  },
+  {
+   "name": "model-00006-of-00007.safetensors",
+   "total": 4996099448,
+   "header": 121208,
+   "tensors": 875,
+   "digest": "446ea3f8b9f38c901d472f7df90df71642e632a2955d879ca53bdf3b6315f905"
+  },
+  {
+   "name": "model-00007-of-00007.safetensors",
+   "total": 2840161216,
+   "header": 68800,
+   "tensors": 498,
+   "digest": "7d9d0ecb4d93a4f88b107df37480f35854870c507e31a8e2cc4502f5a9128bfc"
+  }
+ ],
+ "parse_ms": [
+  31.462269,
+  30.964068,
+  30.141663,
+  30.086755,
+  32.557492,
+  30.077506,
+  29.918648,
+  30.068629,
+  34.220838,
+  30.219477,
+  30.251796,
+  30.563894
+ ],
+ "plans": [],
+ "layer_types": [],
+ "fields": {
+  "hidden_size": 2048,
+  "intermediate_size": 11264,
+  "num_hidden_layers": 27,
+  "vocab_size": 163840,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 16,
+  "max_position_embeddings": 131072
+ }
+}

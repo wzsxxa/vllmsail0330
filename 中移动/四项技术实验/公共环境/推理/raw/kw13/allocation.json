@@ -1,0 +1,73 @@
+{
+ "blocks": 1018,
+ "layout": "LBNHC",
+ "length": 8192,
+ "groups": [
+  {
+   "name": "language_model.model.layers.0.linear_attn",
+   "count": 16,
+   "kind": "MambaSpec",
+   "page": 3219456,
+   "block": 3072,
+   "need": 6438912,
+   "quota": 2
+  },
+  {
+   "name": "language_model.model.layers.1.linear_attn",
+   "count": 16,
+   "kind": "MambaSpec",
+   "page": 3219456,
+   "block": 3072,
+   "need": 6438912,
+   "quota": 2
+  },
+  {
+   "name": "language_model.model.layers.2.linear_attn",
+   "count": 16,
+   "kind": "MambaSpec",
+   "page": 3219456,
+   "block": 3072,
+   "need": 6438912,
+   "quota": 2
+  },
+  {
+   "name": "language_model.model.layers.3.self_attn.attn",
+   "count": 16,
+   "kind": "FullAttentionSpec",
+   "page": 3219456,
+   "block": 3072,
+   "need": 9658368,
+   "quota": 3
+  }
+ ],
+ "tensors": [
+  {
+   "name": "language_model.model.layers.0.linear_attn",
+   "n": 16,
+   "size": 52438499328,
+   "stride": 3219456,
+   "layer_stride": 3277406208
+  },
+  {
+   "name": "language_model.model.layers.1.linear_attn",
+   "n": 16,
+   "size": 52438499328,
+   "stride": 3219456,
+   "layer_stride": 3277406208
+  },
+  {
+   "name": "language_model.model.layers.2.linear_attn",
+   "n": 16,
+   "size": 52438499328,
+   "stride": 3219456,
+   "layer_stride": 3277406208
+  },
+  {
+   "name": "language_model.model.layers.3.self_attn.attn",
+   "n": 16,
+   "size": 52438499328,
+   "stride": 3219456,
+   "layer_stride": 3277406208
+  }
+ ]
+}

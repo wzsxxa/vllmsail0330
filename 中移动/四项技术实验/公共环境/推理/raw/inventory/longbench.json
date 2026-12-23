@@ -1,0 +1,33 @@
+{
+ "provider": "zai-org/LongBench",
+ "revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+ "url": "https://huggingface.co/datasets/zai-org/LongBench/resolve/5e628be450b7e67fb7ae6e201bd6d8f7056f7672/data.zip",
+ "digest": "cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64",
+ "files": {
+  "passage_retrieval_zh": {
+   "bytes": 3707167,
+   "count": 200,
+   "sha256": "d71c1f71f9fee4c2108f822e9c58ac3cef94db47902c40ddfe168ecb5aab3cc0"
+  },
+  "passage_retrieval_en": {
+   "bytes": 11285362,
+   "count": 200,
+   "sha256": "0f34d2955bfc9bd21ccaa3f4c5aa4e41263aaf83d3fb6002ff7118c134f1eabd"
+  },
+  "multifieldqa_zh": {
+   "bytes": 3568420,
+   "count": 200,
+   "sha256": "e5b4fd1a437c53c1c9e4e31eda7a259110b06d14be79c3ec455008c11fb9fab5"
+  },
+  "2wikimqa": {
+   "bytes": 6052108,
+   "count": 200,
+   "sha256": "dda279cf93a99e1e5bfa3291fb199fd55978d10a1feb31822953cf77a1742e37"
+  },
+  "dureader": {
+   "bytes": 8248043,
+   "count": 200,
+   "sha256": "09d1054f8b2610ffd3f5f0b7710e8c77a58c3afeb90c3da60ffda5ad7e94eedf"
+  }
+ }
+}

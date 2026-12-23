@@ -1,0 +1,13 @@
+(Worker_TP0_EP0 pid=1765378) INFO 12-23 01:27:47 [default_loader.py:506] Loading weights took 2.91 seconds
+(Worker_TP1_EP1 pid=1765379) INFO 12-23 01:27:48 [model_runner.py:428] Model loading took 14.68 GiB memory and 5.126132 seconds
+(Worker_TP0_EP0 pid=1765378) INFO 12-23 01:27:48 [model_runner.py:428] Model loading took 14.68 GiB memory and 5.143780 seconds
+(Worker_TP0_EP0 pid=1765378) INFO 12-23 01:27:54 [backends.py:1187] [backbone] Dynamo bytecode transform time: 5.64 s
+(Worker_TP1_EP1 pid=1765379) INFO 12-23 01:27:54 [backends.py:1187] [backbone] Dynamo bytecode transform time: 5.64 s
+(Worker_TP1_EP1 pid=1765379) INFO 12-23 01:27:55 [backends.py:417] [backbone] Compiling a graph for compile range (1, 4096) takes 0.38 s
+(Worker_TP0_EP0 pid=1765378) INFO 12-23 01:27:55 [backends.py:417] [backbone] Compiling a graph for compile range (1, 4096) takes 0.38 s
+(Worker_TP0_EP0 pid=1765378) INFO 12-23 01:29:35 [model_runner.py:1163] Graph capturing finished in 49 secs, took 0.13 GiB
+(Worker_TP1_EP1 pid=1765379) INFO 12-23 01:29:35 [model_runner.py:1163] Graph capturing finished in 49 secs, took 0.12 GiB
+(Worker_TP0_EP0 pid=1765378) INFO 12-23 01:29:36 [gpu_worker.py:772] Available KV cache memory: 65.33 GiB
+(EngineCore pid=1764342) INFO 12-23 01:29:36 [kv_cache_utils.py:1147] GPU KV cache size: 2,255,296 tokens, Maximum concurrency for 8,192 tokens per request: 275.30x
+(Worker_TP1_EP1 pid=1765379) INFO 12-23 01:31:12 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.09 GiB
+(Worker_TP0_EP0 pid=1765378) INFO 12-23 01:31:12 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.09 GiB

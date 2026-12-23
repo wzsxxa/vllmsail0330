@@ -1,0 +1,411 @@
+﻿编号,指标,来源或核查入口,相对路径
+S01,未改动的 vLLM 在不同请求长度和并发量下的表现,s_ref/regular,01_模型加载与单卡推理/S01_服务基准/results/S01_01.csv
+S01,四次局部改动对输出吞吐的影响,g13 e13 d15 d_k3 s_k3 s_k4 s_ref s_pair2 · regular,01_模型加载与单卡推理/S01_服务基准/results/S01_02.csv
+S01,性能对照的共同条件与单独设置,inventory/platform.json · s_ref/runner.json · measure.py · quality.py,01_模型加载与单卡推理/S01_服务基准/results/S01_03.csv
+S01,输入与输出长度变化时单请求各阶段的等待时间,s_ref/regular,01_模型加载与单卡推理/S01_服务基准/results/序列.json
+S02,同一权重包内各部分的存储规模,inventory/hybrid.json,01_模型加载与单卡推理/S02_权重解析与加载/results/S02_01.csv
+S02,分片索引与张量头部的解析开销,inventory/hybrid.json · inventory/dense.json,01_模型加载与单卡推理/S02_权重解析与加载/results/S02_02.csv
+S02,加载前检查对小型构造样本的判定,inventory/guard.json · guard.py,01_模型加载与单卡推理/S02_权重解析与加载/results/S02_03.csv
+S02,固定 64 MiB 分段上限时的权重读取和传输,inventory/load_hybrid,01_模型加载与单卡推理/S02_权重解析与加载/results/S02_04.csv
+S02,双缓冲分段大小与两种模型的传输速度,inventory/load_hybrid · inventory/load_dense,01_模型加载与单卡推理/S02_权重解析与加载/results/S02_05.csv
+S02,四套大规模检查点的索引和分片头核对结果,"inventory/{dense235, experts355, experts671, experts1000} · 模型索引 · guard",01_模型加载与单卡推理/S02_权重解析与加载/results/S02_06.csv
+S02,索引总量字段与实际张量区间的对照,inventory/*_guard.json · inventory/*.json,01_模型加载与单卡推理/S02_权重解析与加载/results/S02_07.csv
+S02,18 个权重分片中的主干参数与附加分支,inventory/hybrid_tensors,01_模型加载与单卡推理/S02_权重解析与加载/results/序列.json
+S02,双缓冲容量变化对主机读取阶段的影响,inventory/load_hybrid · inventory/load_dense,01_模型加载与单卡推理/S02_权重解析与加载/results/序列.json
+S02,四套大规模检查点中各分片的有效数据量,inventory/* · shards · 文件名按字典序,01_模型加载与单卡推理/S02_权重解析与加载/results/序列.json
+S03,图执行设置对服务启动各阶段的影响,g13 e13 gw13 · runner.json 和 service.log,01_模型加载与单卡推理/S03_计算图与静态地址/results/S03_01.csv
+S03,图执行与 Eager 在不同负载下的输出吞吐,g13 e13 gw13 · regular,01_模型加载与单卡推理/S03_计算图与静态地址/results/S03_02.csv
+S03,残差与 RMSNorm 在普通执行下的单次用时,inventory/micro_norm,01_模型加载与单卡推理/S03_计算图与静态地址/results/S03_03.csv
+S03,固定目标地址时的显存增量和图回放时间,inventory/micro_norm,01_模型加载与单卡推理/S03_计算图与静态地址/results/S03_04.csv
+S03,相同负载下图执行方式对 TPOT 的影响,g13 e13 gw13 · regular,01_模型加载与单卡推理/S03_计算图与静态地址/results/序列.json
+S03,输入行数和执行方式对残差归一化融合收益的影响,inventory/micro_norm,01_模型加载与单卡推理/S03_计算图与静态地址/results/序列.json
+S04,两项输入投影合并前后的单次计算时间,inventory/micro_proj,01_模型加载与单卡推理/S04_投影融合/results/S04_01.csv
+S04,投影合并前后的服务吞吐与整批时间,s_ref s_pair2 · regular,01_模型加载与单卡推理/S04_投影融合/results/S04_02.csv
+S04,单行门控与上投影的增量显存、用时及误差,inventory/micro_low,01_模型加载与单卡推理/S04_投影融合/results/S04_03.csv
+S04,门控与上投影在不同输入行数下的计算时间,inventory/micro_low,01_模型加载与单卡推理/S04_投影融合/results/S04_04.csv
+S04,自适应投影与四位 KV Cache 的参数转换记录,kw13 km13 · conversion.json,01_模型加载与单卡推理/S04_投影融合/results/S04_05.csv
+S04,不同输出对齐方式下两组投影合并后的用时变化,inventory/micro_proj,01_模型加载与单卡推理/S04_投影融合/results/序列.json
+S04,四类投影在各输入行数下完整解包与融合计算的耗时比,inventory/micro_low,01_模型加载与单卡推理/S04_投影融合/results/序列.json
+S05,独立草稿接入时检查的 ID 范围与矩阵行数,inventory/draft.json · draft_pad.py,01_模型加载与单卡推理/S05_独立草稿验证/results/S05_01.csv
+S05,独立草稿长度变化对六组请求的影响,d15 d_k1 d_k3 · regular,01_模型加载与单卡推理/S05_独立草稿验证/results/S05_02.csv
+S05,单路短请求中独立草稿的提议量和各位置接收量,d_k1 d_k3 · regular · delta,01_模型加载与单卡推理/S05_独立草稿验证/results/S05_03.csv
+S05,全 Attention 对照模型单轮执行的设备耗时,tr_d tr_k1 tr_k3 tr_blk · steps_0 前四组报告请求的第 2 至 4 组,01_模型加载与单卡推理/S05_独立草稿验证/results/S05_04.csv
+S05,独立草稿在不同类型任务上的接收量与输出吞吐,d15 d_k1 d_k3 · style,01_模型加载与单卡推理/S05_独立草稿验证/results/S05_05.csv
+S05,相同目标模型下验证、起草及其余采样操作的设备时间,tr_d tr_k1 tr_k3 tr_blk · steps_0,01_模型加载与单卡推理/S05_独立草稿验证/results/序列.json
+S05,独立草稿模型在四种任务上的输出吞吐变化,d15 d_k1 d_k3 · style,01_模型加载与单卡推理/S05_独立草稿验证/results/序列.json
+S06,原生预测头候选数量与可用容量的关系,s_b3 s_k1 s_k2 s_k3 s_k4 · regular · service.log,01_模型加载与单卡推理/S06_原生MTP与NextN/results/S06_01.csv
+S06,主模型单路短请求中候选的连续接收情况,s_k1 s_k2 s_k3 s_k4 · regular · delta,01_模型加载与单卡推理/S06_原生MTP与NextN/results/S06_02.csv
+S06,代码请求在不同并发与候选数下的输出吞吐,s_b3 s_k1 s_k2 s_k3 s_k4 · group,01_模型加载与单卡推理/S06_原生MTP与NextN/results/S06_03.csv
+S06,输入类型对两步原生预测的影响,s_ref s_f2 · style,01_模型加载与单卡推理/S06_原生MTP与NextN/results/S06_04.csv
+S06,主模型每轮设备用时与候选生成开销,tr_b2 tr_m tr_join · steps_0 第 2 至 4 组,01_模型加载与单卡推理/S06_原生MTP与NextN/results/S06_05.csv
+S06,每轮起草不同数量时接收到各候选位置的轮次占比,s_k1 至 s_k4 · regular,01_模型加载与单卡推理/S06_原生MTP与NextN/results/序列.json
+S06,代码生成中候选数与并发共同变化时的吞吐增幅,s_b3 至 s_k4 · group,01_模型加载与单卡推理/S06_原生MTP与NextN/results/序列.json
+S06,同一请求在两种生成方式下的流式输出过程,s_ref s_f2 · regular · 第 1 批单路 128 / 128,01_模型加载与单卡推理/S06_原生MTP与NextN/results/序列.json
+S07,同一主模型两种预测方式在五类任务中的表现,s_b3 s_k2 s_ds27 · regular 512/128 · style,01_模型加载与单卡推理/S07_DSpark整块预测/results/S07_01.csv
+S07,主模型接入原生预测头与并行预测器的资源和吞吐,s_b3 s_k2 s_ds27 · regular · service.log,01_模型加载与单卡推理/S07_DSpark整块预测/results/S07_02.csv
+S07,小型并行预测器的数据划分与监督窗口,train/teacher · train/markov · train/extract,01_模型加载与单卡推理/S07_DSpark整块预测/results/S07_03.csv
+S07,三种预测结构在独立测试请求中的连续命中数,train/token · train/plain · train/markov · test,01_模型加载与单卡推理/S07_DSpark整块预测/results/S07_04.csv
+S07,同一预测器改变 Markov 项系数后的连续命中,train/markov · test · weight,01_模型加载与单卡推理/S07_DSpark整块预测/results/S07_05.csv
+S07,连续置信度筛选对测试窗口的影响,train/markov · test · curve,01_模型加载与单卡推理/S07_DSpark整块预测/results/S07_06.csv
+S07,新工单请求中的并行预测与服务吞吐,d_orig d_sync d_k1 d_plain d_blk d_gate · domain,01_模型加载与单卡推理/S07_DSpark整块预测/results/S07_07.csv
+S07,更换提示与输出任务后的单路服务吞吐,d_orig d_k1 d_plain d_blk d_gate · regular 512/128 · style,01_模型加载与单卡推理/S07_DSpark整块预测/results/S07_08.csv
+S07,七位并行预测在各任务中连续接收到不同位置的轮次占比,s_ds27 · regular · style,01_模型加载与单卡推理/S07_DSpark整块预测/results/序列.json
+S07,代码生成请求增加时原生预测与并行预测的输出吞吐,s_b3 s_k2 s_k3 s_ds27 · group,01_模型加载与单卡推理/S07_DSpark整块预测/results/序列.json
+S07,三种预测结构在各训练轮次的验证集连续命中数,train/token · train/plain · train/markov · 验证集,01_模型加载与单卡推理/S07_DSpark整块预测/results/序列.json
+S07,加入 Markov 头后单个位置命中与连续命中的差距,train/markov · test,01_模型加载与单卡推理/S07_DSpark整块预测/results/序列.json
+S07,八类测试请求中各预测结构平均连续命中的位置数,train/*_test · category 0 至 7,01_模型加载与单卡推理/S07_DSpark整块预测/results/序列.json
+S08,四种结构完成文本推理服务的装载记录,"inventory/{hybrid, gl9, ds16, k16} · s_ref gg9 ds15 kk2 / service.log",01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_01.csv
+S08,相同长度下四类模型的文本请求及小样本检查,s_ref regular · gg9 ds15 kk2 test · CE 前 128 · GSM 前 64,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_02.csv
+S08,四种文本服务在两套完整题集上的判定与回答长度限制,s_ref denseFull sparseFull textFull · ceval gsm · env/archfull.sh · src/quality.py,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_03.csv
+S08,按原提示重新答题后检查末行格式与数值提取,denseFull sparseFull textFull fmtDense fmtSparse fmtText · gsm · src/residue.py · env/tailstudy.sh,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_04.csv
+S08,按投影、KV Cache 与预测方式拆分的故障对照,kw10 kmtp9 wmtp8 km13 live11 · regular · gsm_screen · km13 gsm[:64],01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_05.csv
+S08,两种执行方式在第一处四位 Attention 的验证记录,qlens4 qlense4 · requests · lens · 最后 4 个独立请求,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_06.csv
+S08,静态图回放中各类验证行的映射核验,inventory/causal,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_07.csv
+S08,低比特与两步预测组合修复前后的完整题集结果,s_ref wmtp8 kw10 km13 live11 live13 · ceval · gsm,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_08.csv
+S08,同一卡上低比特单步与逐行验证的有效服务吞吐,g13 kw13 live13 · regular,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/S08_09.csv
+S08,各服务组合中单条请求最长连续重复段的中位数与最大值,kw10 kmtp9 wmtp8 km13 live11 · regular · ids,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/序列.json
+S08,输入 128 个 token 后实时序列长度与捕获分支所用长度,qlens4 qlense4 · lens · 128 token 输入,01_模型加载与单卡推理/S08_结构兼容与因果掩码/results/序列.json
+S09,单卡相同权重条件下投影合并与两步预测的分项结果,s_ref s_pair2 s_f2 s_join2 · regular,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_01.csv
+S09,固定输出总量下各组请求的累计用时,s_ref s_join2 · regular · 各组 5 批相加,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_02.csv
+S09,单卡服务的首个 token、后续 token 与整批完成时间,s_ref s_join2 · regular · 客户端记录,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_03.csv
+S09,单卡更换巡检记录与启动顺序后的增幅复验,s_ref s_join2 · regular · sr2b sj2b · rep_b · rep_c,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_04.csv
+S09,改为按块读取响应后单卡六种负载的独立复测,front6 frontj6 · regular rep_b rep_c · buffer.py · measure.py,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_05.csv
+S09,固定输入后改变回答长度的单卡独立对照,eb15 e215 e315 · edge.jsonl · sr2b / rep_b · src/edges.py,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_06.csv
+S09,单卡轮换启动顺序后各组吞吐增幅及达标批数,h1b0m0 h1b0m2 h1b0m3 h1b1m0 h1b1m2 h1b1m3 h1b2m0 h1b2m2 h1b2m3 · hold · src/hold.py · env/hold.sh,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_07.csv
+S09,单卡各类负载采用两步与三步预测时的响应间隔,h1b0m2 h1b1m2 h1b2m2 h1b0m3 h1b1m3 h1b2m3 · hold · rows.t · service.log · src/buffer.py,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_08.csv
+S09,单卡综合配置与原版服务逐题对照,s_ref s_join2 · ceval · gsm,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_09.csv
+S09,在相同卡组上重新部署原版与三步预测后的逐题核对,hb1q h1b2m3 · ceval · gsm · src/quality.py,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_10.csv
+S09,全 Attention 对照模型反向启动试验中的性能与任务检查,d0q d1q d3q dblq · regular · ceval · gsm,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_11.csv
+S09,单卡更换主干及请求内容后的相同工作量对照,x1lr x1lv x1sr x1sv · newticket · mathprefix · ceval · gsm · transfertext.py · checktext.sh,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_12.csv
+S09,单卡连续混合请求各组的吞吐与尾部延迟,soak6 · soak,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_13.csv
+S09,保持输入不变连续运行 320 轮后的吞吐与输出一致性,aged13 · sentinel · aging.py,01_模型加载与单卡推理/S09_单卡端到端对照/results/S09_14.csv
+S09,三组不同工单内容下各正式批次的单卡吞吐增幅,s_ref s_join2 · regular · sr2b sj2b · rep_b · rep_c,01_模型加载与单卡推理/S09_单卡端到端对照/results/序列.json
+S09,同一进程连续切换负载时四种并发的短报告吞吐,soak6 · soak · 128 / 128,01_模型加载与单卡推理/S09_单卡端到端对照/results/序列.json
+S09,固定输入连续运行 320 轮时各并发量的吞吐变化,aged13 · sentinel · aging.py,01_模型加载与单卡推理/S09_单卡端到端对照/results/序列.json
+M01,原版 vLLM 增加 TP 卡数后同批请求的输出吞吐,s_ref t_b45 q_ref oct4 · runner.json · service.log · regular,02_多卡并行与分布式推理/M01_并行规模基准/results/M01_01.csv
+M01,相同输入和输出长度下各组服务的客户端时延,s_ref t_b45 q_ref oct4 · runner.json · service.log · regular,02_多卡并行与分布式推理/M01_并行规模基准/results/M01_02.csv
+M01,卡数相同时改变切分或通信设置的结果,t_b67v t_pp67 q_b12 q_pipe · regular · c23 pc23 · strong,02_多卡并行与分布式推理/M01_并行规模基准/results/M01_03.csv
+M01,多卡推理测量条件及各项试验的固定因素,inventory/platform.json · host.py · measure.py · quality.py · late.py · withdraw13.py,02_多卡并行与分布式推理/M01_并行规模基准/results/M01_04.csv
+M01,不同并发量下增加 TP 卡数对每卡平均产出的影响,s_ref t_b45 q_ref oct4 · runner.json · service.log · regular,02_多卡并行与分布式推理/M01_并行规模基准/results/序列.json
+M02,两类 Attention 层和 FFN 的权重矩阵切分,inventory/hybrid.json · hybrid_tensors.jsonl · layoutworker.py,02_多卡并行与分布式推理/M02_张量并行切分/results/M02_01.csv
+M02,FFN 的局部计算量与归约之前的输出大小,inventory/hybrid.json · hybrid_tensors.jsonl · 仅矩阵乘加，输出大小按隐藏宽度计算,02_多卡并行与分布式推理/M02_张量并行切分/results/M02_02.csv
+M02,TP2 时组合投影逐段取值和直接等分的差异,inventory/hybrid.json · hybrid_tensors.jsonl · splitio.py · in_proj_qkv.weight,02_多卡并行与分布式推理/M02_张量并行切分/results/M02_03.csv
+M02,八张卡按三种方式分组后逐卡读取 Q、K、V 分片的核对结果,inventory/*_check.json · p2x4a1 p2x6a2 p2x8a1 p2x10a1 nat4x4 nat4x8 nat8x4 · layoutcheck.py,02_多卡并行与分布式推理/M02_张量并行切分/results/M02_04.csv
+M02,按原文件切分的文本权重与实际模型加载占用,inventory/hybrid.json · hybrid_tensors.jsonl · s_ref t_b45 q_ref · service.log,02_多卡并行与分布式推理/M02_张量并行切分/results/M02_05.csv
+M02,各并行度下本地投影的行数与额外存储估算,inventory/hybrid.json · hybrid_tensors.jsonl · t_pair45/pair_*.json,02_多卡并行与分布式推理/M02_张量并行切分/results/M02_06.csv
+M02,按完整头计算的每个 rank 的 Q、K、V 头数,inventory/hybrid.json · hybrid_tensors.jsonl,02_多卡并行与分布式推理/M02_张量并行切分/results/序列.json
+M02,相同对齐粒度下补零行数相对于有效行数的比例,inventory/hybrid.json · hybrid_tensors.jsonl,02_多卡并行与分布式推理/M02_张量并行切分/results/序列.json
+M02,在同一对卡上只合并本地投影后六种负载的吞吐增幅,t_b45 t_pair45 · regular,02_多卡并行与分布式推理/M02_张量并行切分/results/序列.json
+M03,双卡按层切分时前后两段的装载差异,pp24a pp32a pp34a pp40a · runner.json · service.log · strong · group,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_01.csv
+M03,双卡改变流水边界后不同并发量的生成速度,pp24a pp32a pp34a pp40a · runner.json · service.log · strong · group,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_02.csv
+M03,对同一组请求使用层内并行或两段流水的对照,t_b67v t_pp67 q_b12 q_pipe · regular,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_03.csv
+M03,四组公开检查点各层参数量与首尾附加权重,inventory/ppplan.json · largeplan.py · 各模型所有分片头,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_04.csv
+M03,八段配置中调整边界前后的各段层数,inventory/ppplan.json · largeplan.py · 各模型所有分片头,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_05.csv
+M03,等层分段和按字节调整边界时最重一段的容量,inventory/ppplan.json · largeplan.py · 各模型所有分片头,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_06.csv
+M03,前后两段各 32 层时去掉末段重复输入嵌入的结果,plain14r lean14 · strong · service.log · pp_*.json,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_07.csv
+M03,235B 检查点各进程装载占用及服务启动时间,mainTP mainEP main42 main8e main8d main6d lean8d lean6d · service.log · runner.json · strong · ceval · env/suite235.sh · env/pipe235.sh · env/slim235.sh · inventory/share235.json,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_08.csv
+M03,同一完整检查点下首先提交的请求与预热后的稳态表现,mainTP mainEP main42 main8e main8d main6d lean8d lean6d · service.log · runner.json · strong · ceval · env/suite235.sh · env/pipe235.sh · env/slim235.sh · inventory/share235.json,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_09.csv
+M03,六段流水处理长请求时的抢占次数和三批服务时间中位数,load6orig load6lean · pressure.jsonl · service.log · src/pressure235.py · env/pressure235.sh,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_10.csv
+M03,同一批长输入在两次运行中从开头连续一致的回答数,seq6orig seq6lean · order235.jsonl · src/order235.py · env/repeat235.sh,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_11.csv
+M03,相同长输入下完整答对的次数、逐行正确数和按单号核对的正确数,meter6orig meter6lean · meter.jsonl · inventory/readingcards.json · src/meter235.py · env/meter235.sh,02_多卡并行与分布式推理/M03_流水分段与容量/results/M03_12.csv
+M03,流水边界移动后输入端和输出端的模型装载占用,pp24a pp32a pp34a pp40a · runner.json · service.log · strong · group,02_多卡并行与分布式推理/M03_流水分段与容量/results/序列.json
+M03,相同的短请求使用不同流水边界时的单路和八路吞吐,pp24a pp32a pp34a pp40a · runner.json · service.log · strong · group,02_多卡并行与分布式推理/M03_流水分段与容量/results/序列.json
+M03,671B 检查点按层数分配及按字节调整后的八段容量,inventory/ppplan.json · largeplan.py · 各模型所有分片头,02_多卡并行与分布式推理/M03_流水分段与容量/results/序列.json
+M03,相同分界下各流水段装载占用超出本段参数量的部分,mainTP mainEP main42 main8e main8d main6d lean8d lean6d · service.log · runner.json · strong · ceval · env/suite235.sh · env/pipe235.sh · env/slim235.sh · inventory/share235.json · inventory/ppplan.json,02_多卡并行与分布式推理/M03_流水分段与容量/results/序列.json
+M03,第一批 13 路中原服务停顿最久的一条请求与精简装载后的相同输入,load6orig load6lean · pressure.jsonl · service.log · src/pressure235.py · env/pressure235.sh,02_多卡并行与分布式推理/M03_流水分段与容量/results/序列.json
+M03,16 路同时提交时各条请求等待首个 token 的时间,load6orig load6lean · pressure.jsonl · service.log · src/pressure235.py · env/pressure235.sh,02_多卡并行与分布式推理/M03_流水分段与容量/results/序列.json
+M04,按张量或整层归属确定每张卡的读取范围,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py,02_多卡并行与分布式推理/M04_本地分片加载/results/M04_01.csv
+M04,三条分片路径从开始处理到最后一张卡完成的耗时,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py,02_多卡并行与分布式推理/M04_本地分片加载/results/M04_02.csv
+M04,分片和传输阶段的设备临时空间与主机开销,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py,02_多卡并行与分布式推理/M04_本地分片加载/results/M04_03.csv
+M04,各卡缓冲区校验及首次制作本地连续分片的成本,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py,02_多卡并行与分布式推理/M04_本地分片加载/results/M04_04.csv
+M04,原始分片与双卡专用分片的四次真实服务启动,orig23a local23a local23b orig23b make23 · test · service.log · runner.json · split/state2.json,02_多卡并行与分布式推理/M04_本地分片加载/results/M04_05.csv
+M04,两种实际装载改动前后的逐题答案和完整输出对照,plain14r lean14 orig23a local23a · ceval_screen · gsm_screen,02_多卡并行与分布式推理/M04_本地分片加载/results/M04_06.csv
+M04,先后改变切分和传输顺序对总传输量的影响,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py,02_多卡并行与分布式推理/M04_本地分片加载/results/序列.json
+M04,四卡并行装载在五轮试验中的全组完成时间,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py,02_多卡并行与分布式推理/M04_本地分片加载/results/序列.json
+M04,四卡布局首次制作和多次重复装载的累计耗时估计,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py · TP4 中位耗时乘启动次数，首次制作单独加回,02_多卡并行与分布式推理/M04_本地分片加载/results/序列.json
+M05,相同消息大小下不同通信组的 AllReduce 耗时,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_01.csv
+M05,同一组四卡在不同集合通信操作上的实测开销,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_02.csv
+M05,原版 TP2 在两对设备上的吞吐与后续输出间隔,t_b45 sys215 · regular · inventory/topology.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_03.csv
+M05,四卡一次归约多段数据所节省的派发与新增的搬运,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_04.csv
+M05,四卡归约和独立矩阵计算的串行与异步排布,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_05.csv
+M05,主模型第一层 FFN 在四组独立输入上的执行耗时,mlp/rev2 · mlp/rev4 · realmlp.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_06.csv
+M05,各张卡上分组计算的数值与两种参照的差异,mlp/rev2 · mlp/rev4 · realmlp.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_07.csv
+M05,相同输入下独立归约的组内一致性和精度对照,mlp/order4 · mlp/order2 · precision.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_08.csv
+M05,四卡改变求和方式后处理四组输入的设备时间,mlp/order4 · mlp/order2 · precision.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_09.csv
+M05,图内连续归约时不同并行度下的单次设备耗时,多卡独立对照/raw/micro13/in2、in4、in8 · micro13.py · direct.cu,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_10.csv
+M05,双卡服务只替换短消息归约时的端到端结果,多卡独立对照/raw/mp2a mp2d · base.jsonl · parallel13.py · mpworker.py · peer_*.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_11.csv
+M05,组间无 ICN 直连时两种写入方式与原归约的设备耗时,多卡独立对照/raw/micro13/out4、stage4、out8、stage8 · direct.cu · staged.cu,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_12.csv
+M05,相同卡组内改变每个线程块的线程数后单次分片归约的耗时,多卡独立对照/raw/micro13/tile* · staged.cu · tune13.py · changes13,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_13.csv
+M05,线程块数上限与每块线程数对分片归约的共同影响,多卡独立对照/raw/micro13/tile* · staged.cu · tune13.py · changes13 · more* · refine13.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_14.csv
+M05,同一套八卡归约库在独立校验和两次加载服务时的结果,多卡独立对照/中断现场/ms8k_cap192 · raw/ms8k · raw/changes13/optimized8 · capture13.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_15.csv
+M05,各服务捕获计算图时实际使用两种实现的行数,多卡独立对照/raw/ms4k、ms4u、ms4f、ms8d、ms8k · peer_*.json · mpworker.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/M05_16.csv
+M05,不同设备组合的双卡归约耗时与 ICN2 双卡的比值,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/序列.json
+M05,各段原本连续和临时拼拆两种方法相对逐段归约的时间节省,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/序列.json
+M05,双卡、四卡和八卡上独立矩阵计算与归约重叠的时间节省,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/序列.json
+M05,四卡 FFN 在四种排布下相对逐次同步的时间节省,mlp/rev2 · mlp/rev4 · realmlp.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/序列.json
+M05,四卡在每种输入行数的四次试验中出现组内差异的次数,mlp/order4 · mlp/order2 · precision.py,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/序列.json
+M05,图内直接写入对端与原有实现的耗时比,多卡独立对照/raw/micro13/in2、in4、in8 · micro13.py · direct.cu,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/序列.json
+M05,用相同设备上各自配对的原有实现计算的单次节省时间,多卡独立对照/raw/micro13/out4、stage4、out8、stage8 · direct.cu · staged.cu,02_多卡并行与分布式推理/M05_跨卡归约与通信重叠/results/序列.json
+M06,八张物理卡之间的互联标记和组内连通情况,多卡独立对照/raw/topology.txt · separated.json · connected.json · topology13.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_01.csv
+M06,35 种四卡分组中含有不同数量组内 SYS 设备对的方案数,多卡独立对照/raw/topology.txt · separated.json · connected.json · topology13.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_02.csv
+M06,每个实例上限均为 16 条时八张卡的三种分组结果,routes/nat8x_steady · nat4x_steady · p2x_steady,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_03.csv
+M06,同时提交 32 条请求时调整单实例序列上限的对照,routes/nat8x_steady · routes/max8x4_steady · nat4x_steady · p2x_steady,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_04.csv
+M06,两组 TP2 处理相同长度组合时的整批吞吐与请求完成时延,多卡独立对照/raw/routes/new22_mixed · new22_skew · router.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_05.csv
+M06,八个会话各发起四轮请求时的前缀复用和整批吞吐,多卡独立对照/raw/routes/new22_affinity · router.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_06.csv
+M06,同一双副本服务中默认分配和优先返回原组的四轮输出吞吐,多卡独立对照/raw/md2、md4、md8 · native.jsonl · native13.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_07.csv
+M06,相同四批问题分别允许和隔离跨轮复用时的结果,多卡独立对照/raw/md2、md4、md8 · native.jsonl · native13.py · cold.jsonl,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_08.csv
+M06,在八张卡上固定每组输入量后逐轮交换会话位置的影响,多卡独立对照/raw/md2、md4、md8 · native.jsonl · native13.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_09.csv
+M06,在六位数查表任务中逐题比较读数和完整回答,多卡独立对照/raw/md2、md4、md8 · native.jsonl · native13.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_10.csv
+M06,同一批查表问题交给一个 TP 实例或两个数据并行副本,多卡独立对照/raw/md2、md4、md8 · native.jsonl · native13.py · mt2、mt4、ms8b · one.jsonl,02_多卡并行与分布式推理/M06_副本布局与路由/results/M06_11.csv
+M06,两组八卡中每张卡与同组其他设备的直连关系,多卡独立对照/raw/topology.txt · separated.json · connected.json · topology13.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/序列.json
+M06,首轮试验中不同实例数下的首个 token 等待时间,routes/nat8x_steady · nat4x_steady · p2x_steady,02_多卡并行与分布式推理/M06_副本布局与路由/results/序列.json
+M06,相同长短次序下两组 TP2 平均每批分别承担的输出量,多卡独立对照/raw/routes/new22_mixed · new22_skew · router.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/序列.json
+M06,多轮会话按轮次统计的首个 token 等待时间,多卡独立对照/raw/routes/new22_affinity · router.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/序列.json
+M06,四卡两组 TP2 接到同一份材料的四次查询时各轮用时,多卡独立对照/raw/md2、md4、md8 · native.jsonl · native13.py,02_多卡并行与分布式推理/M06_副本布局与路由/results/序列.json
+M07,留出请求在代表性稀疏层中的专家选择次数,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py,02_多卡并行与分布式推理/M07_专家放置/results/M07_01.csv
+M07,不同专家分组数量下的平均偏差与较重层的偏差,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py,02_多卡并行与分布式推理/M07_专家放置/results/M07_02.csv
+M07,两组专家在不同类型的留出请求上的平均负载偏差,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py,02_多卡并行与分布式推理/M07_专家放置/results/M07_03.csv
+M07,同时检查两个阶段后保留的重排层及留出请求的负载偏差,mapping/select.jsonl · selector.py,02_多卡并行与分布式推理/M07_专家放置/results/M07_04.csv
+M07,双卡重排时八个原始专家编号对应的新编号,mapping/permutation2.json · mapping/verified.json,02_多卡并行与分布式推理/M07_专家放置/results/M07_05.csv
+M07,两张相同物理卡上三个稀疏模型部署方式的输出吞吐,dst45 dse45 epg45 · regular,02_多卡并行与分布式推理/M07_专家放置/results/M07_06.csv
+M07,稀疏模型小样本答题及两种 EP 布局的逐题差异,dst45 dse45 epg45 · ceval · gsm,02_多卡并行与分布式推理/M07_专家放置/results/M07_07.csv
+M07,重排前后按原编号比较同一输入位置选中的六个专家,dex7 ex2a ex2b · mapping/permutation2.json · mapping/exchange.jsonl · exchange.py,02_多卡并行与分布式推理/M07_专家放置/results/M07_08.csv
+M07,第二组双卡使用三种专家顺序时的输出吞吐与完整题集得分,ept23a ept23b ept23c · regular · group · ceval · gsm · mapping/selectedok.json,02_多卡并行与分布式推理/M07_专家放置/results/M07_09.csv
+M07,结合原始专家顺序检查重排后逐题判分的变化,ept23a ept23b ept23c · regular · group · ceval · gsm · mapping/selectedok.json,02_多卡并行与分布式推理/M07_专家放置/results/M07_10.csv
+M07,切换专家放置方式后同一组八卡的吞吐及首个 token 到达时间,mainTP mainEP · regular · env/suite235.sh,02_多卡并行与分布式推理/M07_专家放置/results/M07_11.csv
+M07,按校准频率重新放置专家后两个阶段的平均负载偏差,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py,02_多卡并行与分布式推理/M07_专家放置/results/序列.json
+M07,两个专家组在各稀疏层的输入负载偏差,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py,02_多卡并行与分布式推理/M07_专家放置/results/序列.json
+M07,不同并发量下普通 TP 和两种 EP 方式处理代码任务的吞吐,dst45 dse45 epg45 · group,02_多卡并行与分布式推理/M07_专家放置/results/序列.json
+M08,一次在 rank 0 推迟 5 ms 的四卡归约记录,mlp/hold4_r*.jsonl · late.py · pause=5 rep=0,02_多卡并行与分布式推理/M08_迟到进程与副本恢复/results/M08_01.csv
+M08,四卡轮换引入等待时三种定位方法命中的次数,mlp/hold4_r*.jsonl · late.py,02_多卡并行与分布式推理/M08_迟到进程与副本恢复/results/M08_02.csv
+M08,在提交请求之前遇到失效入口时的逐批交付记录,多卡独立对照/raw/routes/new22_fail · router.py,02_多卡并行与分布式推理/M08_迟到进程与副本恢复/results/M08_03.csv
+M08,两个双卡副本实际退出和恢复时的服务表现,多卡独立对照/raw/fault/ms22.jsonl · withdraw13.py,02_多卡并行与分布式推理/M08_迟到进程与副本恢复/results/M08_04.csv
+M08,改变提交前的等待时间后各进程在归约调用内的耗时,mlp/hold4_r*.jsonl · late.py,02_多卡并行与分布式推理/M08_迟到进程与副本恢复/results/序列.json
+M08,退出前、旧地址重发、单副本运行和恢复后连续 16 批的输出吞吐,多卡独立对照/raw/fault/ms22.jsonl · withdraw13.py,02_多卡并行与分布式推理/M08_迟到进程与副本恢复/results/序列.json
+M09,同组对照中保留的条件和实际改变的部分,多卡独立对照/raw/ms4a、ms4k、ms4u、ms4f、ms8a、ms8d、ms8k · grid · parallel13.py · native13.py · load6orig、load6lean,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_01.csv
+M09,TP8 在相同卡组上两次调整归约实现后的端到端吞吐,多卡独立对照/raw/ms4a、ms4k、ms4u、ms4f、ms8a、ms8d、ms8k · grid · parallel13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_02.csv
+M09,八卡调整归约前后的请求首响、输出间隔和完成时延,多卡独立对照/raw/ms4a、ms4k、ms4u、ms4f、ms8a、ms8d、ms8k · grid · parallel13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_03.csv
+M09,每批最后关闭的响应流在首个 token 前后各用多少时间,多卡独立对照/raw/ms8a、ms8k · grid.jsonl · end13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_04.csv
+M09,TP4 在相同卡组上分片归约和两次选参后的整批吞吐,多卡独立对照/raw/ms4a、ms4k、ms4u、ms4f、ms8a、ms8d、ms8k · grid · parallel13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_05.csv
+M09,更换输入后四卡和八卡归约的逐组吞吐增幅,多卡独立对照/raw/ms4f、ms4b、ms4c、ms8b、ms8kb、ms8c、ms8kc · check、hold,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_06.csv
+M09,首轮和复测中每次固定归约配置的全部工作量,多卡独立对照/raw/ms4a、ms4k、ms4u、ms4f、ms8a、ms8d、ms8k · grid · parallel13.py · ms4b、ms4c、ms8b、ms8kb、ms8c、ms8kc · check,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_07.csv
+M09,保持九种负载的比例不变时三次对照的整体吞吐,多卡独立对照/raw/grid、check、hold · check13.py · same_mix,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_08.csv
+M09,同时在途请求数固定且完成一条即补入一条时的八卡吞吐,多卡独立对照/raw/ms8b、ms8kb、ms8c、ms8kc · rolling.jsonl · continuous13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_09.csv
+M09,使用相同的归约程序时，两组设备内每次通信各节省多少时间,多卡独立对照/raw/micro13 · out8、in8、more256_8、linkfast8 · paired13.micro,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_10.csv
+M09,同一套归约实现移入八卡连通组后的同卡对照,多卡独立对照/raw/mp8r、mp8k、ms8a、ms8k · grid.jsonl · 多卡独立对照/env/carry.sh,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_11.csv
+M09,两组八卡内分别比较单个 TP8 和两个 TP4 的整机吞吐,多卡独立对照/raw/ms8a、ms44a、mp8a、mp44a · grid · topology13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_12.csv
+M09,同一组八张卡拆成两个 TP4 后三次对照的增幅,多卡独立对照/raw/ms8a/b/c、ms44a/b/c · grid、check,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_13.csv
+M09,根据首轮输入总量选定常驻布局后在 B、C 两轮复测的结果,多卡独立对照/raw/fixed_layout.json · check · site13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_14.csv
+M09,固定 32 路时四种输入和三种输出逐一配对的吞吐,多卡独立对照/raw/sweep_plan.json · ms8kc、ms8c、ms44c · boundary.jsonl · sweep13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_15.csv
+M09,固定两套选择条件后，用新工单比较常驻布局,多卡独立对照/raw/length_plan.json · vx8、vx8k、vx44 · validation.jsonl · holdout13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_16.csv
+M09,八卡单组、内置数据并行和双入口轮流分配的吞吐,多卡独立对照/raw/ms8a、md8、ms44a · grid,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_17.csv
+M09,同为 32 路时已有用户收完回答却仍有人未收到首个 token 的批次,多卡独立对照/raw/md8、ms44a · grid · delay13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_18.csv
+M09,按同一卡组各自的全部测试任务核算拆分前后吞吐,多卡独立对照/raw/mp2a、md2、mp4a、md4、ms4a、ms22a、mp8a、mp44a、ms8a、ms44a、md8,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_19.csv
+M09,按相同输入成对抽取批次后整体增幅的波动范围,多卡独立对照/raw/grid、check · check13.py · 各服务记录,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_20.csv
+M09,在完整题集上逐题核对不同归约实现与副本布局的得分变化,多卡独立对照/raw/ms4b ms4k · ms4b ms4u · ms4b ms4f · ms8a ms8d · ms8a ms8k · ms8b ms8kb · ms8a ms44a · mp8a mp44a · ceval、gsm,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_21.csv
+M09,相同 GSM8K 问题的输出总量和判分内容,多卡独立对照/raw/ms4b ms4k · ms4b ms4u · ms4b ms4f · ms8a ms8d · ms8a ms8k · ms8b ms8kb · ms8a ms44a · mp8a mp44a · ceval、gsm,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_22.csv
+M09,保持配置重新启动与改变八卡归约时的逐题判定变化,多卡独立对照/raw/ms8a、ms8k、ms8b、ms8kb · variety13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_23.csv
+M09,两轮八卡对照中至少一轮得分变化的全部 GSM8K 题目,多卡独立对照/raw/ms8a、ms8k、ms8b、ms8kb · gsm.jsonl · variety13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/M09_24.csv
+M09,同为 32 路并发时，最后交付的回答在首响前后各占多少时间,多卡独立对照/raw/ms8a、ms8k · grid.jsonl · end13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/序列.json
+M09,输入输出长度一致时，通信调整带来的吞吐增幅随并发量的变化,多卡独立对照/raw/ms4a、ms4k、ms4u、ms4f、ms8a、ms8d、ms8k · grid · parallel13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/序列.json
+M09,八卡原版和通信调整版处理相同混合队列时各批的吞吐变化,多卡独立对照/raw/ms8b、ms8kb、ms8c、ms8kc · rolling.jsonl · continuous13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/序列.json
+M09,相同卡数和请求长度下，在两种互联条件内分别计算的拆分增幅,多卡独立对照/raw/ms8a、ms44a、mp8a、mp44a · grid · topology13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/序列.json
+M09,单组调整归约后的吞吐相对两个原版四卡副本的变化,多卡独立对照/raw/sweep_plan.json · ms8kc、ms8c、ms44c · boundary.jsonl · sweep13.py,02_多卡并行与分布式推理/M09_同组多卡吞吐/results/序列.json
+Q01,常规量化相对未量化模型的吞吐变化与 C-Eval 答对题数,derived/qualification.csv · derived/score.csv,03_模型量化与低精度推理/Q01_常规量化对照/results/Q01_01.csv
+Q02,推理环境、模型结构与服务参数,results/environment.json · derived/inventory.csv,03_模型量化与低精度推理/Q02_环境与模型范围/results/Q02_01.csv
+Q02,纳入权重量化的投影及其参数占比,results/weight.jsonl · results/fit4/conversion.json,03_模型量化与低精度推理/Q02_环境与模型范围/results/Q02_02.csv
+Q02,模型中间数据的采集内容与序列编号,scripts/capture.py · results/capture · results/cal,03_模型量化与低精度推理/Q02_环境与模型范围/results/Q02_03.csv
+Q02,门控与上投影合并后 INT4 存储与计算所用的形状,scripts/weights.py · scripts/lowbit.py,03_模型量化与低精度推理/Q02_环境与模型范围/results/Q02_04.csv
+Q03,原始输出前两位的差距与量化后最大分量换位的关系,results/margin.jsonl,03_模型量化与低精度推理/Q03_INT4精度与尺度重估/results/Q03_01.csv
+Q03,INT4 编码对全零组、极小值及正负常量的恢复结果,results/boundary.jsonl,03_模型量化与低精度推理/Q03_INT4精度与尺度重估/results/Q03_02.csv
+Q03,同一批逻辑矩阵采用不同 INT4 组长时的存储量与输出误差,results/weight.jsonl · derived/groups.csv,03_模型量化与低精度推理/Q03_INT4精度与尺度重估/results/Q03_03.csv
+Q03,将 INT4 量化上限设为各组峰值的 90% 后不同投影的变化,results/groupfit.jsonl · results/groupcheck.jsonl,03_模型量化与低精度推理/Q03_INT4精度与尺度重估/results/Q03_04.csv
+Q03,固定每组 32 项时各类 INT4 投影的平均输出相对误差,results/refit4.jsonl · results/aware.jsonl,03_模型量化与低精度推理/Q03_INT4精度与尺度重估/results/Q03_05.csv
+Q03,各 INT4 权重配置在 C-Eval 验证集上的逐题对照,derived/score.csv,03_模型量化与低精度推理/Q03_INT4精度与尺度重估/results/Q03_06.csv
+Q03,第 3 层六类量化投影保存与读回结果（文件大小及头部均以字节计）,results/reload.json · scripts/artifact.py,03_模型量化与低精度推理/Q03_INT4精度与尺度重估/results/Q03_07.csv
+Q03,目标权重的编码、缩放系数及转换开销,derived/groups.csv · results/fit4/conversion.json,03_模型量化与低精度推理/Q03_INT4精度与尺度重估/results/Q03_08.csv
+Q04,单行输入下不同权重恢复方式的设备用时（μs）,results/micro.jsonl · results/nibble.jsonl,03_模型量化与低精度推理/Q04_INT8算子与自适应派发/results/Q04_01.csv
+Q04,同一份 INT8 权重在两种输入精度下的投影输出相对误差,results/intmm.jsonl · scripts/adaptive.py,03_模型量化与低精度推理/Q04_INT8算子与自适应派发/results/Q04_02.csv
+Q04,每个 Decode 步骤中各类 kernel 的事件数和累计时间（ms）,derived/profiles.csv,03_模型量化与低精度推理/Q04_INT8算子与自适应派发/results/Q04_03.csv
+Q04,输入、输出各 128 个 token 时不同 INT8 实现相对各自同卡对照的吞吐变化,derived/qualification.csv,03_模型量化与低精度推理/Q04_INT8算子与自适应派发/results/Q04_04.csv
+Q04,常规推理中各输入规模的权重恢复与计算方式,scripts/adaptive.py · scripts/lowbit.py,03_模型量化与低精度推理/Q04_INT8算子与自适应派发/results/Q04_05.csv
+Q05,32768 个 token 的 KV Cache 有效数据量（分组方案采用 FP32 尺度）,derived/cache.csv · scripts/kv_eval.py,03_模型量化与低精度推理/Q05_KV Cache编码误差/results/Q05_01.csv
+Q05,单独量化 K、V 及同时量化两者的对照结果,results/kv.jsonl,03_模型量化与低精度推理/Q05_KV Cache编码误差/results/Q05_02.csv
+Q05,Lloyd-Max 码本正半轴重构值及正负对称区间的合计命中率,results/bins.jsonl · results/codebook.json,03_模型量化与低精度推理/Q05_KV Cache编码误差/results/Q05_03.csv
+Q05,保持 V 不变时 K 的编码方式对 Attention 计算各环节的影响,results/kv.jsonl · results/bins.jsonl,03_模型量化与低精度推理/Q05_KV Cache编码误差/results/Q05_04.csv
+Q05,归一化后的 K 经 4 位码本恢复后的范数分布,results/kv.jsonl · results/bins.jsonl,03_模型量化与低精度推理/Q05_KV Cache编码误差/results/Q05_05.csv
+Q05,固定码本和范数修正后随机符号对 Attention 输出的影响,results/kv.jsonl,03_模型量化与低精度推理/Q05_KV Cache编码误差/results/Q05_06.csv
+Q05,K 保留原精度时不同分组粒度对 V 和 Attention 输出的影响,results/kv.jsonl,03_模型量化与低精度推理/Q05_KV Cache编码误差/results/Q05_07.csv
+Q05,每层每个 KV 头平均占用 400 字节时的位宽配置对照,results/kv.jsonl,03_模型量化与低精度推理/Q05_KV Cache编码误差/results/Q05_08.csv
+Q06,每个 token 在单个 KV 头内的 262 字节布局,results/trace262.json · scripts/trace_record.py,03_模型量化与低精度推理/Q06_分页与Attention融合/results/Q06_01.csv
+Q06,关闭量化后不同旋转设置下的 K 恢复误差和 Attention 输出误差,results/rotcheck.jsonl,03_模型量化与低精度推理/Q06_分页与Attention融合/results/Q06_02.csv
+Q06,三种 Hadamard 旋转实现在不同输入规模下的设备用时（μs）,results/rotcost.jsonl,03_模型量化与低精度推理/Q06_分页与Attention融合/results/Q06_03.csv
+Q06,第 47 层融合 Attention 在不同历史长度下相对各参照的误差,results/fastverify.jsonl · results/paged.jsonl,03_模型量化与低精度推理/Q06_分页与Attention融合/results/Q06_04.csv
+Q06,固定为 64 段后两种实现完成单请求 Attention 的设备用时,results/fastgrid.jsonl · results/paged.jsonl,03_模型量化与低精度推理/Q06_分页与Attention融合/results/Q06_05.csv
+Q07,不同量化配置下的显存预算及引擎报告容量,derived/cache.csv · derived/inventory.csv,03_模型量化与低精度推理/Q07_权重与KV Cache联合部署/results/Q07_01.csv
+Q07,保留部分层的 BF16 KV Cache 后的有效数据量与平均 Attention 输出误差,results/skip · results/route · results/padded,03_模型量化与低精度推理/Q07_权重与KV Cache联合部署/results/Q07_02.csv
+Q07,混合精度部署中单层每个 8192 token 管理块的实际布局,results/padding.jsonl · results/padded,03_模型量化与低精度推理/Q07_权重与KV Cache联合部署/results/Q07_03.csv
+Q07,固定 INT4 权重时切换 KV Cache 格式前后的吞吐量（token/s）,derived/kv_fixed.csv,03_模型量化与低精度推理/Q07_权重与KV Cache联合部署/results/Q07_04.csv
+Q07,常规联合服务的量化参数及运行时检查,derived/inventory.csv,03_模型量化与低精度推理/Q07_权重与KV Cache联合部署/results/Q07_05.csv
+Q07,不同 KV Cache 读写方式下自适应 INT8 方案相对未量化模型的吞吐增幅,derived/profiles.csv,03_模型量化与低精度推理/Q07_权重与KV Cache联合部署/results/Q07_06.csv
+Q07,联合量化前后的单请求时延与整批输出吞吐量,derived/qualification.csv,03_模型量化与低精度推理/Q07_权重与KV Cache联合部署/results/Q07_07.csv
+Q08,固定生成 64 个 token 时达到吞吐提升 20% 所需节省的时间（ms）,derived/throughput.csv · derived/profiles.csv,03_模型量化与低精度推理/Q08_长输入Prefill/results/Q08_01.csv
+Q08,4608 行门控与上投影的整数 GEMM 分块试验,results/mixgrid.jsonl · derived/throughput.csv,03_模型量化与低精度推理/Q08_长输入Prefill/results/Q08_02.csv
+Q08,各项改动相对同卡未量化模型的吞吐增幅与最长输入下的吞吐量,derived/throughput.csv,03_模型量化与低精度推理/Q08_长输入Prefill/results/Q08_03.csv
+Q08,敏感投影的分组数量、校准通过数与下投影计算时间,results/groupmm.jsonl · derived/throughput.csv,03_模型量化与低精度推理/Q08_长输入Prefill/results/Q08_04.csv
+Q08,32768 行输入时两种 INT8 投影实现的用时与 INT32 临时张量大小,results/vendor.jsonl · derived/kernel_match.csv,03_模型量化与低精度推理/Q08_长输入Prefill/results/Q08_05.csv
+Q08,固定两项尺度时乘法顺序导致 BF16 输出不同的全部样例,derived/rounds.csv,03_模型量化与低精度推理/Q08_长输入Prefill/results/Q08_06.csv
+Q08,采用设备整数库后各档长输入的单路输出吞吐量与 TTFT,derived/qualification.csv,03_模型量化与低精度推理/Q08_长输入Prefill/results/Q08_07.csv
+Q09,不同表长及目标位置下的工单状态编号检索命中数,derived/retrieval.csv,03_模型量化与低精度推理/Q09_任务质量与跨结构复核/results/Q09_01.csv
+Q09,联合量化前后 C-Eval 部分题目的选项变化,derived/score.csv · results/both9/ceval.jsonl,03_模型量化与低精度推理/Q09_任务质量与跨结构复核/results/Q09_02.csv
+Q09,GSM8K 测试集上的答题变化和输出异常次数,derived/score.csv · results/both9/gsm.jsonl,03_模型量化与低精度推理/Q09_任务质量与跨结构复核/results/Q09_03.csv
+Q09,相同题目在并发评测与单请求复测中的答对题数,derived/single.csv · derived/single_flip.csv,03_模型量化与低精度推理/Q09_任务质量与跨结构复核/results/Q09_04.csv
+Q09,同一张卡上量化试验前后未量化模型的输出吞吐量（token/s）,derived/throughput.csv · derived/rounds.csv,03_模型量化与低精度推理/Q09_任务质量与跨结构复核/results/Q09_05.csv
+Q09,全注意力模型的前馈投影占用、服务吞吐量与 C-Eval 答对题数,results/d4 · results/d8 · results/db,03_模型量化与低精度推理/Q09_任务质量与跨结构复核/results/Q09_06.csv
+Q09,各量化配置在单路、四路和八路并发下的精度与吞吐联合判定,derived/qualification.csv,03_模型量化与低精度推理/Q09_任务质量与跨结构复核/results/Q09_07.csv
+Q10,固定长度的吞吐与时延,raw/summary.json · speed.jsonl,03_模型量化与低精度推理/Q10_INT4多路解码/results/Q10_01.csv
+Q10,逐题核分,raw/summary.json · ceval.jsonl,03_模型量化与低精度推理/Q10_INT4多路解码/results/Q10_02.csv
+A01,同一项表格填充任务两次成功执行的逐轮记录,visits/proofA_ref · proofA_opt · 01b269ae · compare_table,04_长上下文与多模态Agent/A01_长上下文与桌面基准/results/A01_01.csv
+A01,不复用已有输入时增加上下文长度对等待时间的影响,noc14 long14 kc14 · context · measure.py,04_长上下文与多模态Agent/A01_长上下文与桌面基准/results/A01_02.csv
+A01,同一组 56 项任务按是否成功分开核对终止状态,visits/proofA_ref · proofA_opt · raw/desktop/selection.json,04_长上下文与多模态Agent/A01_长上下文与桌面基准/results/A01_03.csv
+A01,各项服务试验的执行条件和每次比较固定的内容,runner.json · long14 kc14 lb14 lk14 pool6 poolk6 fifo6 prio6 dia7 visionA · desktop/selection.json,04_长上下文与多模态Agent/A01_长上下文与桌面基准/results/A01_04.csv
+A01,同一份表格上选择、填充和保存三个动作的处理时间,visits/proofA_ref · proofA_opt · 01b269ae · compare_table,04_长上下文与多模态Agent/A01_长上下文与桌面基准/results/序列.json
+A01,相同输出长度下第一次响应与完整回答所需的时间,noc14 long14 kc14 · context · measure.py,04_长上下文与多模态Agent/A01_长上下文与桌面基准/results/序列.json
+A02,连续流按单字节与分块读取时服务端和客户端的时间,wire14/wire.jsonl · wire.py · same prompt and output digests,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/A02_01.csv
+A02,读取方式改变前后 64 个输出 token 的到达节奏,wire14/wire.jsonl · wire.py · same prompt and output digests,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/A02_02.csv
+A02,统一按块接收且不命中历史前缀时的长输入完整复测,wire14 wirek14 wiren14 · context · wire.py,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/A02_03.csv
+A02,输入相同时引擎实际复用量与第一次响应的等待,wiren14 wire14 wirek14 · prefix.jsonl · wire.py · sessions.py,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/A02_04.csv
+A02,输入 8192 个 token 时改变一个位置后的服务端命中和等待,wiren14 wire14 wirek14 · prefix.jsonl · wire.py · sessions.py,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/A02_05.csv
+A02,两种 KV Cache 下 24 次原文重访按实际输入量汇总,wiren14 wire14 wirek14 · prefix.jsonl · wire.py · sessions.py,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/A02_06.csv
+A02,在第一次完整处理前保存不同位置的前缀对三次访问的影响,branch3 branchk3 · branch · anchor.py · buffer.py,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/A02_07.csv
+A02,不同输入长度下读取响应的线程 CPU 时间和服务端生成时间,wire14/wire.jsonl · wire.py · same prompt and output digests,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/序列.json
+A02,同一条 32768 个 token 输入下各输出位置实际到达客户端的时刻,wire14/wire.jsonl · wire.py · same prompt and output digests · rep=0 · s=32768,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/序列.json
+A02,相同原文与中间变动时服务端实际复用的输入比例,wiren14 wire14 wirek14 · prefix.jsonl · wire.py · sessions.py,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/序列.json
+A02,计入额外请求后不同输入长度与预读位置对应的三次访问总用时,branch3 branchk3 · branch · anchor.py,04_长上下文与多模态Agent/A02_流式交付与前缀复用/results/序列.json
+A03,固定 2 GiB 预算时两种 KV Cache 的实际分组与分配,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · service.log,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/A03_01.csv
+A03,首条 6800 个 token 的请求在调度时使用的物理编号,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool6/pg00_00_00,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/A03_02.csv
+A03,三个分支共享前缀时最后一块的独占关系,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool · pg00_04_*,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/A03_03.csv
+A03,十个连续阶段的批次复用量与客户端耗时,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/A03_04.csv
+A03,两种压力负载中的抢占次数和请求完成时间,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/A03_05.csv
+A03,三轮显存压力试验完成后核对分配记录与服务计数,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/A03_06.csv
+A03,更换物理卡后按原顺序重做压力试验并核对输出摘要,pool6 poolk6 poolaudit_ref poolaudit_opt · pool · events · tools/paired.py,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/A03_07.csv
+A03,关闭跨批复用后相同输入在不同提交顺序下的输出一致数,seqbig seqcompact · replay · events · src/replaypool.py · env/replaypool.sh,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/A03_08.csv
+A03,未压缩配置第一次分支试验中三个请求的全 Attention 物理块编号,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · pool6/events · pg00_04_*,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/序列.json
+A03,输入长度同为 6800 个 token 时原请求与修改请求的等待时间,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/序列.json
+A03,两组配置在十个连续阶段记录到的最少可用物理块数,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool,04_长上下文与多模态Agent/A03_非连续显存与多会话共享/results/序列.json
+A04,查询、修改和恢复版本时三种服务在相同问题上的累计用时,noc14 long14 kc14 · search · sessions.py,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_01.csv
+A04,放宽至 131072 个 token 后同一批工单问题的处理结果,lb14 lk14 · far · far.py · sessions.bill,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_02.csv
+A04,同一份 7300 行资料在五个连续问题中的前缀响应,lb14 lk14 · far · far.py · sessions.bill,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_03.csv
+A04,同一工单修改和恢复时两种查找方式返回的实际处理码,clip15 · windows998 · windows4942 · versions.py · lb14/far · 998 · 0,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_04.csv
+A04,两组独立工单记录在三种资料组织方式下的结果,clip15 · windows998 · windows4942 · versions.py · lb14/far,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_05.csv
+A04,LongBench 两个中文任务在不同输入组织与 KV Cache 下的实测,read14 readk14 · cn_lookup_all · cn_lookup_three · cn_qa_all · chinese.py,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_06.csv
+A04,中文段落定位只取前三个候选时漏掉的原段落,read14 readk14 · cn_lookup_all · cn_lookup_three · cn_qa_all · chinese.py,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_07.csv
+A04,中文三段输入漏掉的四道题在选择资料时的实测分数,choice4/language_zh · choice5/language_en · route_read.py,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_08.csv
+A04,在中英文段落定位中根据匹配情况决定是否保留原文,choice4/language_zh · choice5/language_en · route_read.py,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_09.csv
+A04,按资料是否缩减分组核对真实段落和回答,choice4/language_zh · choice5/language_en · route_read.py,04_长上下文与多模态Agent/A04_检索与会话版本/results/A04_10.csv
+A04,每份 1800 行资料依次提问、修改和恢复时的请求耗时中位数,noc14 long14 kc14 · search · sessions.py,04_长上下文与多模态Agent/A04_检索与会话版本/results/序列.json
+A04,输入约 126000 个 token 时同一份资料前后五次提问的判定结果,lb14 lk14 · far · far.py · sessions.bill,04_长上下文与多模态Agent/A04_检索与会话版本/results/序列.json
+A04,同一组中文段落定位题在全文输入和保留三段时的累计用时,read14 readk14 · cn_lookup_all · cn_lookup_three · cn_qa_all · chinese.py,04_长上下文与多模态Agent/A04_检索与会话版本/results/序列.json
+A05,各组 16 条长短请求在两种接纳方式下的处理结果,fifo6 fifo7 prio6 prio7 · admission · queues.py · burst,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/A05_01.csv
+A05,6 号设备按到达先后处理时用户等待时间的不同起点,fifo6 fifo7 prio6 prio7 · admission · queues.py · fifo6 · burst,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/A05_02.csv
+A05,两组输入中四条紧急请求的到达时机与处理工作量,fifo6 fifo7 prio6 prio7 · admission · queues.py,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/A05_03.csv
+A05,普通与紧急请求混合到达时的等待和交付时间,fifo6 fifo7 prio6 prio7 · admission · queues.py · fifo6 prio6,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/A05_04.csv
+A05,两张卡倒置启动顺序后紧急请求首次响应和整批吞吐,fifo6 fifo7 prio6 prio7 · admission · queues.py · decode prefill,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/A05_05.csv
+A05,短请求连续进入时不同处理方式下的首次响应,fair15 · quota.jsonl · quota.py,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/A05_06.csv
+A05,保持四个在途位置时改变短请求连续入场数的复测,shares15 · shares.jsonl · shares.py,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/A05_07.csv
+A05,同一组 16 条请求在两种接入方式下等待提交、首次响应和后续生成的时间,fifo6 fifo7 prio6 prio7 · admission · queues.py · fifo6 · rep=0 · burst,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/序列.json
+A05,对先到的长回答和长输入分别设置优先级后两类请求的首次响应,fifo6 fifo7 prio6 prio7 · admission · queues.py,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/序列.json
+A05,入口允许连续放行的紧急请求数量对两类首次响应 P95 的影响,shares15 · shares.jsonl · shares.py,04_长上下文与多模态Agent/A05_优先级与连续批处理/results/序列.json
+A06,同一工单的四次返回在两种提交顺序下留下的值,dia7/dialogs · inventory/state · dialogs.py · sid=0,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/A06_01.csv
+A06,模拟 1000 个会话的事件顺序和提交检查,dia7/dialogs · inventory/state · dialogs.py,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/A06_02.csv
+A06,12 次实际工具查询在更正、重发和迟到之后的回答,dia7/dialogs · inventory/state · dialogs.py,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/A06_03.csv
+A06,650 行历史记录中各次发给模型的实际输入和复用,dia7/dialogs · inventory/state · dialogs.py,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/A06_04.csv
+A06,八张相同来源的桌面图按四种宽度重新编码与推理,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/A06_05.csv
+A06,保留或改变图文输入时两类缓存的实际命中,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/A06_06.csv
+A06,重新启动视觉服务后用相同的画面和问题重复五步访问,desktop/imgbench · imgfresh · visionA · cold2 · photobench.py,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/A06_07.csv
+A06,只改图后文字时各分辨率下能复用的输入与响应时间,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/A06_08.csv
+A06,不同长度的原始历史在首次查询和三次工具返回后的完整响应时间,dia7/dialogs · inventory/state · dialogs.py,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/序列.json
+A06,同一服务内各宽度的五种请求实际命中的图像数量,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/序列.json
+A06,只改变图后文字与另外指定复用范围时各尺寸画面的首次响应,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA,04_长上下文与多模态Agent/A06_工具状态与视觉输入复用/results/序列.json
+A07,所选 OSWorld 版本中三个应用的任务筛选和原文件检查,desktop/selection.json · transfer.json · untouched.score · unopened.score · selection.py · imore.py,04_长上下文与多模态Agent/A07_办公任务筛选与失败复查/results/A07_01.csv
+A07,三类桌面文件的工具执行方式与完成依据,app/agent.py · actions.py · visual.py · slides_agent.py · judge.py · ijudge.py,04_长上下文与多模态Agent/A07_办公任务筛选与失败复查/results/A07_02.csv
+A07,改变图像宽度及每轮动作上限后的四组完整尝试,visits/world0_* · app/design.py · agent.py · judge.py,04_长上下文与多模态Agent/A07_办公任务筛选与失败复查/results/A07_03.csv
+A07,首次放宽动作数后无法执行的回复及实际占用,visits/world0_* · app/design.py · agent.py · judge.py,04_长上下文与多模态Agent/A07_办公任务筛选与失败复查/results/A07_04.csv
+A07,分步调整动作输出和可见状态时的全题结果,visits/structA_* · pairA_* · pairB_* · viewA_* · structured.py · fast.py · visual.py,04_长上下文与多模态Agent/A07_办公任务筛选与失败复查/results/A07_05.csv
+A07,采用 768 像素画面时同题配对的得失,visits/structA_* · pairA_* · pairB_* · viewA_* · structured.py · fast.py · visual.py,04_长上下文与多模态Agent/A07_办公任务筛选与失败复查/results/A07_06.csv
+A07,图像宽度和每轮动作上限相同时能够解析与未能解析的输出总量,visits/world0_* · app/design.py · agent.py · judge.py,04_长上下文与多模态Agent/A07_办公任务筛选与失败复查/results/序列.json
+A07,不同尝试中主动保存、重复中止、不支持和预算耗尽的任务数,visits/world0_* · app/design.py · agent.py · judge.py · visits/structA_* · pairA_* · pairB_* · viewA_* · structured.py · fast.py · visual.py,04_长上下文与多模态Agent/A07_办公任务筛选与失败复查/results/序列.json
+A08,交换先后及更换任务顺序后三轮逐题判定,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_01.csv
+A08,四项工作表修改出现相反判定时的动作与结果,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py · A · desktop/range_checks.json",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_02.csv
+A08,按轮次、应用及每轮都交付的文件分别计算用时,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_03.csv
+A08,在共同成功与其他任务上实际消耗的推理和操作次数,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_04.csv
+A08,把同一项工作的时间分解到模型请求、画面准备和文档编辑,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_05.csv
+A08,三轮中每种终止状态的总数、通过数和用时,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_06.csv
+A08,从开始执行到完成评分逐步扩大计时范围的影响,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_07.csv
+A08,按原始任务整体抽样得到的三个指标的区间端点,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py · trial20.samples · 50000 · seed=810",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_08.csv
+A08,统一每次输出预算和隔离方式后的五组完整重跑,"visits/equal_{ref,one,six,big,free} · desktop/equal.json · equaldsg.py · equal.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_09.csv
+A08,改变一组条件后两种设置均能完成的实际文件数和用时,"visits/equal_{ref,one,six,big,free} · desktop/equal.json · equaldsg.py · equal.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/A08_10.csv
+A08,三轮共同成功文件在两种执行方式下的实际耗时,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/序列.json
+A08,共同交付的 52 对结果中各段累计占用的时间,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/序列.json
+A08,五种设置逐对比较时共同通过检查的文件数量,"visits/equal_{ref,one,six,big,free} · desktop/equal.json · equaldsg.py · equal.py",04_长上下文与多模态Agent/A08_相同文件重复交付/results/序列.json
+A09,逐次执行和合并执行在两类办公任务中的交付情况,"visits/proof{A,B,C} · transfer{A,B} · confirm.py · transfer.py · visionA",04_长上下文与多模态Agent/A09_跨应用连续编辑/results/A09_01.csv
+A09,固定各轮共同成功的文件后两种计时范围内的速度变化,"visits/proof{A,B,C} · transfer{A,B} · confirm.py · transfer.py · visionA",04_长上下文与多模态Agent/A09_跨应用连续编辑/results/A09_02.csv
+A09,演示文稿上共同成功文件的两轮实际输入和文件操作,"visits/proof{A,B,C} · transfer{A,B} · confirm.py · transfer.py · visionA",04_长上下文与多模态Agent/A09_跨应用连续编辑/results/A09_03.csv
+A09,直接合并动作后保留、失去与新增的成功记录,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A09_跨应用连续编辑/results/A09_04.csv
+A09,直接合并后各应用共同成功记录的累计用时与速度变化,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A09_跨应用连续编辑/results/A09_05.csv
+A09,同一批四份原件在第一轮逐次执行与直接合并中的分歧,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A09_跨应用连续编辑/results/A09_06.csv
+A09,两种实际计时范围对文档、表格及演示文稿完成速度的影响,"visits/proof{A,B,C} · transfer{A,B} · confirm.py · transfer.py · visionA",04_长上下文与多模态Agent/A09_跨应用连续编辑/results/序列.json
+A10,查找公式与三个段落在保存后实际留下的内容,"visits/watch{A,B}_{plain,scoped,check} · watchdesign.py · assurance.py · target_audit.py · desktop/target{A,B}.json · desktop/range_checks",04_长上下文与多模态Agent/A10_交付前检查/results/A10_01.csv
+A10,增加选区反馈和结果校验后两轮任务的执行情况,"visits/watch{A,B}_{plain,scoped,check} · watchdesign.py · assurance.py · target_audit.py · desktop/target{A,B}.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_02.csv
+A10,加入回退和填充检查后逐次执行与逐页确认的得分,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_03.csv
+A10,加入回退和填充检查后共同成功文件的累计用时,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_04.csv
+A10,第一轮三种处理方法在相同原件上的调用和得分,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_05.csv
+A10,按对象确认时工具实际完成的定位、拦截和回退,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_06.csv
+A10,按对象确认与逐次执行的得分及共同成功次数,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_07.csv
+A10,按对象确认后共同文件的执行和全程用时,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_08.csv
+A10,64 对共同成功记录在各环节的累计用时,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_09.csv
+A10,三次试验保留全部成功和失败记录后的交付量,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/A10_10.csv
+A10,同一批成功交付的执行时间、全程时间与时间减半的位置,"visits/{cross,flex,scope}{A,B}_{raw,ui} · desktop/scope{A,B}_ui.rules · desktop/restart.json · 桌面独立对照/raw/desktop/cases20.json",04_长上下文与多模态Agent/A10_交付前检查/results/序列.json
+A11,同一批首屏以三种宽度送入服务并固定输出 16 个 token,"桌面独立对照/raw/frame{,Small}{A,B}/frames.jsonl · tools/frame20.py · secondA_raw/step0",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/A11_01.csv
+A11,在同一张首屏上计算缩图前后首段响应时间之差,"桌面独立对照/raw/frame{,Small}{A,B}/frames.jsonl · tools/frame20.py · secondA_raw/step0",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/A11_02.csv
+A11,同一服务内交叉试验的文件次数和请求计数,"桌面独立对照/raw/visits/{field,second,resume,renew}{A,B} · desktop/*.score.jsonl · *.check.json · *.observed.json",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/A11_03.csv
+A11,只将常规画面从 960 缩到 640 像素时逐题得分的变化,"桌面独立对照/raw/visits/{field,second}{A,B}_{raw,ui,joint} · desktop/*.plan.json",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/A11_04.csv
+A11,两种图宽下共同成功任务所用的请求、输入和输出,"桌面独立对照/raw/visits/{field,second}{A,B}_{raw,ui,joint} · desktop/*.plan.json",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/A11_05.csv
+A11,只改变图宽后共同成功任务用时及全部尝试的交付速度,"桌面独立对照/raw/visits/{field,second}{A,B}_{raw,ui,joint} · desktop/*.plan.json",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/A11_06.csv
+A11,缩图时两份演示文稿和一份表格的请求次数与文件得分,"桌面独立对照/raw/visits/{field,second}{A,B}_{raw,ui,joint} · desktop/*.plan.json · *.effects.jsonl",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/A11_07.csv
+A11,全部尝试中未交付文件的时间及包含截断回复的部分,"桌面独立对照/raw/visits/{field,second}{A,B}_{raw,ui,joint} · desktop/*.plan.json",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/A11_08.csv
+A11,同一批首屏改变图宽后两套模型收到首段输出的时间,"桌面独立对照/raw/frame{,Small}{A,B}/frames.jsonl · tools/frame20.py · secondA_raw/step0",04_长上下文与多模态Agent/A11_缩图与连续执行消融/results/序列.json
+A12,相同原件和图宽下两次回退如何结束,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_01.csv
+A12,发生回退、取得连续执行许可和实际执行多个动作的次数,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_02.csv
+A12,固定原件后分两步检查动作限制和截图宽度对得分的影响,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_03.csv
+A12,先只恢复连续执行，再只缩小画面时共同成功任务的变化,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_04.csv
+A12,限定同一轮四种设置都通过的文件后逐步核对时间,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_05.csv
+A12,每次都与同轮逐次执行配对时成功文件的保留情况,"桌面独立对照/raw/visits/{field,second,resume,renew}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_06.csv
+A12,两组试验各自共同交付的累计时间和完成速度,"桌面独立对照/raw/visits/{field,second,resume,renew}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_07.csv
+A12,正序与倒序各自的通过次数、共同文件和全程用时,"桌面独立对照/raw/visits/{field,second,resume,renew}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_08.csv
+A12,两项改动合用时各应用的成功数及共同通过记录的全程用时,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_09.csv
+A12,同一批交付中模型与工具各自占用的时间,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_10.csv
+A12,主模型回退规则改变后成功与失败的时间分配,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_11.csv
+A12,保留所有失败尝试后的累计时间和每小时成功交付量,"桌面独立对照/raw/visits/{field,second,resume,renew}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A12_确认后恢复执行/results/A12_12.csv
+A12,在各自四种设置都通过的记录中完成一次交付所需的平均时间,"桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A12_确认后恢复执行/results/序列.json
+A12,各组共同成功的记录中有多少次全程用时至少减半,"桌面独立对照/raw/visits/{field,second,resume,renew}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A12_确认后恢复执行/results/序列.json
+A12,执行、交付和全部尝试三种计时条件下的实际增幅,"桌面独立对照/raw/visits/{field,second,resume,renew}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A12_确认后恢复执行/results/序列.json
+A13,只保留逐次执行和两项改动的两轮独立复测,"桌面独立对照/raw/visits/verify{A,B}_{raw,focus} · confirm20.py · repair20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_01.csv
+A13,同一份演示文稿的动作终态、文件检查与任务判定,"桌面独立对照/raw/visits/verify{A,B}_{raw,focus} · confirm20.py · repair20.py · 桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_02.csv
+A13,两次试验四轮均由两种流程完成的同一批文件,"桌面独立对照/raw/visits/verify{A,B}_{raw,focus} · confirm20.py · repair20.py · 桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_03.csv
+A13,按同一份文件上两种方式的实际开工顺序拆分记录,"桌面独立对照/raw/visits/verify{A,B}_{raw,focus} · confirm20.py · repair20.py · 桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_04.csv
+A13,复制页面与单词着色在两种恢复规则下的执行记录,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_05.csv
+A13,切回原图后获得连续执行机会的次数及无效回复,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_06.csv
+A13,限制回退后恢复次数时逐对核对得分,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_07.csv
+A13,同一批任务得分逐项相同时按成败状态分解累计时间,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_08.csv
+A13,同轮同服务只改变恢复条件时的交付用时和与逐次执行的差距,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_09.csv
+A13,仅取三种处理方式都完成的记录后重新比较,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_10.csv
+A13,分轮对照逐次执行时两种恢复规则的表现,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_11.csv
+A13,保留所有失败记录后各自每小时交付量的变化,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_12.csv
+A13,相同执行记录按任务、文件和主动保存三种条件重新配对,"桌面独立对照/raw/visits/{field,second,resume,renew,verify,guard}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_13.csv
+A13,两轮均能交付的固定原件再次比较,"桌面独立对照/raw/visits/{field,second,resume,renew,verify,guard}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_14.csv
+A13,依次去掉一个共同成功任务编号的全部轮次后重新计时,"桌面独立对照/raw/visits/{field,second,resume,renew,verify,guard}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_15.csv
+A13,按任务编号重复抽样所得的速度、得分及交付量区间,"桌面独立对照/raw/visits/{field,second,resume,renew,verify,guard}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/A13_16.csv
+A13,固定同样的 30 份原件后四轮交付时间的变化,"桌面独立对照/raw/visits/verify{A,B}_{raw,focus} · confirm20.py · repair20.py · 桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/序列.json
+A13,同一轮分别比较完成相同文件的速度和计入失败的每小时交付量,"桌面独立对照/raw/visits/guard{A,B}_{raw,focus,safe} · guarded20.py · guardplan20.py · 桌面独立对照/raw/visits/{resume,renew}{A,B}_{raw,ui,joint,focus} · desktop/*.rules.jsonl · verify{A,B}_{raw,focus}",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/序列.json
+A13,相同文件的交付速度与整批产出在改变任务构成时的波动,"桌面独立对照/raw/visits/{field,second,resume,renew,verify,guard}{A,B} · desktop/*.score.jsonl · *.check.json",04_长上下文与多模态Agent/A13_独立复测与失败成本/results/序列.json

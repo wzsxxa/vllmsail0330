@@ -1,0 +1,25 @@
+Process 1844947: python -u src/realmlp.py feed4
+Python v3.12.3 (python)
+
+Thread 1844947 (active): "MainThread"
+    synchronize (torch/cuda/__init__.py:1221)
+    measure (realmlp.py:61)
+    <module> (realmlp.py:82)
+Process 1844948: python -u src/realmlp.py feed4
+Python v3.12.3 (python)
+
+Thread 1844948 (idle): "MainThread"
+    destroy_process_group (torch/distributed/distributed_c10d.py:2407)
+    <module> (realmlp.py:84)
+Process 1844949: python -u src/realmlp.py feed4
+Python v3.12.3 (python)
+
+Thread 1844949 (idle): "MainThread"
+    destroy_process_group (torch/distributed/distributed_c10d.py:2407)
+    <module> (realmlp.py:84)
+Process 1844950: python -u src/realmlp.py feed4
+Python v3.12.3 (python)
+
+Thread 1844950 (idle): "MainThread"
+    destroy_process_group (torch/distributed/distributed_c10d.py:2407)
+    <module> (realmlp.py:84)

@@ -1,0 +1,392 @@
+{
+ "tensors": 339,
+ "volume": {
+  "embedding": 1089994752,
+  "decoder": 13051236352,
+  "output": 1089994752,
+  "other": 7168
+ },
+ "count": {
+  "embedding": 1,
+  "decoder": 336,
+  "output": 1,
+  "other": 1
+ },
+ "perlayer": {
+  "0": 466115584,
+  "1": 466115584,
+  "2": 466115584,
+  "3": 466115584,
+  "4": 466115584,
+  "5": 466115584,
+  "6": 466115584,
+  "10": 466115584,
+  "11": 466115584,
+  "12": 466115584,
+  "13": 466115584,
+  "14": 466115584,
+  "7": 466115584,
+  "8": 466115584,
+  "9": 466115584,
+  "15": 466115584,
+  "16": 466115584,
+  "17": 466115584,
+  "18": 466115584,
+  "19": 466115584,
+  "20": 466115584,
+  "21": 466115584,
+  "22": 466115584,
+  "23": 466115584,
+  "24": 466115584,
+  "25": 466115584,
+  "26": 466115584,
+  "27": 466115584
+ },
+ "total_values": 7615616512,
+ "shards": [
+  {
+   "name": "model-00001-of-00004.safetensors",
+   "total": 3945441440,
+   "header": 9376,
+   "tensors": 82,
+   "digest": "3afb560369ab8160cae46cbd11dad701a835c20a3ad9dd4562d0b2696e445cae"
+  },
+  {
+   "name": "model-00002-of-00004.safetensors",
+   "total": 3864726352,
+   "header": 11088,
+   "tensors": 97,
+   "digest": "20e0d104bddf53b6cf4ec70ff5bc40fdaef61da779ed2f57527d6390bb6abc67"
+  },
+  {
+   "name": "model-00003-of-00004.safetensors",
+   "total": 3864726424,
+   "header": 11160,
+   "tensors": 97,
+   "digest": "7d4c92793e1771da420b91e721c5d6858076b06691f1bf1bca16b457ec8ed52a"
+  },
+  {
+   "name": "model-00004-of-00004.safetensors",
+   "total": 3556377672,
+   "header": 7240,
+   "tensors": 63,
+   "digest": "ce6c55b46ee119c95277aa1dadfdb6031f130e44f6ead73f83280278ce92e896"
+  }
+ ],
+ "parse_ms": [
+  1.968498,
+  1.921722,
+  1.886624,
+  1.875165,
+  1.901357,
+  1.87798,
+  1.880508,
+  1.855324,
+  1.900575,
+  1.878637,
+  1.857154,
+  1.85852
+ ],
+ "plans": [
+  {
+   "tp": 1,
+   "pp": 1,
+   "stage": 0,
+   "rank": 0,
+   "files": 4,
+   "tensors": 339,
+   "min_layer": 0,
+   "max_layer": 27,
+   "logical": 15231233024,
+   "source": 15231233024,
+   "breakdown": {
+    "input": 4521459712,
+    "output": 10709364736,
+    "replica": 408576
+   }
+  },
+  {
+   "tp": 2,
+   "pp": 1,
+   "stage": 0,
+   "rank": 0,
+   "files": 4,
+   "tensors": 339,
+   "min_layer": 0,
+   "max_layer": 27,
+   "logical": 7615820800,
+   "source": 15231233024,
+   "breakdown": {
+    "input": 2260729856,
+    "output": 5354682368,
+    "replica": 408576
+   }
+  },
+  {
+   "tp": 2,
+   "pp": 1,
+   "stage": 0,
+   "rank": 1,
+   "files": 4,
+   "tensors": 339,
+   "min_layer": 0,
+   "max_layer": 27,
+   "logical": 7615820800,
+   "source": 15231233024,
+   "breakdown": {
+    "input": 2260729856,
+    "output": 5354682368,
+    "replica": 408576
+   }
+  },
+  {
+   "tp": 4,
+   "pp": 1,
+   "stage": 0,
+   "rank": 0,
+   "files": 4,
+   "tensors": 339,
+   "min_layer": 0,
+   "max_layer": 27,
+   "logical": 3808114688,
+   "source": 15231233024,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2677341184,
+    "replica": 408576
+   }
+  },
+  {
+   "tp": 4,
+   "pp": 1,
+   "stage": 0,
+   "rank": 1,
+   "files": 4,
+   "tensors": 339,
+   "min_layer": 0,
+   "max_layer": 27,
+   "logical": 3808114688,
+   "source": 15231233024,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2677341184,
+    "replica": 408576
+   }
+  },
+  {
+   "tp": 4,
+   "pp": 1,
+   "stage": 0,
+   "rank": 2,
+   "files": 4,
+   "tensors": 339,
+   "min_layer": 0,
+   "max_layer": 27,
+   "logical": 3808114688,
+   "source": 15231233024,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2677341184,
+    "replica": 408576
+   }
+  },
+  {
+   "tp": 4,
+   "pp": 1,
+   "stage": 0,
+   "rank": 3,
+   "files": 4,
+   "tensors": 339,
+   "min_layer": 0,
+   "max_layer": 27,
+   "logical": 3808114688,
+   "source": 15231233024,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2677341184,
+    "replica": 408576
+   }
+  },
+  {
+   "tp": 1,
+   "pp": 2,
+   "stage": 0,
+   "rank": 0,
+   "files": 2,
+   "tensors": 169,
+   "min_layer": 0,
+   "max_layer": 13,
+   "logical": 7615612928,
+   "source": 7615612928,
+   "breakdown": {
+    "input": 2260729856,
+    "output": 5354682368,
+    "replica": 200704
+   }
+  },
+  {
+   "tp": 1,
+   "pp": 2,
+   "stage": 1,
+   "rank": 0,
+   "files": 3,
+   "tensors": 170,
+   "min_layer": 14,
+   "max_layer": 27,
+   "logical": 7615620096,
+   "source": 7615620096,
+   "breakdown": {
+    "input": 2260729856,
+    "output": 5354682368,
+    "replica": 207872
+   }
+  },
+  {
+   "tp": 2,
+   "pp": 2,
+   "stage": 0,
+   "rank": 0,
+   "files": 2,
+   "tensors": 169,
+   "min_layer": 0,
+   "max_layer": 13,
+   "logical": 3807906816,
+   "source": 7615612928,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2677341184,
+    "replica": 200704
+   }
+  },
+  {
+   "tp": 2,
+   "pp": 2,
+   "stage": 0,
+   "rank": 1,
+   "files": 2,
+   "tensors": 169,
+   "min_layer": 0,
+   "max_layer": 13,
+   "logical": 3807906816,
+   "source": 7615612928,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2677341184,
+    "replica": 200704
+   }
+  },
+  {
+   "tp": 2,
+   "pp": 2,
+   "stage": 1,
+   "rank": 0,
+   "files": 3,
+   "tensors": 170,
+   "min_layer": 14,
+   "max_layer": 27,
+   "logical": 3807913984,
+   "source": 7615620096,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2677341184,
+    "replica": 207872
+   }
+  },
+  {
+   "tp": 2,
+   "pp": 2,
+   "stage": 1,
+   "rank": 1,
+   "files": 3,
+   "tensors": 170,
+   "min_layer": 14,
+   "max_layer": 27,
+   "logical": 3807913984,
+   "source": 7615620096,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2677341184,
+    "replica": 207872
+   }
+  },
+  {
+   "tp": 1,
+   "pp": 4,
+   "stage": 0,
+   "rank": 0,
+   "files": 2,
+   "tensors": 85,
+   "min_layer": 0,
+   "max_layer": 6,
+   "logical": 4352803840,
+   "source": 4352803840,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 3222338560,
+    "replica": 100352
+   }
+  },
+  {
+   "tp": 1,
+   "pp": 4,
+   "stage": 1,
+   "rank": 0,
+   "files": 1,
+   "tensors": 84,
+   "min_layer": 7,
+   "max_layer": 13,
+   "logical": 3262809088,
+   "source": 3262809088,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2132343808,
+    "replica": 100352
+   }
+  },
+  {
+   "tp": 1,
+   "pp": 4,
+   "stage": 2,
+   "rank": 0,
+   "files": 2,
+   "tensors": 84,
+   "min_layer": 14,
+   "max_layer": 20,
+   "logical": 3262809088,
+   "source": 3262809088,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 2132343808,
+    "replica": 100352
+   }
+  },
+  {
+   "tp": 1,
+   "pp": 4,
+   "stage": 3,
+   "rank": 0,
+   "files": 2,
+   "tensors": 86,
+   "min_layer": 21,
+   "max_layer": 27,
+   "logical": 4352811008,
+   "source": 4352811008,
+   "breakdown": {
+    "input": 1130364928,
+    "output": 3222338560,
+    "replica": 107520
+   }
+  }
+ ],
+ "layer_types": [],
+ "fields": {
+  "model_type": "qwen2",
+  "hidden_size": 3584,
+  "intermediate_size": 18944,
+  "num_hidden_layers": 28,
+  "vocab_size": 152064,
+  "num_attention_heads": 28,
+  "num_key_value_heads": 4,
+  "max_position_embeddings": 32768
+ }
+}

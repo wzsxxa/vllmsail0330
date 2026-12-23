@@ -1,0 +1,8 @@
+{
+  "end_observed": 1798000470.8185368,
+  "termination_signal": "SIGTERM",
+  "sent_at": 1798000467.8178089,
+  "host_runner_exit_status": "unavailable",
+  "completed_grid": 78,
+  "partial_gsm": 936
+}

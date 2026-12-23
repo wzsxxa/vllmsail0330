@@ -1,0 +1,17 @@
+{
+ "tag": "nat8x4",
+ "tp": 8,
+ "ok": 384,
+ "fail": 0,
+ "issues": [],
+ "n": {
+  "q": 128,
+  "k": 128,
+  "v": 128
+ },
+ "bytes": 2684354560,
+ "distinct": 256,
+ "wrong_count": 256,
+ "missing_bytes": 335544320,
+ "pair_dup": 128
+}

@@ -1,0 +1,61 @@
+{
+  "tag": "ex2a",
+  "cards": [
+    2
+  ],
+  "port": 34042,
+  "argv": [
+    "ex2a",
+    "2",
+    "--mdl",
+    "models/ds16",
+    "--port",
+    "34042",
+    "--auto-attn",
+    "--enable-return-routed-experts"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "models/ds16",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "34042",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--pipeline-parallel-size",
+    "1",
+    "--enable-prefix-caching",
+    "--enable-return-routed-experts"
+  ],
+  "checkpoint": {
+    "config.json": "f346286b0f1c8b044252fd54cb4fa78b9fab6472a6e8bebb9edfe03d414ea03d",
+    "model.safetensors.index.json": "d2cdb2f325f6682cf3ad1ad2526a9f979d857390b579380c0331d975136e0acf",
+    "tokenizer.json": "41f3bf64213da8c012d8bd0871a58a1fdf70463e8f08f110ddbb1082f529f669"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "2",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/ex2a",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797963403.9074204,
+  "pid": 1926178,
+  "runner": 1926177,
+  "ready": 270.64505546633154,
+  "rc": 0,
+  "end_ts": 1797963719.425071
+}

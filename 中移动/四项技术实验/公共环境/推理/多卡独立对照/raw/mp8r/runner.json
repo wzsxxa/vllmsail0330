@@ -1,0 +1,72 @@
+{
+  "tag": "mp8r",
+  "cards": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "port": 28308,
+  "argv": [
+    "mp8r",
+    "8,9,10,11,12,13,14,15",
+    "--nseq",
+    "32",
+    "--budget",
+    "8192",
+    "--port",
+    "28308",
+    "--cache",
+    "mp_7_32_8192_8"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "$HYBRID",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "28308",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "32",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "8192",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "8",
+    "--pipeline-parallel-size",
+    "1",
+    "--attention-backend",
+    "FLASH_ATTN",
+    "--enable-prefix-caching",
+    "--language-model-only"
+  ],
+  "checkpoint": {
+    "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "model.safetensors.index.json": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+    "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "8,9,10,11,12,13,14,15",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/mp_7_32_8192_8",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1798010030.332101,
+  "pid": 3130448,
+  "runner": 3130447,
+  "ready": 96.91386164724827,
+  "rc": 0,
+  "end_ts": 1798010319.389982
+}

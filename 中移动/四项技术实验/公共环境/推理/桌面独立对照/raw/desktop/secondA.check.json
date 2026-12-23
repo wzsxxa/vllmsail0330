@@ -1,0 +1,53 @@
+{
+  "version": "3.12.3",
+  "evaluators": {
+    "utils": "2476e28f1c4ae2b423bb5bd478b8bb1c7d1f0eb383ace9faf3f828e300ad183a",
+    "docs": "fcfcb2bdc0af1df69d24acfc20be1aa2a3b7fb8992bcda5b171df74284c82166",
+    "table": "2d04a95c198ae58c95708992c6f0b36df106372401c7885751e25c874349fb11",
+    "slides": "ea4cdbbc63cc35a172ddcb36af57a0fa6efd880bfa512cb7c27e36f5fd37813e"
+  },
+  "measurements": [
+    {
+      "name": "secondA_joint",
+      "n": 91,
+      "files_passed": 21.0,
+      "passed": 21.0,
+      "early_stops": 4,
+      "initial_not_scored": 0,
+      "original_scores": "da92e346b26918b0d0663f3a08cdeba50637cf61f920e2aa8105221334bc5783",
+      "results": "794f954186b42a4047bba39683ad8a6d00bf73e81c29041b092f066ce1d34028",
+      "file_only": []
+    },
+    {
+      "name": "secondA_raw",
+      "n": 91,
+      "files_passed": 18.0,
+      "passed": 17.0,
+      "early_stops": 10,
+      "initial_not_scored": 0,
+      "original_scores": "eb067b9c59ff8d97876552ada6804fb325e7029c27a234587917d1f6fa71ab16",
+      "results": "bd5b8028852255f62ec0ad36d15902d6982444e12225cab0f8105bb534cedfab",
+      "file_only": [
+        "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17"
+      ]
+    },
+    {
+      "name": "secondA_ui",
+      "n": 91,
+      "files_passed": 20.0,
+      "passed": 20.0,
+      "early_stops": 6,
+      "initial_not_scored": 0,
+      "original_scores": "ca530de2cac7e406c1c43c58509ff79588f3ecfacce822a41df1e91640418be6",
+      "results": "6d4bc434dfc6b79ddee122ecb7254aa270b9afcdf5ad6b1c4a41d6ae174bacde",
+      "file_only": []
+    }
+  ],
+  "totals": {
+    "n": 273,
+    "passed": 58.0,
+    "files_passed": 59.0,
+    "early_stops": 20,
+    "initial_not_scored": 0
+  }
+}

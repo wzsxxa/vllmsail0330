@@ -1,0 +1,151 @@
+{
+ "cut": 2,
+ "secondary": "d2826c31282658440e48529e33c8e962e700664fbfba39874f69082386fc2aa9",
+ "library": "libmore512.so",
+ "sha256": "39e9b8fd52713fcbf84f83739c5f81186dac22261e65298317a120cf580c27d6",
+ "limit": 32,
+ "rank": 3,
+ "size": 4,
+ "device": 3,
+ "observations": [
+  {
+   "shape": "(8192, 5120)",
+   "graph": false,
+   "direct": false,
+   "calls": 129
+  },
+  {
+   "shape": "(64, 5120)",
+   "graph": false,
+   "direct": false,
+   "calls": 387
+  },
+  {
+   "shape": "(64, 5120)",
+   "graph": true,
+   "direct": false,
+   "calls": 258
+  },
+  {
+   "shape": "(56, 5120)",
+   "graph": false,
+   "direct": false,
+   "calls": 258
+  },
+  {
+   "shape": "(56, 5120)",
+   "graph": true,
+   "direct": false,
+   "calls": 258
+  },
+  {
+   "shape": "(48, 5120)",
+   "graph": false,
+   "direct": false,
+   "calls": 258
+  },
+  {
+   "shape": "(48, 5120)",
+   "graph": true,
+   "direct": false,
+   "calls": 258
+  },
+  {
+   "shape": "(40, 5120)",
+   "graph": false,
+   "direct": false,
+   "calls": 258
+  },
+  {
+   "shape": "(40, 5120)",
+   "graph": true,
+   "direct": false,
+   "calls": 258
+  },
+  {
+   "shape": "(32, 5120)",
+   "graph": false,
+   "direct": true,
+   "calls": 645
+  },
+  {
+   "shape": "(32, 5120)",
+   "graph": true,
+   "direct": true,
+   "calls": 516
+  },
+  {
+   "shape": "(24, 5120)",
+   "graph": false,
+   "direct": true,
+   "calls": 516
+  },
+  {
+   "shape": "(24, 5120)",
+   "graph": true,
+   "direct": true,
+   "calls": 516
+  },
+  {
+   "shape": "(16, 5120)",
+   "graph": false,
+   "direct": true,
+   "calls": 387
+  },
+  {
+   "shape": "(16, 5120)",
+   "graph": true,
+   "direct": true,
+   "calls": 387
+  },
+  {
+   "shape": "(8, 5120)",
+   "graph": false,
+   "direct": true,
+   "calls": 387
+  },
+  {
+   "shape": "(8, 5120)",
+   "graph": true,
+   "direct": true,
+   "calls": 387
+  },
+  {
+   "shape": "(4, 5120)",
+   "graph": false,
+   "direct": true,
+   "calls": 387
+  },
+  {
+   "shape": "(4, 5120)",
+   "graph": true,
+   "direct": true,
+   "calls": 387
+  },
+  {
+   "shape": "(2, 5120)",
+   "graph": false,
+   "direct": true,
+   "calls": 516
+  },
+  {
+   "shape": "(2, 5120)",
+   "graph": true,
+   "direct": true,
+   "calls": 387
+  },
+  {
+   "shape": "(1, 5120)",
+   "graph": false,
+   "direct": true,
+   "calls": 516
+  },
+  {
+   "shape": "(1, 5120)",
+   "graph": true,
+   "direct": true,
+   "calls": 387
+  }
+ ],
+ "error": 0
+}

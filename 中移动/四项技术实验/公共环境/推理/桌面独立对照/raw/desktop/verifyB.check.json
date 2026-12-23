@@ -1,0 +1,42 @@
+{
+  "version": "3.12.3",
+  "evaluators": {
+    "utils": "2476e28f1c4ae2b423bb5bd478b8bb1c7d1f0eb383ace9faf3f828e300ad183a",
+    "docs": "fcfcb2bdc0af1df69d24acfc20be1aa2a3b7fb8992bcda5b171df74284c82166",
+    "table": "2d04a95c198ae58c95708992c6f0b36df106372401c7885751e25c874349fb11",
+    "slides": "ea4cdbbc63cc35a172ddcb36af57a0fa6efd880bfa512cb7c27e36f5fd37813e"
+  },
+  "measurements": [
+    {
+      "name": "verifyB_focus",
+      "n": 91,
+      "files_passed": 36.0,
+      "passed": 35.0,
+      "early_stops": 21,
+      "initial_not_scored": 0,
+      "original_scores": "66e92e0371f772087da6d7e0031470aaeac37fd9169a069529bef7793f4238b0",
+      "results": "c9cb0f4665cb0b790fbe9486786bdd95ddb83285a06f5d5ad2468e687b71f3ff",
+      "file_only": [
+        "70bca0cc-c117-427e-b0be-4df7299ebeb6"
+      ]
+    },
+    {
+      "name": "verifyB_raw",
+      "n": 91,
+      "files_passed": 32.0,
+      "passed": 32.0,
+      "early_stops": 14,
+      "initial_not_scored": 0,
+      "original_scores": "54c7e5eb52735010f1b050cec34417ae778656255ff7de4f28b4eecec7b091d7",
+      "results": "ea577b5ae629cb35912cdb07cc99d3c4afeeaa6e64121de1214a07169f8b63a8",
+      "file_only": []
+    }
+  ],
+  "totals": {
+    "n": 182,
+    "passed": 67.0,
+    "files_passed": 68.0,
+    "early_stops": 35,
+    "initial_not_scored": 0
+  }
+}

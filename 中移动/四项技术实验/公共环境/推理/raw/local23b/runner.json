@@ -1,0 +1,68 @@
+{
+  "tag": "local23b",
+  "cards": [
+    2,
+    3
+  ],
+  "port": 31802,
+  "argv": [
+    "local23b",
+    "2,3",
+    "--port",
+    "31802",
+    "--cache",
+    "warm23",
+    "--mdl",
+    "RANKBASE",
+    "--language-model-only",
+    "--load-format",
+    "sharded_state"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "$T/models/state2",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "31802",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "2",
+    "--pipeline-parallel-size",
+    "1",
+    "--attention-backend",
+    "FLASH_ATTN",
+    "--enable-prefix-caching",
+    "--language-model-only",
+    "--load-format",
+    "sharded_state"
+  ],
+  "checkpoint": {
+    "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "2,3",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/warm23",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797963143.5111463,
+  "pid": 1920410,
+  "runner": 1920409,
+  "ready": 89.63917560689151,
+  "rc": 0,
+  "end_ts": 1797963266.1228454
+}

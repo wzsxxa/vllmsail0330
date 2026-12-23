@@ -1,0 +1,6 @@
+(EngineCore pid=1757372) INFO 12-23 01:25:51 [default_loader.py:506] Loading weights took 8.62 seconds
+(EngineCore pid=1757372) INFO 12-23 01:25:53 [default_loader.py:506] Loading weights took 0.93 seconds
+(EngineCore pid=1757372) INFO 12-23 01:25:54 [model_runner.py:428] Model loading took 50.93 GiB memory and 12.422433 seconds
+(EngineCore pid=1757372) INFO 12-23 01:25:54 [interface.py:1108] Setting attention block size to 3104 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=1757372) INFO 12-23 01:25:57 [gpu_worker.py:772] Available KV cache memory: 28.88 GiB
+(EngineCore pid=1757372) INFO 12-23 01:25:57 [kv_cache_utils.py:1147] GPU KV cache size: 305,834 tokens, Maximum concurrency for 8,192 tokens per request: 37.33x

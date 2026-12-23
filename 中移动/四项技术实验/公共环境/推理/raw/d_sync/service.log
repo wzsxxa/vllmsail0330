@@ -1,0 +1,8 @@
+(EngineCore pid=1582089) INFO 12-23 00:30:50 [default_loader.py:506] Loading weights took 2.85 seconds
+(EngineCore pid=1582089) INFO 12-23 00:30:50 [model_runner.py:428] Model loading took 14.25 GiB memory and 4.277369 seconds
+(EngineCore pid=1582089) INFO 12-23 00:30:55 [backends.py:1187] [backbone] Dynamo bytecode transform time: 4.84 s
+(EngineCore pid=1582089) INFO 12-23 00:30:57 [backends.py:417] [backbone] Compiling a graph for compile range (1, 4096) takes 0.76 s
+(EngineCore pid=1582089) INFO 12-23 00:31:00 [model_runner.py:1163] Graph capturing finished in 1 secs, took 0.08 GiB
+(EngineCore pid=1582089) INFO 12-23 00:31:00 [gpu_worker.py:772] Available KV cache memory: 65.59 GiB
+(EngineCore pid=1582089) INFO 12-23 00:31:00 [kv_cache_utils.py:1147] GPU KV cache size: 1,228,208 tokens, Maximum concurrency for 8,192 tokens per request: 149.93x
+(EngineCore pid=1582089) INFO 12-23 00:31:01 [model_runner.py:1163] Graph capturing finished in 1 secs, took 0.08 GiB

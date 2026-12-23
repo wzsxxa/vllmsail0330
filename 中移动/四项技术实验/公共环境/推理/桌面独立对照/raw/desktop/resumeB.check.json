@@ -1,0 +1,62 @@
+{
+  "version": "3.12.3",
+  "evaluators": {
+    "utils": "2476e28f1c4ae2b423bb5bd478b8bb1c7d1f0eb383ace9faf3f828e300ad183a",
+    "docs": "fcfcb2bdc0af1df69d24acfc20be1aa2a3b7fb8992bcda5b171df74284c82166",
+    "table": "2d04a95c198ae58c95708992c6f0b36df106372401c7885751e25c874349fb11",
+    "slides": "ea4cdbbc63cc35a172ddcb36af57a0fa6efd880bfa512cb7c27e36f5fd37813e"
+  },
+  "measurements": [
+    {
+      "name": "resumeB_focus",
+      "n": 91,
+      "files_passed": 36.0,
+      "passed": 36.0,
+      "early_stops": 19,
+      "initial_not_scored": 0,
+      "original_scores": "92bcef1adcef54945b0c90f5683ca48b38dee0a8adc77802f8e684f201c2c9cd",
+      "results": "f5b285476e6ff0fbe6f14570a228ead857b275d79b11084f633108f599541732",
+      "file_only": []
+    },
+    {
+      "name": "resumeB_joint",
+      "n": 91,
+      "files_passed": 37.0,
+      "passed": 37.0,
+      "early_stops": 18,
+      "initial_not_scored": 0,
+      "original_scores": "d63f37bac4c6be7373dc37b025714da03dec338b6e555ce9a3fbe884b6807f94",
+      "results": "74abccd7ad73e0507a3010ee499dd6034dcb04936e835da199dc4dc5860bab0b",
+      "file_only": []
+    },
+    {
+      "name": "resumeB_raw",
+      "n": 91,
+      "files_passed": 31.0,
+      "passed": 31.0,
+      "early_stops": 12,
+      "initial_not_scored": 0,
+      "original_scores": "e7687fdfd21125b42677bed4d1d8ca4b39442ead252bf0b9f675cb75fe772189",
+      "results": "fb4cdc1626a94f776268b70e435b3036dbca87ba5dc574848efb7be851479a99",
+      "file_only": []
+    },
+    {
+      "name": "resumeB_ui",
+      "n": 91,
+      "files_passed": 36.0,
+      "passed": 36.0,
+      "early_stops": 15,
+      "initial_not_scored": 0,
+      "original_scores": "1312dc07a2267e24e458a4f9b4503668972342806d3223dd106a0dd85c973560",
+      "results": "35d3d9edcc0340e07a6e9fae59b72fd305632b56ec45a44ceaec64346ecdeeff",
+      "file_only": []
+    }
+  ],
+  "totals": {
+    "n": 364,
+    "passed": 140.0,
+    "files_passed": 140.0,
+    "early_stops": 64,
+    "initial_not_scored": 0
+  }
+}

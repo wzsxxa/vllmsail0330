@@ -1,0 +1,4 @@
+{"t": 0.000235055573284626, "event": "spawn", "target": 0, "cards": "2,3"}
+{"t": 0.00044626928865909576, "event": "spawn", "target": 1, "cards": "14,15"}
+{"t": 114.6741325352341, "event": "warm", "target": 0, "ready": 113.2017669128254, "age": 114.67409993056208, "elapsed": 0.3233348876237869, "answer": "40442e39f855be633ebbe5fdbdfabdac31b837ff5f1b7feb61379660fdc6f740"}
+{"t": 115.34628320299089, "event": "warm", "target": 1, "ready": 111.4397059455514, "age": 115.34598715417087, "elapsed": 0.3220943324267864, "answer": "40442e39f855be633ebbe5fdbdfabdac31b837ff5f1b7feb61379660fdc6f740"}

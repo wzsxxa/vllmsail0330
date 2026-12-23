@@ -1,0 +1,150 @@
+{
+  "device": 14,
+  "input_tokens": 128,
+  "output_tokens": 128,
+  "warmup": 1,
+  "rounds": 5,
+  "fit4": {
+    "performance": [
+      {
+        "batch": 1,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 37.47680037015843,
+        "int4_tps": 53.65310964671507,
+        "gain": 0.4316352814750246,
+        "bf16_ttft_ms": 96.8700535595417,
+        "int4_ttft_ms": 126.49648077785969,
+        "bf16_tpot_ms": 26.12787616387831,
+        "int4_tpot_ms": 17.791245030019226
+      },
+      {
+        "batch": 4,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 104.8447660909818,
+        "int4_tps": 54.54641100159846,
+        "gain": -0.4797412113613342,
+        "bf16_ttft_ms": 376.0091415606439,
+        "int4_ttft_ms": 457.606659270823,
+        "bf16_tpot_ms": 35.48311090507493,
+        "int4_tpot_ms": 70.28797569530687
+      },
+      {
+        "batch": 8,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 194.67078833642222,
+        "int4_tps": 106.16235095164025,
+        "gain": -0.45465700396623066,
+        "bf16_ttft_ms": 633.257725276053,
+        "int4_ttft_ms": 718.637474346906,
+        "bf16_tpot_ms": 36.41741210961436,
+        "int4_tpot_ms": 70.26913414863267
+      }
+    ],
+    "ceval": null
+  },
+  "first": {
+    "performance": [
+      {
+        "batch": 1,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 37.47680037015843,
+        "int4_tps": 66.35753008795186,
+        "gain": 0.7706295476811895,
+        "bf16_ttft_ms": 96.8700535595417,
+        "int4_ttft_ms": 131.10832683742046,
+        "bf16_tpot_ms": 26.12787616387831,
+        "int4_tpot_ms": 14.153157639515213
+      },
+      {
+        "batch": 4,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 104.8447660909818,
+        "int4_tps": 128.1030973524727,
+        "gain": 0.22183588297872547,
+        "bf16_ttft_ms": 376.0091415606439,
+        "int4_ttft_ms": 463.5546552017331,
+        "bf16_tpot_ms": 35.48311090507493,
+        "int4_tpot_ms": 27.808694561254086
+      },
+      {
+        "batch": 8,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 194.67078833642222,
+        "int4_tps": 232.4995544288846,
+        "gain": 0.19432173884809179,
+        "bf16_ttft_ms": 633.257725276053,
+        "int4_ttft_ms": 809.2223084531724,
+        "bf16_tpot_ms": 36.41741210961436,
+        "int4_tpot_ms": 28.289660342096344
+      }
+    ],
+    "ceval": {
+      "questions": 1346,
+      "before": 1108,
+      "after": 1104,
+      "corrected": 27,
+      "broken": 31,
+      "loss": 0.0036101083032490976
+    }
+  },
+  "fast4": {
+    "performance": [
+      {
+        "batch": 1,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 37.47680037015843,
+        "int4_tps": 66.27700078108117,
+        "gain": 0.7684807701421441,
+        "bf16_ttft_ms": 96.8700535595417,
+        "int4_ttft_ms": 129.47396282106638,
+        "bf16_tpot_ms": 26.12787616387831,
+        "int4_tpot_ms": 14.18502501938052,
+        "gain_over_fit4": 0.23528722225961407,
+        "tpot_reduction_over_fit4": 0.20269632645460844
+      },
+      {
+        "batch": 4,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 104.8447660909818,
+        "int4_tps": 136.43432176538977,
+        "gain": 0.3012983561525169,
+        "bf16_ttft_ms": 376.0091415606439,
+        "int4_ttft_ms": 456.44844276830554,
+        "bf16_tpot_ms": 35.48311090507493,
+        "int4_tpot_ms": 25.938692964672107,
+        "gain_over_fit4": 1.5012520395043336,
+        "tpot_reduction_over_fit4": 0.6309654288933515
+      },
+      {
+        "batch": 8,
+        "input_tokens": 128,
+        "output_tokens": 128,
+        "bf16_tps": 194.67078833642222,
+        "int4_tps": 251.8807907031377,
+        "gain": 0.29388077613292163,
+        "bf16_ttft_ms": 633.257725276053,
+        "int4_ttft_ms": 706.9405345246196,
+        "bf16_tpot_ms": 36.41741210961436,
+        "int4_tpot_ms": 26.424293956301344,
+        "gain_over_fit4": 1.3725999701897713,
+        "tpot_reduction_over_fit4": 0.6239558907840119
+      }
+    ],
+    "ceval": {
+      "questions": 1346,
+      "before": 1108,
+      "after": 1104,
+      "corrected": 26,
+      "broken": 30,
+      "loss": 0.0036101083032490976
+    }
+  }
+}

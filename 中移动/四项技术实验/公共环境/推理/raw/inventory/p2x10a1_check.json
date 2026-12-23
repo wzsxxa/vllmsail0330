@@ -1,0 +1,17 @@
+{
+ "tag": "p2x10a1",
+ "tp": 2,
+ "ok": 96,
+ "fail": 0,
+ "issues": [],
+ "n": {
+  "q": 32,
+  "k": 32,
+  "v": 32
+ },
+ "bytes": 2348810240,
+ "distinct": 96,
+ "wrong_count": 0,
+ "missing_bytes": 0,
+ "pair_dup": 0
+}

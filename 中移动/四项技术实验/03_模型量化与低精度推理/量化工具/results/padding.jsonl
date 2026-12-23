@@ -1,0 +1,10 @@
+{"p": 8192, "n": 1, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 64, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 127, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 128, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 129, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 4608, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 8191, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 8192, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 8193, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
+{"p": 8192, "n": 12288, "stride": 33554432, "coded_equal": true, "guard": true, "output_equal": true}
