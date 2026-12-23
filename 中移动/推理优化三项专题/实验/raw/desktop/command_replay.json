@@ -1,0 +1,732 @@
+[
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "ix": 0,
+  "arm": 0,
+  "mode": "Checked",
+  "origin": "flexA_joint",
+  "commands": [
+   [
+    [
+     "select",
+     "paragraph",
+     1,
+     1
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "spacing",
+     1
+    ],
+    [
+     "select",
+     "paragraph",
+     2,
+     2
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "spacing",
+     2
+    ]
+   ],
+   [
+    [
+     "size",
+     12
+    ],
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "select",
+     "paragraph",
+     3,
+     3
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "f58ab6dfb76fa597fe8d2962838d01aa15b060bdd8c4981b02777a0faa3dc252",
+  "outhash": "2c54f04c501285908a4887e7b6b8e58a4962d52a0b1510a8d36777e3da29245c",
+  "trace_receipt": "8bf22cee58bcdfb6b8341414cef0caf10d50f82e8fc8f1a1e4c6646c5593570b",
+  "file_score": 0.0,
+  "components": [
+   0.0
+  ],
+  "spacing": [
+   1.0,
+   1.5,
+   1.5
+  ]
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "ix": 0,
+  "arm": 1,
+  "mode": "Versioned",
+  "origin": "flexA_joint",
+  "commands": [
+   [
+    [
+     "select",
+     "paragraph",
+     1,
+     1
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "spacing",
+     1
+    ],
+    [
+     "select",
+     "paragraph",
+     2,
+     2
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "spacing",
+     2
+    ]
+   ],
+   [
+    [
+     "size",
+     12
+    ],
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "select",
+     "paragraph",
+     3,
+     3
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "conflict",
+   "ok",
+   "ok",
+   "ok",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "f58ab6dfb76fa597fe8d2962838d01aa15b060bdd8c4981b02777a0faa3dc252",
+  "outhash": "74071a45286d35260ec22b7207e9334d056950669b29e587bd34117e2393997d",
+  "trace_receipt": "8bf22cee58bcdfb6b8341414cef0caf10d50f82e8fc8f1a1e4c6646c5593570b",
+  "file_score": 1.0,
+  "components": [
+   1.0
+  ],
+  "spacing": [
+   1.0,
+   2.0,
+   1.5
+  ]
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "ix": 1,
+  "arm": 0,
+  "mode": "Checked",
+  "origin": "scopeA_ui",
+  "commands": [
+   [
+    [
+     "select",
+     "paragraph",
+     1,
+     1
+    ],
+    [
+     "spacing",
+     1
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "select",
+     "paragraph",
+     2,
+     2
+    ],
+    [
+     "spacing",
+     2
+    ],
+    [
+     "size",
+     12
+    ]
+   ],
+   [
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "select",
+     "paragraph",
+     3,
+     3
+    ],
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "f58ab6dfb76fa597fe8d2962838d01aa15b060bdd8c4981b02777a0faa3dc252",
+  "outhash": "2c54f04c501285908a4887e7b6b8e58a4962d52a0b1510a8d36777e3da29245c",
+  "trace_receipt": "f98db2b99615b3975353b0c36c16ec3659afd2a6bb6aaf007e3db825edb85641",
+  "file_score": 0.0,
+  "components": [
+   0.0
+  ],
+  "spacing": [
+   1.0,
+   1.5,
+   1.5
+  ]
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "ix": 1,
+  "arm": 1,
+  "mode": "Versioned",
+  "origin": "scopeA_ui",
+  "commands": [
+   [
+    [
+     "select",
+     "paragraph",
+     1,
+     1
+    ],
+    [
+     "spacing",
+     1
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "select",
+     "paragraph",
+     2,
+     2
+    ],
+    [
+     "spacing",
+     2
+    ],
+    [
+     "size",
+     12
+    ]
+   ],
+   [
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "select",
+     "paragraph",
+     3,
+     3
+    ],
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "conflict",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "f58ab6dfb76fa597fe8d2962838d01aa15b060bdd8c4981b02777a0faa3dc252",
+  "outhash": "74071a45286d35260ec22b7207e9334d056950669b29e587bd34117e2393997d",
+  "trace_receipt": "f98db2b99615b3975353b0c36c16ec3659afd2a6bb6aaf007e3db825edb85641",
+  "file_score": 1.0,
+  "components": [
+   1.0
+  ],
+  "spacing": [
+   1.0,
+   2.0,
+   1.5
+  ]
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "ix": 2,
+  "arm": 0,
+  "mode": "Checked",
+  "origin": "scopeA_joint",
+  "commands": [
+   [
+    [
+     "select",
+     "paragraph",
+     1,
+     1
+    ],
+    [
+     "spacing",
+     1
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "select",
+     "paragraph",
+     2,
+     2
+    ],
+    [
+     "spacing",
+     2
+    ],
+    [
+     "size",
+     12
+    ]
+   ],
+   [
+    [
+     "select",
+     "paragraph",
+     3,
+     3
+    ],
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "f58ab6dfb76fa597fe8d2962838d01aa15b060bdd8c4981b02777a0faa3dc252",
+  "outhash": "74071a45286d35260ec22b7207e9334d056950669b29e587bd34117e2393997d",
+  "trace_receipt": "3f7bb1c10134b6a9614b6a0ed22f85c87b182c78fbbef1d18b2ee395ea5a4267",
+  "file_score": 1.0,
+  "components": [
+   1.0
+  ],
+  "spacing": [
+   1.0,
+   2.0,
+   1.5
+  ]
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "ix": 2,
+  "arm": 1,
+  "mode": "Versioned",
+  "origin": "scopeA_joint",
+  "commands": [
+   [
+    [
+     "select",
+     "paragraph",
+     1,
+     1
+    ],
+    [
+     "spacing",
+     1
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "select",
+     "paragraph",
+     2,
+     2
+    ],
+    [
+     "spacing",
+     2
+    ],
+    [
+     "size",
+     12
+    ]
+   ],
+   [
+    [
+     "select",
+     "paragraph",
+     3,
+     3
+    ],
+    [
+     "spacing",
+     1.5
+    ],
+    [
+     "size",
+     12
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "f58ab6dfb76fa597fe8d2962838d01aa15b060bdd8c4981b02777a0faa3dc252",
+  "outhash": "74071a45286d35260ec22b7207e9334d056950669b29e587bd34117e2393997d",
+  "trace_receipt": "3f7bb1c10134b6a9614b6a0ed22f85c87b182c78fbbef1d18b2ee395ea5a4267",
+  "file_score": 1.0,
+  "components": [
+   1.0
+  ],
+  "spacing": [
+   1.0,
+   2.0,
+   1.5
+  ]
+ },
+ {
+  "id": "15aece23-a215-4579-91b4-69eec72e18da",
+  "ix": 3,
+  "arm": 0,
+  "mode": "Observed",
+  "origin": "scopeA_joint",
+  "commands": [
+   [
+    [
+     "move",
+     2,
+     "title",
+     127,
+     150
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "page"
+  ],
+  "saved": false,
+  "inhash": "1c427fbc84bddf1354e1d9a4e48155ce0a90a30398d7eb3040ffce8f07cae285",
+  "outhash": "1c427fbc84bddf1354e1d9a4e48155ce0a90a30398d7eb3040ffce8f07cae285",
+  "trace_receipt": "f1bf9b611304e51ced1aa05ea3a453dcb2fad9873bf39e5c105cacc18e4626b9",
+  "file_score": 0.0,
+  "components": [
+   0.0
+  ]
+ },
+ {
+  "id": "15aece23-a215-4579-91b4-69eec72e18da",
+  "ix": 3,
+  "arm": 1,
+  "mode": "ByRole",
+  "origin": "scopeA_joint",
+  "commands": [
+   [
+    [
+     "move",
+     2,
+     "title",
+     127,
+     150
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "role",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "1c427fbc84bddf1354e1d9a4e48155ce0a90a30398d7eb3040ffce8f07cae285",
+  "outhash": "67daef76a26e1aae80043ac8aeeb87fb7e787ed166c0fae65f54319cb3ceda14",
+  "trace_receipt": "f1bf9b611304e51ced1aa05ea3a453dcb2fad9873bf39e5c105cacc18e4626b9",
+  "file_score": 1.0,
+  "components": [
+   1.0
+  ]
+ },
+ {
+  "id": "edb61b14-a854-4bf5-a075-c8075c11293a",
+  "ix": 4,
+  "arm": 0,
+  "mode": "Observed",
+  "origin": "scopeA_joint",
+  "commands": [
+   [
+    [
+     "font",
+     5,
+     "all",
+     "Times New Roman"
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "page"
+  ],
+  "saved": false,
+  "inhash": "5b9ca291664615d8344293cdfba2fc5b9dfa472c0b3ac9afa3bb12475e4be546",
+  "outhash": "5b9ca291664615d8344293cdfba2fc5b9dfa472c0b3ac9afa3bb12475e4be546",
+  "trace_receipt": "e183c17c0983b51a35f66e39c55965f378fe03921fea2b23196b4d5267749741",
+  "file_score": 0.0,
+  "components": [
+   0.0
+  ]
+ },
+ {
+  "id": "edb61b14-a854-4bf5-a075-c8075c11293a",
+  "ix": 4,
+  "arm": 1,
+  "mode": "ByRole",
+  "origin": "scopeA_joint",
+  "commands": [
+   [
+    [
+     "font",
+     5,
+     "all",
+     "Times New Roman"
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "role",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "5b9ca291664615d8344293cdfba2fc5b9dfa472c0b3ac9afa3bb12475e4be546",
+  "outhash": "b22ecc45842e00a2133d097360337bc86a2ea6d297241d3b43ec84139aaa8381",
+  "trace_receipt": "e183c17c0983b51a35f66e39c55965f378fe03921fea2b23196b4d5267749741",
+  "file_score": 1.0,
+  "components": [
+   1.0
+  ]
+ },
+ {
+  "id": "57667013-ea97-417c-9dce-2713091e6e2a",
+  "ix": 5,
+  "arm": 0,
+  "mode": "Observed",
+  "origin": "scopeA_joint",
+  "commands": [
+   [
+    [
+     "color",
+     5,
+     "text",
+     "FFFF00"
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "page"
+  ],
+  "saved": false,
+  "inhash": "94e039afca1b6088d72158aa16b8222c8a1fef0d48926c971cf6f420e7db56c5",
+  "outhash": "94e039afca1b6088d72158aa16b8222c8a1fef0d48926c971cf6f420e7db56c5",
+  "trace_receipt": "b29ee95b2969772f8f128a49c4b59e17451014242fc7549b76737162c6feaeab",
+  "file_score": 0.0,
+  "components": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "57667013-ea97-417c-9dce-2713091e6e2a",
+  "ix": 5,
+  "arm": 1,
+  "mode": "ByRole",
+  "origin": "scopeA_joint",
+  "commands": [
+   [
+    [
+     "color",
+     5,
+     "text",
+     "FFFF00"
+    ],
+    [
+     "save"
+    ]
+   ]
+  ],
+  "statuses": [
+   "role",
+   "saved"
+  ],
+  "saved": true,
+  "inhash": "94e039afca1b6088d72158aa16b8222c8a1fef0d48926c971cf6f420e7db56c5",
+  "outhash": "52322b25b59a95e3aa57cbe4844e990d1a55f28022fe9bc53cd8c0f113488682",
+  "trace_receipt": "b29ee95b2969772f8f128a49c4b59e17451014242fc7549b76737162c6feaeab",
+  "file_score": 1.0,
+  "components": [
+   1.0
+  ]
+ }
+]

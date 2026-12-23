@@ -1,0 +1,63 @@
+{
+  "tag": "pp34a",
+  "cards": [
+    4,
+    5
+  ],
+  "port": 29004,
+  "argv": [
+    "pp34a",
+    "4,5",
+    "--pp",
+    "2",
+    "--port",
+    "29004"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "$HYBRID",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "29004",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--pipeline-parallel-size",
+    "2",
+    "--attention-backend",
+    "FLASH_ATTN",
+    "--enable-prefix-caching",
+    "--language-model-only"
+  ],
+  "checkpoint": {
+    "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "model.safetensors.index.json": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+    "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "4,5",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/pp34a",
+    "OMP_NUM_THREADS": "3",
+    "VLLM_PP_LAYER_PARTITION": "34,30"
+  },
+  "ts": 1797958932.6461225,
+  "pid": 1648939,
+  "runner": 1648936,
+  "ready": 103.41196472290903,
+  "rc": 0,
+  "end_ts": 1797959298.2190902
+}

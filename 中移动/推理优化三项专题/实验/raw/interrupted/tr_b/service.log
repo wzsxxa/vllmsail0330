@@ -1,0 +1,2 @@
+(EngineCore pid=1596192) INFO 12-23 00:40:53 [default_loader.py:506] Loading weights took 7.67 seconds
+(EngineCore pid=1596192) INFO 12-23 00:40:55 [model_runner.py:428] Model loading took 50.13 GiB memory and 10.957061 seconds

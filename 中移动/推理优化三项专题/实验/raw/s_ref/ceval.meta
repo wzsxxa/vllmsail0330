@@ -1,0 +1,1 @@
+{"tag": "s_ref", "ds": "ceval", "threads": 16, "digest": "847de2bb928b194e693cb2544f1db2252fdb871e683bc8f9a175ce06d5601f0c", "n": 386, "hit": 332, "sec": 20.04695218615234, "delta": {"prefix_cache_queries_total": 40452.0, "prefix_cache_hits_total": 0.0, "num_preemptions_total": 0.0, "prompt_tokens_total": 40452.0, "generation_tokens_total": 772.0, "request_success_total": 386.0}}

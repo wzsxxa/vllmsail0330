@@ -1,0 +1,582 @@
+[
+ {
+  "id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+  "run": "scopeB_raw",
+  "hash": "7a5a22758ddb54f234efd49399697f0e043453ebec9125cefbad4549e9440aef",
+  "score": 1.0,
+  "nsteps": 12,
+  "result": "budget",
+  "rounds": 12,
+  "actions": {
+   "select": 1,
+   "set": 1,
+   "copy": 10
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 0,
+  "error_count": 0,
+  "column": "F",
+  "errors": 0,
+  "ranges": [
+   [
+    "F2",
+    "$A$2:$B$7"
+   ],
+   [
+    "F3",
+    "$A$2:$B$7"
+   ],
+   [
+    "F4",
+    "$A$2:$B$7"
+   ],
+   [
+    "F5",
+    "$A$2:$B$7"
+   ],
+   [
+    "F6",
+    "$A$2:$B$7"
+   ],
+   [
+    "F7",
+    "$A$2:$B$7"
+   ],
+   [
+    "F8",
+    "$A$2:$B$7"
+   ],
+   [
+    "F9",
+    "$A$2:$B$7"
+   ],
+   [
+    "F10",
+    "$A$2:$B$7"
+   ],
+   [
+    "F11",
+    "$A$2:$B$7"
+   ],
+   [
+    "F12",
+    "$A$2:$B$7"
+   ]
+  ],
+  "nonempty": 11,
+  "formulas": 11
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "run": "scopeB_raw",
+  "hash": "38178336cee3fc5e651c12f85809a442d926c70f86ae3a9d8ff6f7fbcac29c26",
+  "score": 1.0,
+  "nsteps": 9,
+  "result": "saved",
+  "rounds": 9,
+  "actions": {
+   "select": 4,
+   "size": 1,
+   "spacing": 3,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 0,
+  "error_count": 0,
+  "paragraph_spacing": [
+   1.0,
+   2.0,
+   1.5
+  ],
+  "spacing_calls": [
+   1,
+   2,
+   1.5
+  ]
+ },
+ {
+  "id": "abed40dc-063f-4598-8ba5-9fe749c0615d",
+  "run": "scopeB_raw",
+  "hash": "849f8ee275d11f56ec03ca378c5760d00150bb18e8aa0168acc84a461f03ce4f",
+  "score": 1.0,
+  "nsteps": 8,
+  "result": "saved",
+  "rounds": 8,
+  "actions": {
+   "select": 1,
+   "set": 6,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 0,
+  "error_count": 0,
+  "column": "D",
+  "errors": 0,
+  "ranges": [],
+  "nonempty": 6,
+  "formulas": 0
+ },
+ {
+  "id": "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+  "run": "scopeB_raw",
+  "hash": "2ab7fccb8299ab8d4e9a661fa5e095c82df61aa1e1525657e4044e6ff9bca6bb",
+  "score": 0.0,
+  "nsteps": 12,
+  "result": "budget",
+  "rounds": 12,
+  "actions": {
+   "select": 1,
+   "set": 2,
+   "copy": 9
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 0,
+  "error_count": 0,
+  "column": "C",
+  "errors": 0,
+  "ranges": [],
+  "nonempty": 18,
+  "formulas": 18
+ },
+ {
+  "id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+  "run": "scopeB_ui",
+  "hash": "674e4001f3d386b42e472470ad7169127c04bad1d5ab4457e99b84eefa96909f",
+  "score": 1.0,
+  "nsteps": 7,
+  "result": "saved",
+  "rounds": 2,
+  "actions": {
+   "set": 2,
+   "select": 2,
+   "fill_down": 2,
+   "save": 1
+  },
+  "rollback": 1,
+  "no_op": 0,
+  "transition": 2,
+  "error_count": 1,
+  "column": "F",
+  "errors": 0,
+  "ranges": [
+   [
+    "F2",
+    "$A$2:$B$7"
+   ],
+   [
+    "F3",
+    "$A$2:$B$7"
+   ],
+   [
+    "F4",
+    "$A$2:$B$7"
+   ],
+   [
+    "F5",
+    "$A$2:$B$7"
+   ],
+   [
+    "F6",
+    "$A$2:$B$7"
+   ],
+   [
+    "F7",
+    "$A$2:$B$7"
+   ],
+   [
+    "F8",
+    "$A$2:$B$7"
+   ],
+   [
+    "F9",
+    "$A$2:$B$7"
+   ],
+   [
+    "F10",
+    "$A$2:$B$7"
+   ],
+   [
+    "F11",
+    "$A$2:$B$7"
+   ],
+   [
+    "F12",
+    "$A$2:$B$7"
+   ]
+  ],
+  "nonempty": 11,
+  "formulas": 11
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "run": "scopeB_ui",
+  "hash": "7966dd2dbbcc4cc166cb95069daae02fc43eeff144d37c05e98459372d0cad7b",
+  "score": 1.0,
+  "nsteps": 12,
+  "result": "saved",
+  "rounds": 2,
+  "actions": {
+   "select": 3,
+   "spacing": 4,
+   "size": 4,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 7,
+  "error_count": 0,
+  "paragraph_spacing": [
+   1.0,
+   2.0,
+   1.5
+  ],
+  "spacing_calls": [
+   1,
+   2,
+   1.5,
+   1.5
+  ]
+ },
+ {
+  "id": "abed40dc-063f-4598-8ba5-9fe749c0615d",
+  "run": "scopeB_ui",
+  "hash": "a00ef13d329d97c04b986152075c6c88586c588c7b99a883742d783815d5c7f3",
+  "score": 1.0,
+  "nsteps": 8,
+  "result": "saved",
+  "rounds": 8,
+  "actions": {
+   "stop": 1,
+   "set": 6,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 0,
+  "error_count": 1,
+  "column": "D",
+  "errors": 0,
+  "ranges": [],
+  "nonempty": 6,
+  "formulas": 0
+ },
+ {
+  "id": "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+  "run": "scopeB_ui",
+  "hash": "de1b45a2540d0a902c7edf93c6d869cd8dc9a612edfc4c1b37331911a763ebd6",
+  "score": 1.0,
+  "nsteps": 5,
+  "result": "saved",
+  "rounds": 1,
+  "actions": {
+   "set": 2,
+   "select": 1,
+   "fill_down": 1,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 1,
+  "error_count": 0,
+  "column": "C",
+  "errors": 0,
+  "ranges": [],
+  "nonempty": 9,
+  "formulas": 9
+ },
+ {
+  "id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+  "run": "scopeB_joint",
+  "hash": "b55430b6455c9e660eb38e21914aad52f80fc6e7dcf6b095d66b1dff4a9d76d1",
+  "score": 1.0,
+  "nsteps": 7,
+  "result": "saved",
+  "rounds": 2,
+  "actions": {
+   "set": 2,
+   "select": 2,
+   "fill_down": 2,
+   "save": 1
+  },
+  "rollback": 1,
+  "no_op": 0,
+  "transition": 2,
+  "error_count": 1,
+  "column": "F",
+  "errors": 0,
+  "ranges": [
+   [
+    "F2",
+    "$A$2:$B$7"
+   ],
+   [
+    "F3",
+    "$A$2:$B$7"
+   ],
+   [
+    "F4",
+    "$A$2:$B$7"
+   ],
+   [
+    "F5",
+    "$A$2:$B$7"
+   ],
+   [
+    "F6",
+    "$A$2:$B$7"
+   ],
+   [
+    "F7",
+    "$A$2:$B$7"
+   ],
+   [
+    "F8",
+    "$A$2:$B$7"
+   ],
+   [
+    "F9",
+    "$A$2:$B$7"
+   ],
+   [
+    "F10",
+    "$A$2:$B$7"
+   ],
+   [
+    "F11",
+    "$A$2:$B$7"
+   ],
+   [
+    "F12",
+    "$A$2:$B$7"
+   ]
+  ],
+  "nonempty": 11,
+  "formulas": 11
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "run": "scopeB_joint",
+  "hash": "48b6e27d64577177bbe9606a1b97839cff6cc2f72e4003190bfb0656f81bcfba",
+  "score": 1.0,
+  "nsteps": 10,
+  "result": "saved",
+  "rounds": 2,
+  "actions": {
+   "select": 3,
+   "spacing": 3,
+   "size": 3,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 6,
+  "error_count": 0,
+  "paragraph_spacing": [
+   1.0,
+   2.0,
+   1.5
+  ],
+  "spacing_calls": [
+   1,
+   2,
+   1.5
+  ]
+ },
+ {
+  "id": "abed40dc-063f-4598-8ba5-9fe749c0615d",
+  "run": "scopeB_joint",
+  "hash": "887b2b2d2297888918c8df77c4cc63b08753a1e87d6ce228c3deaeb3856b7eb7",
+  "score": 1.0,
+  "nsteps": 8,
+  "result": "saved",
+  "rounds": 8,
+  "actions": {
+   "stop": 1,
+   "set": 6,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 0,
+  "error_count": 1,
+  "column": "D",
+  "errors": 0,
+  "ranges": [],
+  "nonempty": 6,
+  "formulas": 0
+ },
+ {
+  "id": "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+  "run": "scopeB_joint",
+  "hash": "688e87474a24fdc7e4b9e49fc14f37157102dde6d19945e81825464b97eb45f9",
+  "score": 1.0,
+  "nsteps": 5,
+  "result": "saved",
+  "rounds": 1,
+  "actions": {
+   "set": 2,
+   "select": 1,
+   "fill_down": 1,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 1,
+  "error_count": 0,
+  "column": "C",
+  "errors": 0,
+  "ranges": [],
+  "nonempty": 9,
+  "formulas": 9
+ },
+ {
+  "id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+  "run": "scopeB_limit",
+  "hash": "1af339618211e0ce982b07a5e54465c44843a3b98bee36fcf9e3707a570d42b3",
+  "score": 1.0,
+  "nsteps": 7,
+  "result": "saved",
+  "rounds": 2,
+  "actions": {
+   "set": 2,
+   "select": 2,
+   "fill_down": 2,
+   "save": 1
+  },
+  "rollback": 1,
+  "no_op": 0,
+  "transition": 2,
+  "error_count": 1,
+  "column": "F",
+  "errors": 0,
+  "ranges": [
+   [
+    "F2",
+    "$A$2:$B$7"
+   ],
+   [
+    "F3",
+    "$A$2:$B$7"
+   ],
+   [
+    "F4",
+    "$A$2:$B$7"
+   ],
+   [
+    "F5",
+    "$A$2:$B$7"
+   ],
+   [
+    "F6",
+    "$A$2:$B$7"
+   ],
+   [
+    "F7",
+    "$A$2:$B$7"
+   ],
+   [
+    "F8",
+    "$A$2:$B$7"
+   ],
+   [
+    "F9",
+    "$A$2:$B$7"
+   ],
+   [
+    "F10",
+    "$A$2:$B$7"
+   ],
+   [
+    "F11",
+    "$A$2:$B$7"
+   ],
+   [
+    "F12",
+    "$A$2:$B$7"
+   ]
+  ],
+  "nonempty": 11,
+  "formulas": 11
+ },
+ {
+  "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+  "run": "scopeB_limit",
+  "hash": "0edc58f2649eb7b2de1ad0480ba13bb1400c67cc8b6c11c4e9fce8f753e443a1",
+  "score": 0.0,
+  "nsteps": 12,
+  "result": "saved",
+  "rounds": 2,
+  "actions": {
+   "select": 3,
+   "size": 4,
+   "spacing": 4,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 8,
+  "error_count": 0,
+  "paragraph_spacing": [
+   1.0,
+   1.5,
+   1.5
+  ],
+  "spacing_calls": [
+   1,
+   2,
+   1.5,
+   1.5
+  ]
+ },
+ {
+  "id": "abed40dc-063f-4598-8ba5-9fe749c0615d",
+  "run": "scopeB_limit",
+  "hash": "11c5846993ec844fe2890b609f9097b7c6c3fe996872015499911e52cda75e2c",
+  "score": 1.0,
+  "nsteps": 8,
+  "result": "saved",
+  "rounds": 8,
+  "actions": {
+   "stop": 1,
+   "set": 6,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 0,
+  "error_count": 1,
+  "column": "D",
+  "errors": 0,
+  "ranges": [],
+  "nonempty": 6,
+  "formulas": 0
+ },
+ {
+  "id": "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+  "run": "scopeB_limit",
+  "hash": "7a1ab312035e41ecfdd78a464cce49c8aac8ae9e0e27ef9450eb9d136334e9f0",
+  "score": 1.0,
+  "nsteps": 5,
+  "result": "saved",
+  "rounds": 1,
+  "actions": {
+   "set": 2,
+   "select": 1,
+   "fill_down": 1,
+   "save": 1
+  },
+  "rollback": 0,
+  "no_op": 0,
+  "transition": 1,
+  "error_count": 0,
+  "column": "C",
+  "errors": 0,
+  "ranges": [],
+  "nonempty": 9,
+  "formulas": 9
+ }
+]

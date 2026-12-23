@@ -1,0 +1,18 @@
+{
+  "sheets": 35,
+  "charts": 2,
+  "data_rows": 14301,
+  "formulas": 16054,
+  "formula_sheet_counts": {
+    "指标核对": 45,
+    "交付速度": 574,
+    "同题配对": 13440,
+    "交付判定": 1092,
+    "相同文件": 112,
+    "对象检查": 728,
+    "独立重评": 63
+  },
+  "links": 316,
+  "graphic_entries": 119,
+  "discrepancies": 0
+}

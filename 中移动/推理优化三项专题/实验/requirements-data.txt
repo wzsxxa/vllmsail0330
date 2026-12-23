@@ -1,0 +1,4 @@
+# Load the 52 pinned Parquet files with the exact row order used for scoring.
+numpy==1.26.4
+pyarrow==18.1.0
+requests

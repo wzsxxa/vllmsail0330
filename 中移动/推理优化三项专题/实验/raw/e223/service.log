@@ -1,0 +1,22 @@
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:20 [default_loader.py:506] Loading weights took 5.89 seconds
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:21 [default_loader.py:506] Loading weights took 0.57 seconds
+(Worker_TP1 pid=2086340) INFO 12-23 03:33:22 [model_runner.py:428] Model loading took 25.54 GiB memory and 9.546171 seconds
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:22 [model_runner.py:428] Model loading took 25.54 GiB memory and 9.562303 seconds
+pair pack 1 48 0.018565936014056206
+(Worker_TP1 pid=2086340) INFO 12-23 03:33:22 [interface.py:1108] Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+pair pack 0 48 0.01884449180215597
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:23 [interface.py:1108] Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=2086340) INFO 12-23 03:33:32 [backends.py:1187] [backbone] Dynamo bytecode transform time: 8.33 s
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:32 [backends.py:1187] [backbone] Dynamo bytecode transform time: 8.51 s
+(Worker_TP1 pid=2086340) INFO 12-23 03:33:34 [backends.py:417] [backbone] Compiling a graph for compile range (1, 4096) takes 0.77 s
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:34 [backends.py:417] [backbone] Compiling a graph for compile range (1, 4096) takes 0.77 s
+(Worker_TP1 pid=2086340) INFO 12-23 03:33:36 [backends.py:1187] [eagle_head] Dynamo bytecode transform time: 0.35 s
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:36 [backends.py:1187] [eagle_head] Dynamo bytecode transform time: 0.35 s
+(Worker_TP1 pid=2086340) INFO 12-23 03:33:37 [backends.py:417] [eagle_head] Compiling a graph for compile range (1, 4096) takes 0.06 s
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:37 [backends.py:417] [eagle_head] Compiling a graph for compile range (1, 4096) takes 0.06 s
+(Worker_TP1 pid=2086340) INFO 12-23 03:33:42 [model_runner.py:1163] Graph capturing finished in 4 secs, took 0.30 GiB
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:42 [model_runner.py:1163] Graph capturing finished in 4 secs, took 0.30 GiB
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:43 [gpu_worker.py:772] Available KV cache memory: 54.25 GiB
+(EngineCore pid=2085602) INFO 12-23 03:33:43 [kv_cache_utils.py:1147] GPU KV cache size: 744,759 tokens, Maximum concurrency for 8,192 tokens per request: 90.91x
+(Worker_TP1 pid=2086340) INFO 12-23 03:33:48 [model_runner.py:1163] Graph capturing finished in 4 secs, took 0.29 GiB
+(Worker_TP0 pid=2086339) INFO 12-23 03:33:48 [model_runner.py:1163] Graph capturing finished in 4 secs, took 0.29 GiB

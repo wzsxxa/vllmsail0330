@@ -1,0 +1,12 @@
+{
+ "phase": "crossB",
+ "finished": {
+  "raw": 69,
+  "ui": 71,
+  "joint": 69
+ },
+ "window_errors": 9,
+ "accepted": 0,
+ "reason": "desktop window manager process exited, all rows in the interrupted run excluded",
+ "retry": "restart both services and rerun entire frozen crossB.json"
+}

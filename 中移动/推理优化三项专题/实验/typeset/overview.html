@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';img-src data:;form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>推理优化实测 · 真武 810E</title>
+<style>
+:root{--ink:#102f43;--muted:#546b78;--teal:#006e66;--line:#d7e2e5;--wash:#ebf5f3;--gold:#a54922;--cream:#fff3e7;--paper:#fff;--navy:#123950}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:var(--ink);font:15px/1.68 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;width:92%;margin:auto}header{background:var(--navy);color:white;border-top:4px solid #31c0ad}
+.mast{display:flex;justify-content:space-between;align-items:center;padding:24px 0 16px;gap:14px}.eyebrow{letter-spacing:.13em;color:#a2e4dc;font-size:13px;font-weight:550}h1{font-size:clamp(24px,2.6vw,32px);letter-spacing:.02em;margin:3px 0;color:#fff;font-weight:700}
+nav{display:flex;gap:6px}button,a,select,input{font:inherit;transition:background .15s,border-color .15s;color:inherit}a,button,select{cursor:pointer}button,a{text-decoration:none}a{color:var(--teal);font-weight:550}
+button{color:var(--ink);background:transparent;border:0;padding:7px 11px;border-radius:6px;line-height:1.5}
+nav button{display:flex;gap:10px;align-items:center;color:#d7e9f4;font-size:16px;font-weight:550;padding:13px 25px 12px;border-radius:9px 9px 0 0}
+nav button em{font:600 14px/1.3 ui-monospace,monospace;letter-spacing:.02em;color:#8fd1cb}nav button:hover{background:#21516a}nav button[aria-pressed=true]{background:#f2f6f7;color:var(--ink)}nav button[aria-pressed=true] em{color:var(--teal)}
+button:hover,button:focus-visible,a:hover{background:#e6f1f5}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2c96d2;outline-offset:2px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.pills a,.pills button{font-size:13px;padding:6px 12px;display:block;border-radius:6px;border:1px solid #ffffff42;color:#fff}.pills a:hover,.pills button:hover{background:#32617b}
+main{padding:21px 0 12px}h2{font-size:21px;margin:0;line-height:1.5}h3{font-size:17px;margin:0;line-height:1.6;letter-spacing:.015em}h3 small{color:var(--teal);font-size:13px;font-weight:550;letter-spacing:.07em;margin-right:8px}
+section,.cards{margin:15px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+section{padding:20px 23px}.row,.pair,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.row{justify-content:space-between}.pair{gap:23px}p{margin:6px 0 0;color:var(--muted)}.small,small{font-size:13px;color:var(--muted)}
+.group{display:flex;flex-wrap:wrap;gap:3px;padding:3px;background:#edf2f4;border:1px solid #dbe5e9;border-radius:8px}
+.group button{font-size:14px;min-width:38px;padding:6px 13px;color:#485f71}.group button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #14344825;color:var(--teal);font-weight:650}
+select,input{background:white;border:1px solid #cbdade;border-radius:6px;padding:7px 10px;max-width:100%;font-size:14px;font-weight:500}
+select{min-height:39px}.controls{padding:14px 19px;gap:12px 25px}.controls label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:17px 0}
+.card{padding:0 22px}.card+.card{border-left:1px solid var(--line)}.card b{display:block;font-size:clamp(22px,2.1vw,29px);line-height:1.35;margin:4px 0;letter-spacing:-.025em;font-weight:660}.card span{font-size:14px;font-weight:520;color:var(--muted)}
+.good{color:var(--teal)}.warn{color:var(--gold)}
+.note{background:var(--wash);border-left:3px solid #218e85;font-size:14px;margin:13px 0 0;padding:10px 14px;border-radius:0 7px 7px 0;line-height:1.7}.note.caution{background:var(--cream);border-color:#c57837}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:stretch;margin-bottom:15px}.split section{margin:0;min-width:0}
+.scroll{overflow-x:auto;margin:15px -2px 0;max-width:calc(100% + 4px)}table{width:100%;border-spacing:0;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}
+th{background:#f3f7f8;color:#496174;font-size:13px;letter-spacing:.005em;font-weight:580}td,th{padding:9px 8px;border-bottom:1px solid #e1e9ec}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:520}
+tr.sel{background:#edf8f6;border-left:3px solid var(--teal)}tr.pick{cursor:pointer}tr.pick:hover{background:#f4fafa}td button{padding:1px 2px;color:var(--teal);font-weight:550}td[data-upper]{text-align:left}.ref{display:inline-block;line-height:1.3;white-space:nowrap;font-size:13px;padding:4px 7px;border:1px solid var(--line);border-radius:4px}
+.chart{margin:20px 4px 10px;border-top:1px solid var(--line)}.bars{position:relative;border-bottom:1px solid var(--line);padding:10px 0;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:50px 1fr 75px;gap:6px;font-size:13px;min-height:32px;align-items:center}
+.bar b{text-align:right}.bar i{display:block;position:relative;background:#e8f1f2;height:13px;border-radius:3px}.bar i::after{content:"";position:absolute;top:-5px;height:23px;left:var(--threshold);border-left:1.5px dashed #a34920}
+.bar i span{display:block;height:100%;background:#208a80;border-radius:3px}.bar i span.warn{background:#c67740}.marker{color:#975127;font-size:13px}
+div.dot{display:inline-block;border-top:1.5px dashed #a34920;width:17px;vertical-align:middle;margin-right:5px}
+summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:550;padding:4px 0}details{margin-top:12px}details .scroll{margin-top:8px}
+.linkrow{display:grid;gap:10px;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);font-size:14px;padding:9px 5px;line-height:1.6;font-weight:500}.linkrow small{white-space:nowrap}
+.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.status{display:inline-flex;align-items:center;gap:8px}.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#159d89}
+footer{font-size:13px;padding:6px 0 29px;color:var(--muted)}.filehint{color:#d1e3ed;font-size:12px;text-align:right;margin-top:6px}
+#ident{width:175px}code{font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}.muted{color:var(--muted)}
+@media(max-width:980px){.split{grid-template-columns:1fr}.card{padding:0 14px}.cards{grid-template-columns:1fr 1fr;row-gap:17px}.card:nth-child(3){border:0}nav button{padding:12px 16px;font-size:15px}.controls{gap:10px 14px}.mast{align-items:flex-start}}
+@media(max-width:710px){.wrap{width:94%}.mast{display:block;padding:16px 2px 12px}.filehint{display:none}.pills{margin-top:9px;gap:6px}.pills a,.pills button{font-size:12px;padding:5px 7px}#locate{font-size:12px}nav{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:1px}nav button{font-size:13px;padding:8px 2px;display:block;text-align:center}nav button em{display:block;font-size:11px;margin-bottom:2px}main{padding:13px 0}h2{font-size:18px;text-wrap:balance}.controls+div.cards:after{content:"表格可左右滑动查看完整数据。";display:block;grid-column:1 / -1;line-height:1.25;margin:0 10px -3px;color:var(--muted);font-size:12px}.index{grid-template-columns:auto}section{padding:14px 12px}section.controls{padding:13px 9px}.card b{font-size:21px}.card span,small,.small{font-size:12px}.card{padding:0 11px}.cards{row-gap:14px}table{font-size:13px}.note{font-size:13px}td,th{padding:8px 6px}.controls label{gap:6px}.group button{padding:5px 10px}.bar{grid-template-columns:45px 1fr 66px;gap:4px}.bar b{font-size:12px}.row{gap:7px}h3{font-size:16px}}
+@media print{header{background:white;color:var(--ink)}h1,.eyebrow{color:var(--ink)}nav,.pills,.filehint,footer,details,section.controls,.ref{display:none}.wrap{width:100%}section,.cards{break-inside:avoid}.split{grid-template-columns:1fr}body{background:white}.scroll{overflow:visible}main{padding-top:6px}}
+dialog{border:0;border-radius:14px;color:var(--ink);width:min(900px,96vw);max-width:96vw;max-height:90dvh;padding:20px clamp(13px,3vw,32px);box-shadow:0 18px 90px #071d3d40}dialog::backdrop{background:#102f43a8}dialog .mono{font-family:ui-monospace,monospace;margin:12px 0 20px;overflow-wrap:anywhere}dialog h3{margin:15px 0 0}dialog>.scroll th:last-child{text-align:left}dialog .mono span{display:inline-block;margin-right:10px}
+@media(max-width:830px){.case-total table{display:grid;grid-template-columns:repeat(3,1fr)}.case-total tbody,.case-total thead{display:contents}.case-total tr{display:flex;flex-direction:column}.case-total :is(td,th){text-align:center;height:27px;padding:3px;font-size:13px}.case-total :is(th,td):first-child{background:var(--wash);color:var(--teal);font-weight:600}}
+@media(max-width:580px){#caseInfo .opline{min-width:64px;font-size:12px}dialog>.scroll :is(td,th){padding:7px 4px;font-size:12px}dialog>.scroll td{vertical-align:top}dialog>.scroll th:first-child{width:12%}dialog>.scroll th:nth-child(4){width:20%}dialog>.scroll th:last-child{width:42%}dialog>.scroll td:last-child{white-space:normal}dialog .small code{overflow-wrap:anywhere}dialog .mono{font-size:12px}}
+#caseClose{background:var(--wash);color:var(--teal);font-weight:650;flex-shrink:0}button[data-case]{border-bottom:1px dotted var(--teal);border-radius:0}.opline{white-space:normal;text-align:left;min-width:210px;overflow-wrap:anywhere}
+.read-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:8px 0}
+.read-text pre{font-size:14px;line-height:1.65;white-space:pre;max-height:355px;overflow:auto;background:#f4f8fb;color:var(--ink);padding:9px 12px;border:1px solid var(--line)}
+@media(max-width:650px){.read-text pre{font-size:12px;padding:7px 5px}}
+#influence .scroll{max-height:420px}#influence th{position:sticky;top:0;z-index:1}#compare-readings .row{margin-top:12px;gap:9px}
+#compare-readings label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px}
+@media(max-width:650px){#compare-readings label{gap:4px;font-size:13px}#compare-readings select{padding:5px 6px;font-size:13px}#rxPanel .scroll{position:relative}#rxPanel .scroll :is(td,th):first-child{position:sticky;left:0;background:#f4f8fb}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="mast">
+<div><div class="eyebrow">真武 810E　 /　总体技术方案</div><h1>推理优化实测</h1></div>
+<div><div id="files" class="pills"></div><div class="filehint">解压后可打开同目录的报告和复核表</div></div>
+</div><nav id="tabs" aria-label="技术专题"></nav></div></header>
+<main class="wrap" id="main"></main><dialog id="caseInfo" aria-labelledby="caseTitle"></dialog>
+<footer class="wrap">三项专题按技术规范书原编号排列。数据随页面保存，可离线查看。图中标线按未舍入的测量值判定。</footer>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>
+'use strict'
+const data=JSON.parse(document.getElementById('payload').textContent)
+const $=id=>document.getElementById(id), chapter=()=>data[state.ch]
+const state={ch:11,n:1,g:'orig',l:'A',load:0,t:data[20].trials.scope?'scope':'cross',app:'全部',clock:'inc',rule:'task',which:'all',qid:'',page:0}
+const f=(x,n=2)=>Number(x).toFixed(n),pc=x=>(x<0?'−':'+')+f(Math.abs(x)*100)+'%',sum=(a,h)=>a.reduce((s,v)=>s+h(v),0),good=(x,b=.2)=>x>=b?'good':'warn'
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=(x,b=.2)=>'<strong class="'+good(x,b)+'">'+pc(x)+'</strong>'
+const link=(n,txt,cl='ref')=>'<a class="'+cl+'" target="_blank" rel="noopener" href="'+encodeURI(chapter().files.pdf)+'#page='+n+'">'+txt+'</a>'
+function target(key){const i=chapter().items[key];return i?link(i[2],i[0]+' · 第 '+i[2]+' 页 ↗'):''}
+function buttons(field,pairs,main=false){const txt=pairs.map(([k,v])=>'<button type="button" aria-pressed="'+(state[field]===k)+'" data-field="'+field+'" data-id="'+k+'">'+v+'</button>').join('');return main?txt:'<div class="group">'+txt+'</div>'}
+function pick(field,options){return '<select id="'+field+'" aria-label="'+({g:'计时系列',t:'任务系列',which:'按判定筛选'})[field]+'" data-field="'+field+'">'+options.map(([k,v])=>'<option value="'+k+'"'+(k===state[field]?' selected':'')+'>'+v+'</option>').join('')+'</select>'}
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.split('|').map(q=>'<th scope="col">'+q+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function tr(cells,attr=''){return '<tr '+attr+'>'+cells.map(z=>'<td>'+z+'</td>').join('')+'</tr>'}
+function metrics(arr){return '<div class="cards">'+arr.map(([a,b,c,cl])=>'<div class="card"><span>'+a+'</span><b class="'+(cl||'')+'">'+b+'</b><small>'+c+'</small></div>').join('')+'</div>'}
+function head(n,h,r=''){return '<div class="row"><h3><small>'+n+'</small>'+h+'</h3>'+r+'</div>'}
+function intro(){const c=chapter();$('tabs').innerHTML=buttons('ch',[[11,'<em>01</em>单卡图优化'],[13,'<em>02</em>多卡并行'],[20,'<em>04</em>长上下文与 Agent']],true)
+ $('files').innerHTML=Object.entries(c.files).map(([k,v])=>'<a target="_blank" rel="noopener" href="'+encodeURI(v)+'">'+({pdf:'PDF · '+c.pages+' 页',docx:'Word 原稿',xlsx:'实验复核表'})[k]+' ↗</a>').join('')+'<button id="locate">章节索引 ↓</button>'
+ return '<div class="row"><h2>'+esc(c.title)+'</h2><span class="status small">规范书 3.1.'+({11:1,13:2,20:4})[state.ch]+' 与 4.4.'+({11:1,13:2,20:4})[state.ch]+'</span></div>'}
+function directory(){const c=chapter(),all=Object.values(c.items)
+ return '<section id="dir">'+head('04','章节与图表索引','<a href="#tabs" class="small">返回顶部 ↑</a>')+'<div class="index">'+c.headings.map(([h,p])=>link(p,esc(h)+'<small>第 '+p+' 页 ↗</small>','linkrow')).join('')+'</div><details><summary>全部 '+all.length+' 项图表</summary><div class="index">'+all.map(([l,s,p])=>link(p,esc(l+'　'+s)+'<small>第 '+p+' 页 ↗</small>','linkrow')).join('')+'</div></details></section>'}
+function speedView(){
+ const c=chapter(),a=state,one=a.ch===11,k=a.n+'-'+a.g+'-',mode=a.g.startsWith('step'),three=a.g==='step3'
+ const [before,after,series,groups]=c.groups[k+a.l]
+ const options=[['orig','原始读流 · 两步'],['read','分块读流 · 两步']]
+ if(c.groups[a.n+'-step2-A'])options.push(['step2','轮换启动 · 两步'],['step3','轮换启动 · 三步'])
+ let html='<p>同一组设备使用相同精度、输入及输出长度。原版为厂商提供的 vLLM，优化服务合并同源投影并启用原生预测头。</p><section class="row controls">'
+ html+=(one?'<strong>单卡　BF16</strong>':buttons('n',[[2,'双卡'],[4,'四卡'],[8,'八卡']]))+'<label>计时系列'+pick('g',options)+'</label><div class="flex"><span class="small">输入组</span>'+buttons('l',[['A','A'],['B','B'],['C','C']])+'</div></section>'
+ const gains=q=>q[5]/q[4]-1,batches=q=>q[3].map(r=>r[0]/r[1]-1),all=['A','B','C'].flatMap(l=>c.groups[k+l][3]),ratios=all.flatMap(batches)
+ const pass=arr=>arr.filter(n=>n>=.20).length,lowest=Math.min(...all.map(gains)),lo=Math.min(...ratios),tested=pass(all.map(gains))
+ const q=groups[a.load],gain=gains(q),rep=batches(q),highest=Math.max(.24,...rep)*1.1
+ html+=metrics([['当前负载吞吐增幅',pc(gain),f(q[4])+' → '+f(q[5])+' token/s',good(gain)],['当前负载达标批数',pass(rep)+' / '+rep.length,a.l+' 组 · 单批增幅 ≥ 20%',pass(rep)===rep.length?'good':'warn'],['分组达标数',tested+' / '+all.length,'最低分组增幅 '+pc(lowest),good(lowest)],['全部达标批数',pass(ratios)+' / '+ratios.length,'最低单批增幅 '+pc(lo),good(lo)]])
+ const key=mode?(one?'hold11':a.n===2?'hold13':'repeatwide13'):(a.g==='read'?'front'+a.ch:one?'replay11':'rerun13')
+ html+='<div class="split"><section>'+head('01','固定长度输出吞吐',target(key))+'<p class="small">输入与输出按 token 计，原版与优化后均为 token/s。点选负载可查看每批计时。</p>'
+ html+=table('并发 |输入 / 输出|原版|优化后|增幅|达标批数',groups.map((z,i)=>tr(['<button data-field="load" data-id="'+i+'" aria-label="'+z[0]+' 路 '+z[1]+' 输入 '+z[2]+' 输出">'+z[0]+' 路</button>',z[1]+' / '+z[2],f(z[4]),f(z[5]),fmt(gains(z)),pass(batches(z))+' / '+z[3].length],'class="pick '+(i===a.load?'sel':'')+'" data-field="load" data-id="'+i+'"')))
+ html+='<div class="note">每次先预热一批，再各测 '+rep.length+' 批。增幅按两列吞吐中位数相除后减 1 计算。三组共计有 '+(ratios.length-pass(ratios))+' 对单批低于 20%。</div></section><section>'
+ html+=head('02',q[0]+' 路 · 输入 '+q[1]+'，输出 '+q[2],'<span class="marker"><div class="dot"></div>20% 参照</span>')+'<p class="small">逐批比较同一输入，增幅用各批实际耗时计算。</p>'
+ html+='<div class="chart"><div class="bars" style="--threshold:'+f(.2/highest*100,4)+'%">'+rep.map((v,i)=>'<div class="bar"><small>第'+(i+1)+'批</small><i><span class="'+good(v)+'" style="width:'+f(Math.abs(v)/highest*100,4)+'%"></span></i><b class="'+good(v)+'">'+pc(v)+'</b></div>').join('')+'</div></div>'
+ html+='<p class="small">原始记录　<code>'+before+'</code> 与 <code>'+after+'</code> 的 <code>'+series+'.jsonl</code></p>'
+ html+='<details><summary>查看原始用时与输入摘要</summary><p class="small">两列用时为秒，TTFT 为批内请求中位数，单位为 ms。</p>'+table('批次|原用时|新用时|原 TTFT|新 TTFT|输入摘要',q[3].map((row,i)=>tr([i+1,f(row[0],5),f(row[1],5),f(row[2]),f(row[3]),'<code>'+row[4]+'</code>'])))+'</details></section></div>'
+ const [qa,qb,ce,gs]=c.quality[a.n+'-'+(three?'step3':'main')]
+ html+='<section>'+head('03','独立任务评分',target(three?'stepquality'+a.ch:one?'switch11':a.n===2?'switch13':'again13'))+'<p class="small">'+(three?'三步预测':'两步预测')+'与原版分别运行完整题集，允许提前结束。评分使用独立请求。服务编号为 <code>'+qa+'</code> 和 <code>'+qb+'</code>。</p>'
+ html+=table('题集|总题数|原版正确|优化后正确|对转错|错转对|全文相同|得分率差', [ce,gs].map((r,i)=>tr([i?'GSM8K':'C-Eval',r.total,r.a,r.b,r.lost,r.fixed,r.same,(r.gap>0?'+':'')+f(r.gap*100,3)+' 个百分点'])))
+ html+='<div class="note caution">'+(one?'长输入占用更多时间。当输入达到 7168 个 token 且只输出 64 个 token 时，三步预测的中位增幅为 15.41%。':'双卡按块读流的 B 组中，输入 2048 个 token、输出 64 个 token 时，中位增幅只有 19.36%。同一负载下，首个 token 的等待时间占比会影响最终结果。')+' '+target('edge'+a.ch)+'</div></section>'
+ if(c.transfer && (one || a.n===2)){
+  html+='<section><details id="transfer"><summary>换用另一套权重和请求后，两步预测的表现</summary><p class="small">'+(one?'单卡':'双卡')+'分别在两套权重上重启服务。每项工单负载测五批，GSM8K 原题的前 64 个输出 token 测十批，均取吞吐中位数，单位为 token/s。 '+target('othertext'+a.ch)+'</p>'
+  html+=table('输入 / 输出|并发|主模型原版|主模型优化|增幅|较小模型原版|较小模型优化|增幅',c.transfer.map(row=>tr(row.map(esc))))
+  html+='<p class="small">较小模型在完整题集上的独立评分保留了实际回答长度。</p>'
+  html+=table('题集|总题数|原版正确|优化后正确|对转错|错转对|全文相同',c.small.map((r,i)=>tr([i?'GSM8K':'C-Eval',r.total,r.a,r.b,r.lost,r.fixed,r.same])))
+  html+='</details></section>'
+ }
+ if(!one&&c.pressure?.pressure13){
+  let appendix='<section><details id="long-load"><summary>独立试验　六段流水在长输入下遇到的容量上限</summary>'
+  for(const [key,items] of Object.entries(c.pressure)){
+   const copy={pressure13:'每条输入 7808 个 token，输出 384 个。时间为三批中位数，单位为秒。抢占次数为三批合计。',serial235:'同一批 16 个工单反复运行。各列为从开头连续相同的回答数，最右列为连续相同的 token 数中位数。',meter235:'每份巡检表从 416 个读数中摘录 32 项。每种请求在两轮中各运行 16 次。',sortrestore235:'同一批单号，先按表中顺序提问再恢复原次序。每种装载核对 32 份回答、1024 个读数。',digits235:'不限制位数，重新检查每个单号对应的原始数字。每种装载共有 3072 个目标。',form235:'同一套六段服务，交替执行自由输出和固定格式。每种方式共 96 次请求，各含 32 个读数。',range235:'六位整数的首位能否为零？两组各含 16 张表，原方式只限位数，新方式还限定上行量首位为 1 至 9。每种问法有 512 个读数。'}
+   appendix+='<div class="row" style="margin-top:14px"><p class="small">'+copy[key]+'</p>'+target(key)+'</div>'+table(items[0].join('|'),items.slice(1).map(v=>tr(v.map(esc))))
+  }
+  html+=appendix+'</details></section>'
+  if(c.inspector)html+=chooseReading(c.inspector)
+ }
+ return html
+}
+function chooseReading(t){
+ function menu(key,caption,list,ix){
+  return '<label>'+caption+'<select id="'+key+'" data-reading="1">'+list.map((name,i)=>'<option value="'+i+'"'+(i===ix?' selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label>'
+ }
+ const tableIds=Array.from({length:16},(_,i)=>'第 '+(i+1)+' 张')
+ return '<section><details id="compare-readings"><summary>逐项核对　找出前导零、缺项和对应到其他行的读数</summary><p class="small">每次从同一张表取 32 个数。按目标单号查找完整回答，保留原始数字，只有单号唯一、数值相同并写成六位时才算正确。此处的原行号和匹配行均从第 1 行起算。</p><div class="row">'+menu('rxMethod','对照',t.trials.map(x=>x[0]),1)+menu('rxPass','样本',['第一轮','第二轮'],0)+menu('rxSheet','巡检表',tableIds,5)+menu('rxFilter','逐项判定',['至少一侧有误','由错变对','由对变错','所有读数'],0)+'</div><div id="rxPanel" aria-live="polite"></div></details></section>'
+}
+function inspectReading(){
+ const t=data[13].inspector
+ const n=Number($('rxMethod').value),filter=Number($('rxFilter').value)
+ const [label,left,right,group]=t.trials[n]
+ $('rxPass').options[0].textContent=n>=5?'原表':'第一轮'
+ $('rxPass').options[1].textContent=n>=5?'新表':'第二轮'
+ const [lines,rawA,rawB]=group[16*Number($('rxPass').value)+Number($('rxSheet').value)]
+ const a=lines.filter(r=>!r[4]).length,b=lines.filter(r=>!r[7]).length
+ const fixed=lines.filter(r=>r[4]&&!r[7]).length,lost=lines.filter(r=>!r[4]&&r[7]).length
+ let items=[]
+ lines.forEach((r,i)=>{
+  const [src,k,ref,u,x,p,v,y,q]=r
+  if(![x||y,x&&!y,!x&&y,true][filter])return
+  const mark=(digits,state)=>'<b class="'+(state?'warn':'good')+'">'+(digits?esc(digits):'—')+'</b>'
+  items.push(tr([i+1,src,k,ref,mark(u,x),esc(t.labels[x]),p||'—',mark(v,y),esc(t.labels[y]),q||'—']))
+ })
+ const ref=n<2?target('sortrestore235'):target(n<5?'form235':'range235')
+ const note=left+'正确 '+a+' / 32，'+right+'正确 '+b+' / 32。由错变对 '+fixed+' 项，由对变错 '+lost+' 项。'
+ $('rxPanel').innerHTML='<div class="note">'+note+' '+ref+'</div>'+(items.length?table('次序|原行号|单号|原表数值|'+left+'|判定|匹配行|'+right+'|判定|匹配行',items):'<p class="small">本表没有符合筛选条件的读数。</p>')+'<p class="small">匹配行只表示返回的数值在原表中出现的位置。顺序试验的两份回答都按用户给出的单号次序回填。格式试验限定每行长度、数字、分隔符和总行数。首位试验另用 16 张新表，限制首位只用于原值处于 100000 至 999999 范围的字段。</p>'
+ const textBlock=(title,raw)=>'<div><b class="small">'+esc(title)+'</b><pre>'+esc(raw)+'</pre></div>'
+ $('rxPanel').innerHTML+='<details id="rawSheet"><summary>对照两次完整回答，保留原始顺序和前导零</summary><div class="read-text">'+textBlock(left,rawA)+textBlock(right,rawB)+'</div></details>'
+}
+function examples(){
+ const c=chapter(),a=state
+ return c.trials[a.t].filter(x=>a.app==='全部'||x[2]===a.app)
+}
+function took(x){return x[1]+(state.clock==='inc'?x[2]+x[3]:0)}
+function grade(v){
+ if(state.rule==='task'||!['scope','check'].includes(state.t))return v[0]
+ return Number(v[15]===1&&(state.rule==='file'||v[9]==='saved'))
+}
+function outcome(v){return grade(v[3])?(grade(v[4])?'both':'old'):(grade(v[4])?'new':'miss')}
+function summed(rows){const common=rows.filter(x=>outcome(x)==='both')
+ const ab=[3,4].map(i=>({hits:sum(rows,x=>grade(x[i])),seconds:sum(rows,x=>took(x[i])),elapsed:sum(common,x=>took(x[i])),rounds:sum(common,x=>x[i][4]),model:sum(common,x=>x[i][6])}))
+ const [l,r]=ab
+ return {l,r,n:common.length,old:l.hits-common.length,new:r.hits-common.length,g:common.length?l.elapsed/r.elapsed-1:null,perA:l.hits*3600/l.seconds,perB:r.hits*3600/r.seconds}
+}
+const labels={both:'共同通过',old:'仅原版通过',new:'仅优化后通过',miss:'均未通过'}
+function checkInfluence(rows){
+ const ct=chapter(),a=state
+ const ids=Array.from(new Set(rows.filter(x=>outcome(x)==='both').map(x=>x[1])))
+ if(ids.length<2)return ''
+ const current=summed(rows)
+ const sizes=ids.map(id=>[id,summed(rows.filter(x=>x[1]!==id))]).sort((u,v)=>u[1].g-v[1].g)
+ const lo=sizes[0][1].g,hi=sizes[sizes.length-1][1].g,over=sizes.filter(s=>s[1].g>=1).length
+ const context=ct.intervals&&a.app==='全部'&&a.clock==='inc'&&a.rule==='task'&&['scope','check'].includes(a.t)
+ let html='<section><details id="influence"><summary>共同通过的任务中，去掉哪一项对结果影响最大？</summary>'
+ html+='<p class="small">每次剔除一个任务编号的全部轮次，保持所选应用、计时和判定方式不变。下表按剩余任务的速度增幅排列，点任务编号可查看对应记录。此操作不改变报告中的样本。</p>'
+ html+='<div class="note">共 '+ids.length+' 个不同的任务编号。逐一剔除后的增幅为 <b>'+pc(lo)+' 至 '+pc(hi)+'</b>，其中 '+over+' 次达到 100%。</div>'
+ if(context){
+  const bounds=ct.intervals[a.t==='scope'?1:2]
+  html+='<p class="small">逐一剔除用来观察单个任务的影响。若整批任务组成发生变化，结果的波动也会改变。每次从 91 个任务编号中有放回地抽取 91 项，同一题的两轮一起计入。重复抽样 50000 次，配对速度增幅的 95% 区间为 '+esc(bounds[2])+' 至 '+esc(bounds[3])+'。 '+target('sensitivity20')+'</p>'
+ }
+ html+=table('剔除编号|剔除对数|保留对数|原版（s）|优化后（s）|剩余增幅|变化（百分点）',sizes.map(([id,k])=>tr(['<button data-find="'+esc(id.slice(0,8))+'" data-inspect="1"><code>'+esc(id.slice(0,8))+'</code></button>',current.n-k.n,k.n,f(k.l.elapsed,3),f(k.r.elapsed,3),fmt(k.g,1),f(100*(k.g-current.g))])))
+ return html+'</details></section>'
+}
+function visitsView(){
+ const a=state,db=chapter().trials,titles=[['cross','三应用交叉试验 · 91 项']]
+ if(db.flex)titles.push(['flex','加入校验与回退 · 91 项'])
+ if(db.scope)titles.push(['scope','按对象确认 · 91 项'])
+ if(db.check)titles.push(['check','更换模型复测 · 91 项'])
+ titles.push(['proof','文档与表格重复试验 · 56 项'])
+ const first=a.t==='proof',apps=(first?['全部','Writer','Calc']:['全部','Writer','Calc','Impress'])
+ const rows=examples(),x=summed(rows),elapsed=a.clock==='inc'?'含准备和评分':'观察至写回'
+ let html='<p>OSWorld 单文件任务在隔离桌面上执行。模型接收截图和文档状态，经 UNO 操作真实文件，由原任务的评分函数判定。结果限于本地选取的任务。</p>'
+ html+='<section class="row controls">'+pick('t',titles)+buttons('app',apps.map(k=>[k,k]))+buttons('clock',[['inc','含准备和评分'],['run','观察至写回']])+'</section>'
+ const canGrade=['scope','check'].includes(a.t)
+ if(canGrade){
+  const why={file:'只核对磁盘上的修改结果。模型明确放弃时仍按文件得分计算。',task:'保留原题文件判定。模型明确表示放弃时记为失败。',save:'要求文件判分通过，且由模型主动调用保存工具完成写回。'}
+  html+='<div class="row" style="margin-bottom:14px"><div class="flex"><strong>交付判定</strong>'+buttons('rule',[['task','任务通过'],['file','文件通过'],['save','主动保存']])+'</div>'+target('finish20')+'</div><p class="small" style="margin-bottom:12px">'+why[a.rule]+' 改变判定时保留每次实际耗时，重新选择共同通过的任务。</p>'
+ }
+ html+=metrics([['同题完成速度增幅',x.n?pc(x.g):'—',elapsed+' · 参照 100%',good(x.g,1)],['共同通过的尝试对',x.n+' / '+rows.length,'原版与优化后均成功'],['原版 → 优化后通过数',x.l.hits+' → '+x.r.hits,'仅原版 '+x.old+' 对 · 仅优化后 '+x.new+' 对',x.l.hits>x.r.hits?'warn':'good'],['累计用时减少',f(x.l.elapsed-x.r.elapsed)+' s',f(x.l.elapsed)+' s → '+f(x.r.elapsed)+' s','good']])
+ const tid=canGrade&&a.rule!=='task'?'finish20':first?'paired20':a.t==='check'?'transfermodel20':a.t==='scope'?'scopeall20':a.t==='flex'?'robust91':'speed91'
+ html+='<section>'+head('01','同一轮两种方式都成功的任务',target(tid))+'<p class="small">对相同任务的实测秒数求和，再用原版累计耗时除以优化后累计耗时并减 1。每轮只保留两种方式都通过的任务，其他尝试在下一表完整计入。</p>'
+ const scopes=[...new Set(rows.map(x=>x[0]))].map(l=>['轮次 '+l,rows.filter(x=>x[0]===l)]);scopes.push(['合计',rows])
+ html+=table('轮次|共同通过|原版（s）|优化后（s）|速度增幅|原版模型调用|优化后调用|模型等待减少（s）',scopes.map(([lab,g])=>{const q=summed(g);return tr([lab,q.n,f(q.l.elapsed),f(q.r.elapsed),q.n?fmt(q.g,1):'—',q.l.rounds,q.r.rounds,f(q.l.model-q.r.model)])}))
+ html+='<div class="note">'+(first?'对照保留同一套视觉服务。优化组缩小画面并允许一次提交多条关联动作，逐次执行组每次只提交一个动作。':'每轮都从原文件开始。两轮交换服务所在的物理卡，并倒置文件和执行次序。'+(a.t==='check'?'使用另一套较小的模型。逐次执行与按对象确认的流程均保持不变。':a.t==='scope'?'保留填充回滚与逐次处理，对有明确角色的页面对象直接定位，对同一选区相互冲突的格式写入要求重新选择。':a.t==='flex'?'优化组加入选区反馈、表格填充校验和逐次回退，回退所需时间全部计入。':'优化组同时调整交互方式与推理执行，正文另列只改变交互的对照。'))+'</div></section>'
+ html+='<section>'+head('02','计入全部尝试后的成功量',target(first?'limits20':a.t==='check'?'transfermodel20':a.t==='scope'?'scopegain20':a.t==='flex'?'whole91':'delta91'))+'<p class="small">每小时成功量由全部任务的总用时折算。失败和提前退出都会影响这一数值，因此还要检查每份任务是否实际交付。</p>'
+ html+=table('设置|尝试|通过|未通过|通过率|总耗时（s）|每小时成功量',[x.l,x.r].map((z,i)=>tr([i?(first?'调整交互':'联合优化'):'逐次执行',rows.length,z.hits,rows.length-z.hits,f(100*z.hits/rows.length)+'%',f(z.seconds),f(i?x.perB:x.perA,1)])))
+ html+='<div class="note caution">所选记录对应 '+new Set(rows.map(x=>x[1])).size+' 个不同任务编号。重复执行按尝试对计。未使用完整虚拟机环境，这些结果不代表 OSWorld 全量成绩。</div></section>'
+ html+=checkInfluence(rows)
+ html+='<section>'+head('03','逐项查看任务判定')+'<p class="small">点击任务编号可对照每次推理、动作次序、最终判分与文件摘要。</p>'+(canGrade&&a.app==='全部'?'<div class="flex" style="margin:10px 0 4px"><span class="small">查看实例</span>'+[['1334ca3e','缩放与保存'],['51b11269','排序范围'],['57667013','字体与颜色'],...(a.t==='scope'?[['a9f325aa','填充顺序']]:[])].map(([q,t])=>'<button type="button" data-find="'+q+'">'+t+'</button>').join('')+'</div>':'')+'<div class="row" style="margin-top:12px"><div class="flex">'+pick('which',[['all','全部结果'],...Object.entries(labels)])+'<input type="search" autocomplete="off" id="ident" placeholder="查找任务编号" aria-label="按任务编号查找" maxlength="36"></div><div id="pager" class="flex"></div></div><div id="cases"></div></section>'
+ return html
+}
+function caseInfo(id,round){
+ const r=examples().find(v=>v[1]===id && v[0]===round)
+ if(!r)return
+ const status={saved:'主动保存',budget:'预算耗尽',repeated:'重复中止',unsupported:'不支持'}
+ const sides=['逐次执行',state.t==='proof'?'调整交互':'联合优化']
+ const obj=r.slice(3,5)
+ let html='<div class="row"><h2 id="caseTitle">'+esc(r[2])+'　'+esc(id.slice(0,8))+'  ·  '+esc(round)+' 轮</h2><button id="caseClose" type="button" aria-label="关闭详情">关闭 ×</button></div>'
+ html+='<div class="small"><code>'+esc(id)+'</code></div>'
+ html+='<p class="small">各项用时均为秒。执行时间包括截图、推理和工具处理，全程另计准备及判分。本次判定沿用页面所选口径。文件分仅检查文件，任务分保留明确放弃的状态。</p>'
+ html+='<div class="case-total">'+table('设置|终态|文件分|任务分|本次判定|准备|执行|判分|全程|模型等待|调用|动作',obj.map((v,j)=>tr([sides[j],esc(status[v[9]]||v[9]),v[15]??'—',v[0],'<strong class="'+(grade(v)?'good':'warn')+'">'+(grade(v)?'通过':'未通过')+'</strong>',f(v[2],3),f(v[1],3),f(v[3],3),f(v[1]+v[2]+v[3],3),f(v[6],3),v[4],v[5]])))+'</div>'
+ html+='<p class="small">各次模型请求的输入和输出按 token 计。动作按原调用次序排列，标有 × 的工具返回了错误。执行记录和文件摘要均取前 16 位。</p>'
+ for(let j=0;j<2;j++){
+   const a=obj[j]
+   html+='<h3>'+sides[j]+'  ·  <code>'+esc(a[10])+'</code></h3>'
+   const hint=chapter().clues?.[a[10]+'-'+r[1]]
+   if(hint)html+='<div class="note case-clue">'+esc(hint)+'</div>'
+   html+=table('调用|输入|输出|推理（秒）|动作顺序',a[14].map((step,i)=>tr([i+1,step[0],step[1],f(step[2],3),'<div class="opline">'+(step[3].map(op=>op[1]?'<span class="warn">'+esc(op[0])+' ×</span>':esc(op[0])).join(' → ')||'—')+'</div>'])))
+   html+='<div class="small mono"><span>原件 '+esc(a[11])+'</span> <span>输出 '+esc(a[12])+'</span> <span>执行记录 '+esc(a[13])+'</span></div>'
+ }
+ const dlg=$('caseInfo')
+ dlg.innerHTML=html
+ $('caseClose').onclick=()=>dlg.close()
+ dlg.showModal()
+ dlg.scrollTo(0,0)
+}
+function records(){
+ const rows=examples().filter(x=>(state.which==='all'||outcome(x)===state.which)&&x[1].includes(state.qid.trim().toLowerCase()))
+ const p=state.page,n=8,last=(p+1)*n>=rows.length,start=p*n
+ $('pager').innerHTML='<span class="small">'+(rows.length?start+1:0)+'–'+Math.min(start+n,rows.length)+' / '+rows.length+'</span><button data-shift="-1" '+(p?'':'disabled')+'>上一页</button><button data-shift="1" '+(last?'disabled':'')+'>下一页</button>'
+ $('cases').innerHTML=table('任务编号|应用|轮次|判定|原版（s）|优化后（s）|同题增幅|原调用|新调用',rows.slice(start,start+n).map(r=>tr(['<button data-case="'+esc(r[1])+'" data-round="'+esc(r[0])+'" title="查看本次操作记录"><code>'+esc(r[1].slice(0,8))+'</code></button>',r[2],r[0],labels[outcome(r)],f(took(r[3]),3),f(took(r[4]),3),outcome(r)==='both'?fmt(took(r[3])/took(r[4])-1,1):'—',r[3][4],r[4][4]])))
+ if(rows.length===0)$('cases').innerHTML='<p>没有匹配的任务。</p>'
+}
+function render(){
+ const h=intro()
+ $('main').innerHTML=h+(state.ch===20?visitsView():speedView())+directory()
+ if($('rxPanel'))inspectReading()
+ if(state.ch===20){$('ident').value=state.qid;records()}
+}
+function update(field,k){
+ if(['ch','n','load'].includes(field)) k=Number(k)
+ if(field==='ch')Object.assign(state,{n:k===11?1:2,load:0,l:'A',g:'orig',t:data[20].trials.scope?'scope':'cross',app:'全部',clock:'inc'})
+ if(['app','ch','t','which','rule'].includes(field))Object.assign(state,{qid:'',page:0})
+ if(field==='t')state.app='全部'
+ if(['t','ch'].includes(field))state.rule='task'
+ if(['t','ch','app','rule'].includes(field))state.which='all'
+ state[field]=k
+ const was=document.activeElement,anchor=was&&was.id
+ render()
+ if(anchor&&$(anchor))$(anchor).focus({preventScroll:true})
+ else if(was?.tagName==='BUTTON')document.querySelector('button[data-field="'+field+'"][aria-pressed=true],tr.sel button[data-field="'+field+'"]')?.focus({preventScroll:true})
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,tr.pick')
+ if(!b||b.disabled)return
+ if(b.dataset.find){state.qid=b.dataset.find;state.which='all';state.page=0;$('ident').value=state.qid;$('which').value='all';records();$('ident').focus({preventScroll:true})}
+ if(b.dataset.inspect)$('cases').scrollIntoView({block:'center'})
+ if(b.dataset.case)caseInfo(b.dataset.case,b.dataset.round)
+ if(b.dataset.field)update(b.dataset.field,b.dataset.id)
+ if(b.dataset.shift){state.page+=Number(b.dataset.shift);records()}
+ if(b.id==='locate')$('dir').scrollIntoView()
+})
+document.addEventListener('change',e=>{if(e.target.dataset.reading){inspectReading();return}if(e.target.tagName==='SELECT')update(e.target.dataset.field,e.target.value)})
+document.addEventListener('input',e=>{if(e.target.id==='ident'){state.qid=e.target.value;state.page=0;records()}})
+document.addEventListener('keydown',e=>{if(e.target.id==='ident'&&e.key==='Escape'){state.qid='';state.page=0;e.target.value='';records()}})
+render()
+</script>
+</body>
+</html>

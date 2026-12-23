@@ -1,0 +1,68 @@
+[
+  {
+    "family": "Noto Sans CJK SC",
+    "weight": "Regular",
+    "bytes": 408220,
+    "sha256": "b6956a40f2a493b8fc656efed2f5ef0c0bb05af1b12a63e7baf1fd625a132e5a"
+  },
+  {
+    "family": "Noto Sans CJK SC",
+    "weight": "Bold",
+    "bytes": 416560,
+    "sha256": "46531c5f9892fa321c6d0f429bfda8191a2bf103635610a73a07e8f43715e4c5"
+  },
+  {
+    "family": "Noto Serif CJK SC",
+    "weight": "Regular",
+    "bytes": 546300,
+    "sha256": "41388edf47a77801bd2bc0d9733f3b4a97ec8297e967fa269abe05d39eab069d"
+  },
+  {
+    "family": "Noto Serif CJK SC",
+    "weight": "Bold",
+    "bytes": 554232,
+    "sha256": "43e11e259e2439762eb11e3d7dbd9bcbcd6de7ffbf3e7c9390fabf678534dee2"
+  },
+  {
+    "family": "Liberation Sans",
+    "weight": "Regular",
+    "bytes": 410620,
+    "sha256": "c2f3f2312374a53bde461708db3a66f30fa30d57c9fc9e066dfedf7618864ce1"
+  },
+  {
+    "family": "Liberation Sans",
+    "weight": "Bold",
+    "bytes": 414412,
+    "sha256": "c463b354749214cc0d37d9e1de6a8bda10084581bb5c1e490b39a5d20f2f3d75"
+  },
+  {
+    "family": "Liberation Serif",
+    "weight": "Regular",
+    "bytes": 393484,
+    "sha256": "57f56e2a7f3bb2d261517c324bba7ddf46538644dd14bb5b1d2658d21a4e5d85"
+  },
+  {
+    "family": "Liberation Serif",
+    "weight": "Bold",
+    "bytes": 370032,
+    "sha256": "cc58d5366e5037538030dae359ca8b0c816da7f9b8cad218cb9fbc6352cc327a"
+  },
+  {
+    "family": "DejaVu Sans",
+    "weight": "Regular",
+    "bytes": 758424,
+    "sha256": "5a81ef3eb954a6157877444a5921fdba6a935396f4abb8009e7dca66debbe906"
+  },
+  {
+    "family": "DejaVu Sans",
+    "weight": "Bold",
+    "bytes": 707648,
+    "sha256": "b76bedc08a8f1babc8d54f3c0742c4f5adc06841c62a9c7a2cfdb1ff3029c25b"
+  },
+  {
+    "family": "DejaVu Sans Mono",
+    "weight": "Regular",
+    "bytes": 342428,
+    "sha256": "4d4920c665db053fec4cfb315b9b1a4b55ea13882e1c9f8b817b9a0415a6b8c5"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "tag": "d_mismatch",
+  "cards": [
+    15
+  ],
+  "port": 28215,
+  "argv": [
+    "d_mismatch",
+    "15",
+    "--port",
+    "28215",
+    "--mdl",
+    "DENSE",
+    "--spec",
+    "3",
+    "--draft",
+    "DRAFT"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "$DENSE",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "28215",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--pipeline-parallel-size",
+    "1",
+    "--attention-backend",
+    "FLASH_ATTN",
+    "--enable-prefix-caching",
+    "--speculative-config",
+    "{\"method\": \"draft_model\", \"num_speculative_tokens\": 3, \"model\": \"$T/models/draft\"}"
+  ],
+  "checkpoint": {
+    "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "15",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/d_mismatch",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797955997.1465003,
+  "pid": 1541250,
+  "runner": 1541249,
+  "rc": 1,
+  "end_ts": 1797956038.4731972
+}

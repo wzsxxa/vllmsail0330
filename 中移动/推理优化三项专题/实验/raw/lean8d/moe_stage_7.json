@@ -1,0 +1,24 @@
+{
+  "rank": 7,
+  "first": false,
+  "last": true,
+  "model_type": "qwen3_moe",
+  "source": "4710723deacd3c00e1fcd5e8b1a70474e6860d18dea9aeda2700c115795f4b40",
+  "skipped": [
+    "embedding"
+  ],
+  "parameters": {
+    "lm_head.weight": [
+      151936,
+      4096
+    ]
+  },
+  "size": [
+    151936,
+    4096
+  ],
+  "layers": [
+    83,
+    94
+  ]
+}

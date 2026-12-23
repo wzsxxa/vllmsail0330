@@ -1,0 +1,10 @@
+# Python 3.12. Keep reporting dependencies separate from the PPU runtime.
+numpy==1.26.4
+matplotlib==3.11.2
+pymupdf==2.3
+Pillow==13.0.0
+XlsxWriter==3.3.7
+python-docx==1.2.0
+fonttools==4.69.1
+lxml==6.2.1
+openpyxl==3.1.5

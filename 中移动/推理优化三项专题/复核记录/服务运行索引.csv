@@ -1,0 +1,284 @@
+﻿记录目录,启动编号,卡数,物理卡,TP,PP,分段层数,权重目录,配置摘要,数据类型,KV Cache 类型参数,最大序列数,最大长度,单轮预算,预测方法参数,候选数,Worker 类参数,进入就绪,就绪时间（s）,退出记录,逐批数据与行数,参数文件
+acheckA,acheckA,1,2,1,1,,$T/models/middle,d0883072e01861ed0b,bfloat16,,4,24576,8192,,,,是,103.661005,0,,实验/raw/acheckA/runner.json
+acheckB,acheckB,1,3,1,1,,$T/models/middle,d0883072e01861ed0b,bfloat16,,4,24576,8192,,,,是,94.916731,0,,实验/raw/acheckB/runner.json
+acrossA,acrossA,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,107.659465,0,,实验/raw/acrossA/runner.json
+acrossB,acrossB,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,87.383095,0,,实验/raw/acrossB/runner.json
+aflexA,aflexA,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,113.178587,0,,实验/raw/aflexA/runner.json
+aflexB,aflexB,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,106.425649,0,,实验/raw/aflexB/runner.json
+aged13,aged13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,121.677467,0,sentinel × 1284,实验/raw/aged13/runner.json
+ascopeA,ascopeA,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,106.910692,0,,实验/raw/ascopeA/runner.json
+ascopeB,ascopeB,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,109.423514,0,,实验/raw/ascopeB/runner.json
+bcheckA,bcheckA,1,3,1,1,,$T/models/middle,d0883072e01861ed0b,bfloat16,,4,24576,8192,mtp,2,cworker.Fused,是,131.221444,0,,实验/raw/bcheckA/runner.json
+bcheckB,bcheckB,1,2,1,1,,$T/models/middle,d0883072e01861ed0b,bfloat16,,4,24576,8192,mtp,2,cworker.Fused,是,116.165953,0,,实验/raw/bcheckB/runner.json
+bcrossA,bcrossA,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,mtp,2,cworker.Fused,是,137.212753,0,,实验/raw/bcrossA/runner.json
+bcrossB,bcrossB,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,mtp,2,cworker.Fused,是,89.636742,0,,实验/raw/bcrossB/runner.json
+bflexA,bflexA,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,mtp,2,cworker.Fused,是,131.966572,0,,实验/raw/bflexA/runner.json
+bflexB,bflexB,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,mtp,2,cworker.Fused,是,131.699251,0,,实验/raw/bflexB/runner.json
+bound6lean,bound6lean,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,moepipe.Lean,是,428.571930,0,range × 12,实验/raw/bound6lean/runner.json
+branch3,branch3,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,是,95.656346,0,branch × 36,实验/raw/branch3/runner.json
+branchk3,branchk3,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,65536,4096,,,worker.LabWorker,是,100.648033,0,branch × 36,实验/raw/branchk3/runner.json
+bscopeA,bscopeA,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,mtp,2,cworker.Fused,是,134.723005,0,,实验/raw/bscopeA/runner.json
+bscopeB,bscopeB,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,mtp,2,cworker.Fused,是,133.211452,0,,实验/raw/bscopeB/runner.json
+c23,c23,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.430081,0,group × 30　strong × 24,实验/raw/c23/runner.json
+choice4,choice4,1,4,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,是,95.149190,0,language_zh × 150,实验/raw/choice4/runner.json
+choice5,choice5,1,5,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,是,94.414201,0,language_en × 150,实验/raw/choice5/runner.json
+clip15,clip15,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,131072,4096,,,,是,96.169919,0,windows4942 × 30　windows998 × 45,实验/raw/clip15/runner.json
+cold2,cold2,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,107.929448,0,,实验/raw/cold2/runner.json
+d0q,d0q,1,3,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,,,,是,79.894014,0,ceval × 1346　gsm × 1319　regular × 36,实验/raw/d0q/runner.json
+d15,d15,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,,,,是,81.642381,0,ceval × 1346　regular × 36　style × 24,实验/raw/d15/runner.json
+d1q,d1q,1,3,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,draft_model,1,,是,84.403014,0,ceval × 1346　gsm × 1319　regular × 36,实验/raw/d1q/runner.json
+d3q,d3q,1,3,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,draft_model,3,,是,84.396556,0,ceval × 1346　gsm × 1319　regular × 36,实验/raw/d3q/runner.json
+d_blk,d_blk,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,custom_class,4,,是,86.134829,0,ceval × 1346　domain × 50　regular × 36　style × 24,实验/raw/d_blk/runner.json
+d_gate,d_gate,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,custom_class,4,,是,79.901321,0,ceval × 1346　domain × 50　regular × 36　style × 24,实验/raw/d_gate/runner.json
+d_k1,d_k1,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,draft_model,1,,是,104.931065,0,domain × 50　regular × 36　style × 24,实验/raw/d_k1/runner.json
+d_k3,d_k3,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,draft_model,3,,是,97.153523,0,ceval × 1346　regular × 36　style × 24,实验/raw/d_k3/runner.json
+d_mismatch,d_mismatch,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,draft_model,3,,否,,1,,实验/raw/d_mismatch/runner.json
+d_orig,d_orig,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,,,,是,78.889591,0,domain × 50　regular × 36　style × 24,实验/raw/d_orig/runner.json
+d_plain,d_plain,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,custom_class,4,,是,77.893164,0,domain × 50　regular × 36　style × 24,实验/raw/d_plain/runner.json
+d_sync,d_sync,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,,,,是,77.385716,0,domain × 50　regular × 36　style × 24,实验/raw/d_sync/runner.json
+dblq,dblq,1,3,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,custom_class,4,,是,76.629008,0,ceval × 1346　gsm × 1319　regular × 36,实验/raw/dblq/runner.json
+dd15,dd15,1,15,1,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,否,,1,,实验/raw/dd15/runner.json
+denseFull,denseFull,1,14,1,1,,models/gl9,98794d8150da03ca7b,bfloat16,,16,8192,4096,,,,是,98.159196,0,ceval × 1346　gsm × 1319　test × 12,实验/raw/denseFull/runner.json
+dex7,dex7,1,7,1,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,307.477756,0,routing × 60,实验/raw/dex7/runner.json
+dia7,dia7,1,7,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,8,32768,4096,,,worker.LabWorker,是,94.920749,0,dialogs × 24　test × 8,实验/raw/dia7/runner.json
+ds15,ds15,1,15,1,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,296.951911,0,ceval × 128　gsm × 64　test × 12,实验/raw/ds15/runner.json
+dse45,dse45,2,4 / 5,2,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,309.439599,0,ceval × 128　group × 30　gsm × 64　regular × 36,实验/raw/dse45/runner.json
+dsex7,dsex7,1,7,1,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,否,,1,,实验/raw/dsex7/runner.json
+dst45,dst45,2,4 / 5,2,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,323.477910,0,ceval × 128　group × 30　gsm × 64　regular × 36,实验/raw/dst45/runner.json
+e13,e13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,77.372335,0,regular × 36　style × 24,实验/raw/e13/runner.json
+e215,e215,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,120.953427,0,edge × 155,实验/raw/e215/runner.json
+e223,e223,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,139.726070,0,edge × 155,实验/raw/e223/runner.json
+e315,e315,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,122.179962,0,edge × 155,实验/raw/e315/runner.json
+e323,e323,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,137.194741,0,edge × 155,实验/raw/e323/runner.json
+eb15,eb15,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,94.894302,0,edge × 155,实验/raw/eb15/runner.json
+eb23,eb23,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,108.927298,0,edge × 155,实验/raw/eb23/runner.json
+epg45,epg45,2,4 / 5,2,1,,models/ds16_perm,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,288.912813,0,ceval × 128　group × 30　gsm × 64　regular × 36,实验/raw/epg45/runner.json
+ept23a,ept23a,2,2 / 3,2,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,287.940187,0,ceval × 1346　group × 30　gsm × 1319　regular × 36,实验/raw/ept23a/runner.json
+ept23b,ept23b,2,2 / 3,2,1,,models/ds16_perm,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,289.678088,0,ceval × 1346　group × 30　gsm × 1319　regular × 36,实验/raw/ept23b/runner.json
+ept23c,ept23c,2,2 / 3,2,1,,models/ds16_select,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,290.957624,0,ceval × 1346　group × 30　gsm × 1319　regular × 36,实验/raw/ept23c/runner.json
+ev23,ev23,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,timeworker.Trace,是,111.679652,0,slices × 16　steps_0 × 384　steps_1 × 384,实验/raw/ev23/runner.json
+evs23,evs23,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,timeworker.Trace,是,139.474071,0,slices × 16　steps_0 × 384　steps_1 × 384,实验/raw/evs23/runner.json
+evs67,evs67,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,timeworker.Trace,是,141.733190,0,slices × 16　steps_0 × 384　steps_1 × 384,实验/raw/evs67/runner.json
+ex2a,ex2a,1,2,1,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,270.645055,0,routing × 60,实验/raw/ex2a/runner.json
+ex2b,ex2b,1,2,1,1,,models/ds16_perm,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,267.427685,0,routing × 60,实验/raw/ex2b/runner.json
+fail2_h1b2m0,h1b2m0,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,否,,1,,实验/raw/fail2_h1b2m0/runner.json
+fail3_h1b2m0,h1b2m0,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,否,,1,,实验/raw/fail3_h1b2m0/runner.json
+fail_h1b2m0,h1b2m0,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,否,,1,,实验/raw/fail_h1b2m0/runner.json
+fair15,fair15,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,8192,2048,,,,是,91.151639,0,quota × 36,实验/raw/fair15/runner.json
+fieldtest_opt,fieldtest_opt,2,14 / 15,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,134.706082,0,test × 12,实验/raw/fieldtest_opt/runner.json
+fieldtest_ref,fieldtest_ref,2,14 / 15,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,108.658128,0,test × 12,实验/raw/fieldtest_ref/runner.json
+fifo6,fifo6,1,6,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,8192,2048,,,worker.LabWorker,是,95.419817,0,admission × 24,实验/raw/fifo6/runner.json
+fifo7,fifo7,1,7,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,8192,2048,,,worker.LabWorker,是,95.425962,0,admission × 24,实验/raw/fifo7/runner.json
+fmtDense,fmtDense,1,2,1,1,,models/gl9,98794d8150da03ca7b,bfloat16,,16,8192,4096,,,,是,83.392082,0,gsm × 1319,实验/raw/fmtDense/runner.json
+fmtSparse,fmtSparse,1,2,1,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,281.812813,0,gsm × 1319,实验/raw/fmtSparse/runner.json
+fmtText,fmtText,1,2,1,1,,models/k16text,af3810295de6b08232,bfloat16,,16,8192,4096,,,,是,271.904552,0,gsm × 1319,实验/raw/fmtText/runner.json
+front6,front6,1,6,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,94.897665,0,regular × 36　rep_b × 36　rep_c × 36,实验/raw/front6/runner.json
+front67,front67,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,108.411070,0,regular × 36　rep_b × 36　rep_c × 36,实验/raw/front67/runner.json
+front8r,front8r,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.428859,0,regular × 36　rep_b × 36　rep_c × 36,实验/raw/front8r/runner.json
+frontj6,frontj6,1,6,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,120.424600,0,regular × 36　rep_b × 36　rep_c × 36,实验/raw/frontj6/runner.json
+frontj67,frontj67,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,137.968688,0,regular × 36　rep_b × 36　rep_c × 36,实验/raw/frontj67/runner.json
+frontj8,frontj8,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,136.958298,0,regular × 36　rep_b × 36　rep_c × 36,实验/raw/frontj8/runner.json
+frontjoct,frontjoct,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,137.201916,0,regular × 36　rep_b × 36　rep_c × 36,实验/raw/frontjoct/runner.json
+frontoct,frontoct,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,111.419137,0,regular × 36　rep_b × 36　rep_c × 36,实验/raw/frontoct/runner.json
+g13,g13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,96.922191,0,regular × 36　style × 24,实验/raw/g13/runner.json
+gg9,gg9,1,9,1,1,,models/gl9,98794d8150da03ca7b,bfloat16,,16,8192,4096,,,,是,106.660768,0,ceval × 128　gsm × 64　test × 12,实验/raw/gg9/runner.json
+guard6lean,guard6lean,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,moepipe.Lean,是,274.615171,0,format × 12,实验/raw/guard6lean/runner.json
+gw13,gw13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,74.128316,0,regular × 36　style × 24,实验/raw/gw13/runner.json
+h1b0m0,h1b0m0,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,92.142840,0,hold × 54,实验/raw/h1b0m0/runner.json
+h1b0m2,h1b0m2,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,121.725620,0,hold × 54,实验/raw/h1b0m2/runner.json
+h1b0m3,h1b0m3,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,124.206753,0,hold × 54,实验/raw/h1b0m3/runner.json
+h1b1m0,h1b1m0,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,95.657982,0,hold × 54,实验/raw/h1b1m0/runner.json
+h1b1m2,h1b1m2,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,123.181145,0,hold × 54,实验/raw/h1b1m2/runner.json
+h1b1m3,h1b1m3,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,125.204226,0,hold × 54,实验/raw/h1b1m3/runner.json
+h1b2m0,h1b2m0,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,95.152564,0,hold × 54,实验/raw/h1b2m0/runner.json
+h1b2m2,h1b2m2,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,120.921738,0,hold × 54,实验/raw/h1b2m2/runner.json
+h1b2m3,h1b2m3,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,121.930323,0,ceval × 1346　gsm × 1319　hold × 54,实验/raw/h1b2m3/runner.json
+h2b0m0,h2b0m0,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,109.420022,0,hold × 54,实验/raw/h2b0m0/runner.json
+h2b0m2,h2b0m2,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,138.201205,0,hold × 54,实验/raw/h2b0m2/runner.json
+h2b0m3,h2b0m3,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,139.453804,0,hold × 54,实验/raw/h2b0m3/runner.json
+h2b1m0,h2b1m0,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,116.471815,0,hold × 54,实验/raw/h2b1m0/runner.json
+h2b1m2,h2b1m2,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,138.234615,0,hold × 54,实验/raw/h2b1m2/runner.json
+h2b1m3,h2b1m3,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,137.952500,0,hold × 54,实验/raw/h2b1m3/runner.json
+h2b2m0,h2b2m0,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.682700,0,hold × 54,实验/raw/h2b2m0/runner.json
+h2b2m2,h2b2m2,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,138.457325,0,hold × 54,实验/raw/h2b2m2/runner.json
+h2b2m3,h2b2m3,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,139.719256,0,ceval × 1346　gsm × 1319　hold × 54,实验/raw/h2b2m3/runner.json
+h4b0m0,h4b0m0,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,111.670892,0,hold × 54,实验/raw/h4b0m0/runner.json
+h4b0m2,h4b0m2,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,140.461563,0,hold × 54,实验/raw/h4b0m2/runner.json
+h4b0m3,h4b0m3,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,141.219545,0,hold × 54,实验/raw/h4b0m3/runner.json
+h4b1m0,h4b1m0,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.411977,0,hold × 54,实验/raw/h4b1m0/runner.json
+h4b1m2,h4b1m2,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,138.958242,0,hold × 54,实验/raw/h4b1m2/runner.json
+h4b1m3,h4b1m3,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,138.191678,0,hold × 54,实验/raw/h4b1m3/runner.json
+h4b2m0,h4b2m0,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,113.190836,0,hold × 54,实验/raw/h4b2m0/runner.json
+h4b2m2,h4b2m2,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,143.448321,0,hold × 54,实验/raw/h4b2m2/runner.json
+h4b2m3,h4b2m3,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,139.204789,0,ceval × 1346　gsm × 1319　hold × 54,实验/raw/h4b2m3/runner.json
+h8b0m0,h8b0m0,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,112.208147,0,hold × 54,实验/raw/h8b0m0/runner.json
+h8b0m2,h8b0m2,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,137.955468,0,hold × 54,实验/raw/h8b0m2/runner.json
+h8b0m3,h8b0m3,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,139.204638,0,hold × 54,实验/raw/h8b0m3/runner.json
+h8b1m0,h8b1m0,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,112.923150,0,hold × 54,实验/raw/h8b1m0/runner.json
+h8b1m2,h8b1m2,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,136.713427,0,hold × 54,实验/raw/h8b1m2/runner.json
+h8b1m3,h8b1m3,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,137.696503,0,hold × 54,实验/raw/h8b1m3/runner.json
+h8b2m0,h8b2m0,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,111.423655,0,hold × 54,实验/raw/h8b2m0/runner.json
+h8b2m2,h8b2m2,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,137.451190,0,hold × 54,实验/raw/h8b2m2/runner.json
+h8b2m3,h8b2m3,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,cworker.Fused,是,139.697973,0,ceval × 1346　gsm × 1319　hold × 54,实验/raw/h8b2m3/runner.json
+hb1q,hb1q,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,92.911142,0,ceval × 1346　gsm × 1319,实验/raw/hb1q/runner.json
+hb2q,hb2q,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.415046,0,ceval × 1346　gsm × 1319,实验/raw/hb2q/runner.json
+hb4q,hb4q,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.925529,0,ceval × 1346　gsm × 1319,实验/raw/hb4q/runner.json
+hb8q,hb8q,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,109.428636,0,ceval × 1346　gsm × 1319,实验/raw/hb8q/runner.json
+interrupted/book14,book14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,否,,1,,实验/raw/interrupted/book14/runner.json
+interrupted/nat2x4,nat2x4,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,否,,1,,实验/raw/interrupted/nat2x4/runner.json
+interrupted/nat2x6,nat2x6,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,否,,-15,,实验/raw/interrupted/nat2x6/runner.json
+interrupted/nat2x8,nat2x8,2,8 / 9,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,否,,0,,实验/raw/interrupted/nat2x8/runner.json
+interrupted/plain14,plain14,2,14 / 15,1,2,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,否,,1,,实验/raw/interrupted/plain14/runner.json
+interrupted/plain23,plain23,2,2 / 3,1,2,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,否,,1,,实验/raw/interrupted/plain23/runner.json
+interrupted/plain23r,plain23r,2,2 / 3,1,2,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,否,,1,,实验/raw/interrupted/plain23r/runner.json
+interrupted/t_b67,t_b67,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.163339,manual shutdown after interrupted client,regular × 27,实验/raw/interrupted/t_b67/runner.json
+interrupted/t_ref,t_ref,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,160.238725,0,ceval × 1346　gsm × 281　regular × 36　style × 24,实验/raw/interrupted/t_ref/runner.json
+interrupted/tr_b,tr_b,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,timeworker.Trace,否,,1,,实验/raw/interrupted/tr_b/runner.json
+kc14,kc14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,65536,4096,,,worker.LabWorker,是,102.174768,0,context × 36　prefix × 120　search × 80,实验/raw/kc14/runner.json
+kk2,kk2,1,2,1,1,,models/k16text,af3810295de6b08232,bfloat16,,16,8192,4096,,,,是,315.961328,0,ceval × 128　gsm × 64　test × 12,实验/raw/kk2/runner.json
+km13,km13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,worker.LabWorker,是,136.738819,0,ceval × 1346　group × 30　gsm × 1319　recheck × 48　regular × 36　style × 24,实验/raw/km13/runner.json
+kmtp9,kmtp9,1,9,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,worker.LabWorker,是,125.453865,0,gsm_screen × 64　regular × 36,实验/raw/kmtp9/runner.json
+kvopen15,kvopen15,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,worker.LabWorker,是,101.406704,0,gsm_screen × 64　test × 12,实验/raw/kvopen15/runner.json
+kvsync15,kvsync15,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,worker.LabWorker,是,122.690689,0,gsm_screen × 64　test × 12,实验/raw/kvsync15/runner.json
+kw10,kw10,1,10,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,,,worker.LabWorker,是,104.185410,0,ceval × 1346　gsm × 1319　gsm_screen × 64　regular × 36,实验/raw/kw10/runner.json
+kw13,kw13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,,,worker.LabWorker,是,115.423136,0,regular × 36　style × 24,实验/raw/kw13/runner.json
+lb14,lb14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,131072,4096,,,,是,94.646701,0,far × 60,实验/raw/lb14/runner.json
+lean14,lean14,2,14 / 15,1,2,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,ppworker.Lean,是,104.184682,0,ceval_screen × 128　group × 30　gsm_screen × 64　strong × 24,实验/raw/lean14/runner.json
+lean23,lean23,2,2 / 3,1,2,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,ppworker.Lean,是,102.682815,0,ceval_screen × 128　group × 30　gsm_screen × 64　strong × 24,实验/raw/lean23/runner.json
+lean6d,lean6d,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,moepipe.Lean,是,272.889838,0,ceval × 1346　strong × 24,实验/raw/lean6d/runner.json
+lean8d,lean8d,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,1,8,11 / 12 / 12 / 12 / 12 / 12 / 12 / 11,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,moepipe.Lean,是,268.904971,0,ceval × 1346　strong × 24,实验/raw/lean8d/runner.json
+live11,live11,1,11,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,causal.LiveWorker,是,132.704377,0,ceval × 1346　gsm × 1319　gsm_screen × 64　regular × 36　style × 24,实验/raw/live11/runner.json
+live13,live13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,causal.LiveWorker,是,141.224950,0,ceval × 1346　group × 30　gsm × 1319　regular × 36　style × 24,实验/raw/live13/runner.json
+lk14,lk14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,131072,4096,,,worker.LabWorker,是,105.444831,0,far × 60,实验/raw/lk14/runner.json
+load6lean,load6lean,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,moepipe.Lean,是,429.120088,0,pressure × 10,实验/raw/load6lean/runner.json
+load6orig,load6orig,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,277.396625,0,pressure × 10,实验/raw/load6orig/runner.json
+local23a,local23a,2,2 / 3,2,1,,$T/models/state2,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,91.175801,0,ceval_screen × 128　gsm_screen × 64　test × 12,实验/raw/local23a/runner.json
+local23b,local23b,2,2 / 3,2,1,,$T/models/state2,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,89.639176,0,test × 12,实验/raw/local23b/runner.json
+long14,long14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,是,96.915676,0,context × 36　prefix × 120　search × 80,实验/raw/long14/runner.json
+main42,main42,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,4,2,47 / 47,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,330.664560,0,ceval × 1346　strong × 24,实验/raw/main42/runner.json
+main6d,main6d,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,277.621099,0,ceval × 1346　strong × 24,实验/raw/main6d/runner.json
+main8d,main8d,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,1,8,11 / 12 / 12 / 12 / 12 / 12 / 12 / 11,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,262.130575,0,ceval × 1346　strong × 24,实验/raw/main8d/runner.json
+main8e,main8e,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,1,8,12 / 12 / 12 / 11 / 12 / 12 / 12 / 11,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,275.148611,0,ceval × 1346　strong × 24,实验/raw/main8e/runner.json
+mainEP,mainEP,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,433.900666,0,ceval × 1346　gsm × 1319　regular × 36　strong × 24,实验/raw/mainEP/runner.json
+mainTP,mainTP,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,498.705322,0,ceval × 1346　gsm × 1319　regular × 36　strong × 24,实验/raw/mainTP/runner.json
+make23,make23,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,localstore.Store,是,128.201353,0,test × 12,实验/raw/make23/runner.json
+max8x4,max8x4,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,32,8192,4096,,,layoutworker.Layout,是,113.685689,0,,实验/raw/max8x4/runner.json
+meter6lean,meter6lean,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,moepipe.Lean,是,274.368071,0,meter × 6,实验/raw/meter6lean/runner.json
+meter6orig,meter6orig,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,278.900153,0,meter × 6,实验/raw/meter6orig/runner.json
+nat2x10,nat2x10,2,10 / 11,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,118.217183,0,,实验/raw/nat2x10/runner.json
+nat4x4,nat4x4,4,4 / 5 / 6 / 7,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,114.680280,0,,实验/raw/nat4x4/runner.json
+nat4x8,nat4x8,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,113.431646,0,,实验/raw/nat4x8/runner.json
+nat8x4,nat8x4,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,110.922043,0,,实验/raw/nat8x4/runner.json
+no7,no7,1,7,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,8,32768,4096,,,worker.LabWorker,是,93.400042,0,dialogs × 24　test × 8,实验/raw/no7/runner.json
+noc14,noc14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,是,94.667691,0,context × 36　prefix × 120　search × 80,实验/raw/noc14/runner.json
+nt2x4,nt2x4,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,112.183591,0,,实验/raw/nt2x4/runner.json
+nt2x6,nt2x6,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,否,,1,,实验/raw/nt2x6/runner.json
+ob4b,ob4b,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.924689,0,ceval × 1346　gsm × 1319　rep_b × 36　rep_c × 36,实验/raw/ob4b/runner.json
+oct4,oct4,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,165.736766,0,group × 30　regular × 36　style × 24,实验/raw/oct4/runner.json
+octm4,octm4,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,156.988465,0,group × 30　regular × 36　style × 24,实验/raw/octm4/runner.json
+oj4b,oj4b,8,4 / 5 / 6 / 7 / 8 / 9 / 10 / 11,8,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,137.962518,0,ceval × 1346　gsm × 1319　rep_b × 36　rep_c × 36　soak × 136,实验/raw/oj4b/runner.json
+orig23a,orig23a,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,90.885378,0,ceval_screen × 128　gsm_screen × 64　test × 12,实验/raw/orig23a/runner.json
+orig23b,orig23b,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,90.923366,0,test × 12,实验/raw/orig23b/runner.json
+p2x10a1,p2x10a1,2,10 / 11,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,111.685104,0,,实验/raw/p2x10a1/runner.json
+p2x4a1,p2x4a1,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,111.918422,0,,实验/raw/p2x4a1/runner.json
+p2x6a1,p2x6a1,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,否,,1,,实验/raw/p2x6a1/runner.json
+p2x6a2,p2x6a2,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,111.669591,0,,实验/raw/p2x6a2/runner.json
+p2x8a1,p2x8a1,2,8 / 9,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,layoutworker.Layout,是,109.918288,0,,实验/raw/p2x8a1/runner.json
+pc23,pc23,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,112.420201,0,group × 30　strong × 24,实验/raw/pc23/runner.json
+pkg_opt,pkg_opt,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,122.438168,0,test × 12,实验/raw/pkg_opt/runner.json
+pkg_ref,pkg_ref,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,91.646522,0,test × 12,实验/raw/pkg_ref/runner.json
+pkgpool_ref,pkgpool_ref,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,8,16384,4096,,,worker.LabWorker,否,,1,,实验/raw/pkgpool_ref/runner.json
+plain14r,plain14r,2,14 / 15,1,2,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,102.670626,0,ceval_screen × 128　group × 30　gsm_screen × 64　strong × 24,实验/raw/plain14r/runner.json
+pool6,pool6,1,6,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,8,16384,4096,,,worker.LabWorker,是,92.403084,0,events × 322　pool × 30,实验/raw/pool6/runner.json
+poolaudit_opt,poolaudit_opt,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,8,16384,4096,,,worker.LabWorker,是,91.162829,0,events × 247　pool × 30,实验/raw/poolaudit_opt/runner.json
+poolaudit_ref,poolaudit_ref,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,8,16384,4096,,,worker.LabWorker,是,93.664353,0,events × 322　pool × 30,实验/raw/poolaudit_ref/runner.json
+poolk6,poolk6,1,6,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,8,16384,4096,,,worker.LabWorker,是,93.148579,0,events × 247　pool × 30,实验/raw/poolk6/runner.json
+pp24a,pp24a,2,4 / 5,1,2,24 / 40,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,107.430516,0,group × 30　strong × 24,实验/raw/pp24a/runner.json
+pp32a,pp32a,2,4 / 5,1,2,32 / 32,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,105.163462,0,group × 30　strong × 24,实验/raw/pp32a/runner.json
+pp34a,pp34a,2,4 / 5,1,2,34 / 30,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,103.411965,0,group × 30　strong × 24,实验/raw/pp34a/runner.json
+pp40a,pp40a,2,4 / 5,1,2,40 / 24,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,104.662391,0,group × 30　strong × 24,实验/raw/pp40a/runner.json
+prio6,prio6,1,6,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,8192,2048,,,worker.LabWorker,是,95.914225,0,admission × 24,实验/raw/prio6/runner.json
+prio7,prio7,1,7,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,8192,2048,,,worker.LabWorker,是,93.658433,0,admission × 24,实验/raw/prio7/runner.json
+q_b12,q_b12,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,112.685286,0,regular × 36　style × 24,实验/raw/q_b12/runner.json
+q_f8,q_f8,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,140.759374,0,ceval × 1346　group × 30　gsm × 1319　regular × 36　style × 24,实验/raw/q_f8/runner.json
+q_join8,q_join8,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,147.981883,0,ceval × 1346　group × 30　gsm × 1319　regular × 36　style × 24,实验/raw/q_join8/runner.json
+q_m12,q_m12,4,12 / 13 / 14 / 15,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,156.750888,0,regular × 36　style × 24,实验/raw/q_m12/runner.json
+q_pipe,q_pipe,4,12 / 13 / 14 / 15,2,2,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,154.515197,0,ceval × 1346　regular × 36　style × 24,实验/raw/q_pipe/runner.json
+q_ref,q_ref,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,154.506509,0,ceval × 1346　gsm × 1319　regular × 36　style × 24,实验/raw/q_ref/runner.json
+qb8b,qb8b,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,109.674968,0,rep_b × 36　rep_c × 36,实验/raw/qb8b/runner.json
+qj8b,qj8b,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,137.694032,0,rep_b × 36　rep_c × 36　soak × 136,实验/raw/qj8b/runner.json
+qlens4,qlens4,1,4,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,lensprobe.Inspect,是,123.688613,0,lens × 182　requests × 4,实验/raw/qlens4/runner.json
+qlense4,qlense4,1,4,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,lensprobe.Inspect,是,98.406507,0,lens × 190　requests × 4,实验/raw/qlense4/runner.json
+qproof13,qproof13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,8192,4096,mtp,2,roworacle.Check,是,123.435912,0,gsm_screen × 64　proof × 842　requests × 4,实验/raw/qproof13/runner.json
+r1011,r1011,2,10 / 11,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,138.206027,0,group × 30　strong × 24,实验/raw/r1011/runner.json
+r4base,r4base,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,113.436908,0,strong × 24,实验/raw/r4base/runner.json
+r4mtp,r4mtp,4,8 / 9 / 10 / 11,4,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,139.741429,0,strong × 24,实验/raw/r4mtp/runner.json
+r89,r89,2,8 / 9,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,140.238981,0,group × 30　strong × 24,实验/raw/r89/runner.json
+read14,read14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,是,94.910806,0,cn_lookup_all × 50　cn_lookup_three × 50　cn_qa_all × 50,实验/raw/read14/runner.json
+readk14,readk14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,65536,4096,,,worker.LabWorker,是,102.659243,0,cn_lookup_all × 50　cn_lookup_three × 50　cn_qa_all × 50,实验/raw/readk14/runner.json
+s_b3,s_b3,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,92.640370,normal stop by test controller,group × 30　regular × 36　style × 24,实验/raw/s_b3/runner.json
+s_ds27,s_ds27,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,dspark,7,,是,152.005467,0,ceval × 1346　group × 30　gsm × 1319　regular × 36　style × 24,实验/raw/s_ds27/runner.json
+s_f2,s_f2,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,122.678379,0,ceval × 1346　gsm × 1319　regular × 36　style × 24,实验/raw/s_f2/runner.json
+s_gate13,s_gate13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,switchw.Dispatch,是,98.421924,0,regular × 36　style × 24,实验/raw/s_gate13/runner.json
+s_join2,s_join2,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,120.709202,0,ceval × 1346　group × 30　gsm × 1319　regular × 36　style × 24,实验/raw/s_join2/runner.json
+s_k1,s_k1,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,1,,是,122.703433,0,group × 30　regular × 36　style × 24,实验/raw/s_k1/runner.json
+s_k2,s_k2,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,121.689330,0,group × 30　regular × 36　style × 24,实验/raw/s_k2/runner.json
+s_k3,s_k3,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,,是,125.675551,0,group × 30　regular × 36　style × 24,实验/raw/s_k3/runner.json
+s_k4,s_k4,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,4,,是,135.973362,0,group × 30　regular × 36　style × 24,实验/raw/s_k4/runner.json
+s_mtp,s_mtp,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,146.464964,0,regular × 36　style × 24,实验/raw/s_mtp/runner.json
+s_pair2,s_pair2,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,cworker.Fused,是,102.171577,0,regular × 36　style × 24,实验/raw/s_pair2/runner.json
+s_path13,s_path13,1,13,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,switchw.Dispatch,是,120.182065,0,ceval × 1346　regular × 36　style × 24,实验/raw/s_path13/runner.json
+s_ref,s_ref,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,104.917520,0,ceval × 1346　gsm × 1319　regular × 36　style × 24,实验/raw/s_ref/runner.json
+seq6lean,seq6lean,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,moepipe.Lean,是,275.643668,0,order235 × 20,实验/raw/seq6lean/runner.json
+seq6orig,seq6orig,6,4 / 5 / 6 / 7 / 8 / 9,1,6,15 / 16 / 16 / 16 / 16 / 15,$T/models/main235,0ecd5d6fe6f2db6739,bfloat16,,16,8192,4096,,,,是,352.724671,0,order235 × 20,实验/raw/seq6orig/runner.json
+seqbig,seqbig,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,8,16384,4096,,,worker.LabWorker,是,92.906046,0,events × 727　replay × 24,实验/raw/seqbig/runner.json
+seqcompact,seqcompact,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,8,16384,4096,,,worker.LabWorker,是,97.415899,0,events × 529　replay × 24,实验/raw/seqcompact/runner.json
+shares15,shares15,1,15,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,8192,2048,,,,是,91.151837,0,shares × 24,实验/raw/shares15/runner.json
+sj2b,sj2b,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,124.461256,0,rep_b × 36　rep_c × 36,实验/raw/sj2b/runner.json
+soak6,soak6,1,6,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,123.703115,0,regular × 36　soak × 296,实验/raw/soak6/runner.json
+sparseFull,sparseFull,1,14,1,1,,models/ds16,f346286b0f1c8b0442,bfloat16,,16,8192,4096,,,,是,273.716682,0,ceval × 1346　gsm × 1319　test × 12,实验/raw/sparseFull/runner.json
+sr10,sr10,1,10,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,127.211133,0,test × 12,实验/raw/sr10/runner.json
+sr11,sr11,1,11,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,125.986835,0,test × 12,实验/raw/sr11/runner.json
+sr2b,sr2b,1,2,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,93.896935,0,rep_b × 36　rep_c × 36,实验/raw/sr2b/runner.json
+sr8,sr8,1,8,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,125.459533,0,test × 12,实验/raw/sr8/runner.json
+sr9,sr9,1,9,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,125.461070,0,test × 12,实验/raw/sr9/runner.json
+switcha,switcha,2,2 / 3,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,141.708411,0,,实验/raw/switcha/runner.json
+switchb,switchb,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,139.454809,0,,实验/raw/switchb/runner.json
+switchc,switchc,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,139.223702,0,,实验/raw/switchc/runner.json
+syma215,syma215,2,2 / 15,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,140.979717,0,group × 30　regular × 36　style × 24,实验/raw/syma215/runner.json
+sys215,sys215,2,2 / 15,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,114.190294,0,group × 30　regular × 36　style × 24,实验/raw/sys215/runner.json
+t_b45,t_b45,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,109.176049,0,ceval × 1346　gsm × 1319　regular × 36　style × 24,实验/raw/t_b45/runner.json
+t_b67v,t_b67v,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,111.167003,0,group × 30　regular × 36　style × 24,实验/raw/t_b67v/runner.json
+t_f45,t_f45,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,138.213879,0,ceval × 1346　gsm × 1319　regular × 36　style × 24,实验/raw/t_f45/runner.json
+t_join45,t_join45,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,137.455950,0,ceval × 1346　group × 30　gsm × 1319　regular × 36　style × 24,实验/raw/t_join45/runner.json
+t_k1,t_k1,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,1,,是,137.723785,0,group × 30　regular × 36　style × 24,实验/raw/t_k1/runner.json
+t_k2,t_k2,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,137.714865,0,group × 30　regular × 36　style × 24,实验/raw/t_k2/runner.json
+t_k3,t_k3,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,3,,是,140.725947,0,group × 30　regular × 36　style × 24,实验/raw/t_k3/runner.json
+t_mtp,t_mtp,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,,是,169.997702,0,regular × 36　style × 24,实验/raw/t_mtp/runner.json
+t_pair45,t_pair45,2,4 / 5,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,cworker.Fused,是,116.694951,0,regular × 36　style × 24,实验/raw/t_pair45/runner.json
+t_pp67,t_pp67,2,6 / 7,1,2,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,120.956424,0,group × 30　regular × 36　style × 24,实验/raw/t_pp67/runner.json
+tb67b,tb67b,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,110.912481,0,rep_b × 36　rep_c × 36,实验/raw/tb67b/runner.json
+textFull,textFull,1,14,1,1,,models/k16text,af3810295de6b08232,bfloat16,,16,8192,4096,,,,是,285.170085,0,ceval × 1346　gsm × 1319　test × 12,实验/raw/textFull/runner.json
+tj67b,tj67b,2,6 / 7,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,137.731045,0,rep_b × 36　rep_c × 36　soak × 136,实验/raw/tj67b/runner.json
+toolsafe,toolsafe,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,106.658801,0,,实验/raw/toolsafe/runner.json
+tr_b2,tr_b2,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,timeworker.Trace,是,94.915303,0,slices × 16　steps_0 × 384,实验/raw/tr_b2/runner.json
+tr_blk,tr_blk,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,custom_class,4,timeworker.Trace,是,76.633220,0,slices × 16　steps_0 × 384,实验/raw/tr_blk/runner.json
+tr_d,tr_d,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,,,timeworker.Trace,是,80.887857,0,slices × 16　steps_0 × 384,实验/raw/tr_d/runner.json
+tr_join,tr_join,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,timeworker.Trace,是,121.931592,0,slices × 16　steps_0 × 384,实验/raw/tr_join/runner.json
+tr_k1,tr_k1,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,draft_model,1,timeworker.Trace,是,83.383645,0,slices × 16　steps_0 × 384,实验/raw/tr_k1/runner.json
+tr_k3,tr_k3,1,15,1,1,,$DENSE,7463bb0ea78315365e,bfloat16,,16,8192,4096,draft_model,3,timeworker.Trace,是,87.397526,0,slices × 16　steps_0 × 384,实验/raw/tr_k3/runner.json
+tr_m,tr_m,1,3,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,timeworker.Trace,是,121.186223,0,slices × 16　steps_0 × 384,实验/raw/tr_m/runner.json
+visionA,visionA,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,,,,是,117.696252,0,,实验/raw/visionA/runner.json
+visionM,visionM,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,4,24576,8192,mtp,2,,是,135.949483,0,,实验/raw/visionM/runner.json
+wire14,wire14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,是,95.674513,0,context × 36　prefix × 120　wire × 50,实验/raw/wire14/runner.json
+wirek14,wirek14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,turboquant_4bit_nc,16,65536,4096,,,worker.LabWorker,是,93.390511,0,context × 36　prefix × 120,实验/raw/wirek14/runner.json
+wiren14,wiren14,1,14,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,65536,4096,,,,是,92.895095,0,context × 36　prefix × 120,实验/raw/wiren14/runner.json
+wmtp8,wmtp8,1,8,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,worker.LabWorker,是,127.974843,0,ceval × 1346　gsm × 1319　gsm_screen × 64　regular × 36,实验/raw/wmtp8/runner.json
+x1lr,x1lr,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,95.402322,0,mathprefix × 22　newticket × 36,实验/raw/x1lr/runner.json
+x1lv,x1lv,1,12,1,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,119.427091,0,mathprefix × 22　newticket × 36,实验/raw/x1lv/runner.json
+x1sr,x1sr,1,12,1,1,,$T/models/middle,d0883072e01861ed0b,bfloat16,,16,8192,4096,,,,是,89.151743,0,ceval × 1346　gsm × 1319　mathprefix × 22　newticket × 36,实验/raw/x1sr/runner.json
+x1sv,x1sv,1,12,1,1,,$T/models/middle,d0883072e01861ed0b,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,141.484216,0,ceval × 1346　gsm × 1319　mathprefix × 22　newticket × 36,实验/raw/x1sv/runner.json
+x2lr,x2lr,2,14 / 15,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,,,,是,112.946948,0,mathprefix × 22　newticket × 36,实验/raw/x2lr/runner.json
+x2lv,x2lv,2,14 / 15,2,1,,$HYBRID,191e0af232104ed8b6,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,136.952697,0,mathprefix × 22　newticket × 36,实验/raw/x2lv/runner.json
+x2sr,x2sr,2,14 / 15,2,1,,$T/models/middle,d0883072e01861ed0b,bfloat16,,16,8192,4096,,,,是,123.954113,0,ceval × 1346　gsm × 1319　mathprefix × 22　newticket × 36,实验/raw/x2sr/runner.json
+x2sv,x2sv,2,14 / 15,2,1,,$T/models/middle,d0883072e01861ed0b,bfloat16,,16,8192,4096,mtp,2,cworker.Fused,是,136.983072,0,ceval × 1346　gsm × 1319　mathprefix × 22　newticket × 36,实验/raw/x2sv/runner.json

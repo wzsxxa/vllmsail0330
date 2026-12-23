@@ -1,0 +1,7 @@
+{
+ "osw": "https://github.com/xlang-ai/OSWorld/tree/c357695dc49cef6aef5c9fd80fd47e3dcc65764d",
+ "oslist": "https://github.com/xlang-ai/OSWorld/blob/c357695dc49cef6aef5c9fd80fd47e3dcc65764d/evaluation_examples/test_all.json",
+ "metric": "https://github.com/xlang-ai/OSWorld/tree/c357695dc49cef6aef5c9fd80fd47e3dcc65764d/desktop_env/evaluators/metrics",
+ "bench": "https://huggingface.co/datasets/zai-org/LongBench/tree/5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+ "sample": "https://github.com/xlang-ai/OSWorld/blob/c357695dc49cef6aef5c9fd80fd47e3dcc65764d/evaluation_examples/examples/libreoffice_calc/01b269ae-2111-4a07-81fd-3fcd711993b0.json"
+}

@@ -1,0 +1,2 @@
+# Preserve the exact bytes of experiment logs, tables and scripts on checkout.
+* -text

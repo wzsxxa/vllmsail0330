@@ -1,0 +1,2 @@
+(EngineCore pid=1668862) ERROR 12-23 01:08:23 [core.py:1584] ValueError: Selected backend AttentionBackendEnum.FLASH_ATTN is not valid for this configuration. Reason: ['head_size not supported', 'MLA not supported']
+ValueError: Selected backend AttentionBackendEnum.FLASH_ATTN is not valid for this configuration. Reason: ['head_size not supported', 'MLA not supported']

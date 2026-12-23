@@ -1,0 +1,24 @@
+{
+  "title": "第十一章 大模型加载与单卡图优化方案",
+  "pages": 75,
+  "captions": 90,
+  "figures": 30,
+  "tables": 60,
+  "equations": 13,
+  "headings": 71,
+  "paragraphs": 348,
+  "body_characters": 50318,
+  "word_links": 90,
+  "external_sources": 11,
+  "word_bookmarks": 160,
+  "font_files": 11,
+  "word_table_cells": 2282,
+  "pdf_fonts": 11,
+  "pdf_links": 95,
+  "pdf_body_bottom": [
+    618,
+    782
+  ],
+  "pdf_last_bottom": 317,
+  "issues": 0
+}

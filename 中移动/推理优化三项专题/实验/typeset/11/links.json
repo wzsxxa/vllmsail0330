@@ -1,0 +1,14 @@
+{
+ "dsTheory": "https://arxiv.org/abs/2607.05147",
+ "dsPackage": "https://huggingface.co/RedHatAI/Qwen3.8-27B-speculator.dspark/blob/a6d39edc9f33a280f82e39a705c04086e4e5b5ba/README.md",
+ "dsNotes": "https://github.com/vllm-project/speculators/blob/main/docs/user_guide/algorithms/dspark.md",
+ "gl9": "https://www.modelscope.cn/models/ZhipuAI/GLM-4-9B-0414",
+ "ds16": "https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V2-Lite-Chat",
+ "k16": "https://www.modelscope.cn/models/moonshotai/Kimi-VL-A3B-Instruct",
+ "q235": "https://www.modelscope.cn/models/Qwen/Qwen3-235B-A22B",
+ "g355": "https://www.modelscope.cn/models/ZhipuAI/GLM-4.5",
+ "d671": "https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V3",
+ "k1000": "https://www.modelscope.cn/models/moonshotai/Kimi-K2-Instruct",
+ "ceval": "https://huggingface.co/datasets/ceval/ceval-exam/tree/617524a00b307ff6f9933702f724131fe12ca7ce",
+ "gsm": "https://github.com/openai/grade-school-math/tree/master/grade_school_math/data"
+}

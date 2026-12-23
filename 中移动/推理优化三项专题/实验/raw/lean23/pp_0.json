@@ -1,0 +1,16 @@
+{
+ "rank": 0,
+ "enabled": false,
+ "first": true,
+ "tied": false,
+ "model_type": "qwen3_5_text",
+ "mm": true,
+ "constructor": "2ff3c5345c671d70fac29c4fa0b8b59f43ce8fe8798a4ad1dc00613638d69213",
+ "skipped": 0,
+ "weights": {
+  "language_model.model.embed_tokens.weight": [
+   248320,
+   5120
+  ]
+ }
+}

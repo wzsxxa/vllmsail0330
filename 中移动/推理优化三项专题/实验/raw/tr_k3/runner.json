@@ -1,0 +1,70 @@
+{
+  "tag": "tr_k3",
+  "cards": [
+    15
+  ],
+  "port": 28315,
+  "argv": [
+    "tr_k3",
+    "15",
+    "--mdl",
+    "DENSE",
+    "--port",
+    "28315",
+    "--spec",
+    "3",
+    "--draft",
+    "models/draft_aligned",
+    "--worker-cls",
+    "timeworker.Trace"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "$DENSE",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "28315",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--pipeline-parallel-size",
+    "1",
+    "--attention-backend",
+    "FLASH_ATTN",
+    "--enable-prefix-caching",
+    "--speculative-config",
+    "{\"method\": \"draft_model\", \"num_speculative_tokens\": 3, \"model\": \"models/draft_aligned\"}",
+    "--worker-cls",
+    "timeworker.Trace"
+  ],
+  "checkpoint": {
+    "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "15",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/tr_k3",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797957756.9220715,
+  "pid": 1599101,
+  "runner": 1599100,
+  "ready": 87.39752568583935,
+  "rc": 0,
+  "end_ts": 1797957870.3406374
+}

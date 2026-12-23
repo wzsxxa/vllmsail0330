@@ -1,0 +1,15 @@
+(Worker_TP0 pid=1764216) INFO 12-23 01:27:17 [default_loader.py:506] Loading weights took 5.05 seconds
+(Worker_TP0 pid=1764216) INFO 12-23 01:27:18 [model_runner.py:428] Model loading took 25.15 GiB memory and 7.632649 seconds
+(Worker_TP0 pid=1764216) INFO 12-23 01:27:18 [interface.py:1108] Setting attention block size to 784 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=1764215) INFO 12-23 01:27:18 [model_runner.py:428] Model loading took 25.15 GiB memory and 7.682585 seconds
+(Worker_TP1 pid=1764215) INFO 12-23 01:27:18 [interface.py:1108] Setting attention block size to 784 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP0 pid=1764216) INFO 12-23 01:27:28 [backends.py:1187] [backbone] Dynamo bytecode transform time: 8.76 s
+(Worker_TP1 pid=1764215) INFO 12-23 01:27:28 [backends.py:1187] [backbone] Dynamo bytecode transform time: 8.82 s
+(Worker_TP0 pid=1764216) INFO 12-23 01:27:29 [backends.py:417] [backbone] Compiling a graph for compile range (1, 4096) takes 0.76 s
+(Worker_TP1 pid=1764215) INFO 12-23 01:27:29 [backends.py:417] [backbone] Compiling a graph for compile range (1, 4096) takes 0.77 s
+(Worker_TP0 pid=1764216) INFO 12-23 01:27:35 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.09 GiB
+(Worker_TP1 pid=1764215) INFO 12-23 01:27:35 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.09 GiB
+(Worker_TP0 pid=1764216) INFO 12-23 01:27:35 [gpu_worker.py:772] Available KV cache memory: 55.03 GiB
+(EngineCore pid=1760646) INFO 12-23 01:27:35 [kv_cache_utils.py:1147] GPU KV cache size: 1,108,329 tokens, Maximum concurrency for 8,192 tokens per request: 135.29x
+(Worker_TP0 pid=1764216) INFO 12-23 01:27:38 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.09 GiB
+(Worker_TP1 pid=1764215) INFO 12-23 01:27:38 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.09 GiB

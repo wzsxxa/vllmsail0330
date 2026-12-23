@@ -1,0 +1,326 @@
+﻿章号,节,PDF 页码,图表编号,标题,正文源文件,数据键名,测量来源与说明
+11,11.1 单卡推理的时间开销与优化路线,1,表 11-1,未改动的 vLLM 在不同请求长度和并发量下的表现,typeset/11/01.txt,base11,s_ref/regular
+11,11.1 单卡推理的时间开销与优化路线,2,图 11-1,输入与输出长度变化时单请求各阶段的等待时间,typeset/11/01.txt,split11,s_ref/regular
+11,11.1 单卡推理的时间开销与优化路线,3,表 11-2,四次局部改动对输出吞吐的影响,typeset/11/01.txt,early11,g13 e13 d15 d_k3 s_k3 s_k4 s_ref s_pair2 · regular
+11,11.1 单卡推理的时间开销与优化路线,4,表 11-3,性能对照的共同条件与单独设置,typeset/11/01.txt,platform11,inventory/platform.json · s_ref/runner.json · measure.py · quality.py
+11,11.1 单卡推理的时间开销与优化路线,5,图 11-2,权重加载、请求执行与结果核验之间的关系,typeset/11/01.txt,structure11,checkpoint.py · host.py · cworker.py · measure.py · quality.py · block.py
+11,11.2 模型结构解析与分片权重加载,7,图 11-3,18 个权重分片中的主干参数与附加分支,typeset/11/02.txt,parts11,inventory/hybrid_tensors
+11,11.2 模型结构解析与分片权重加载,7,表 11-4,同一权重包内各部分的存储规模,typeset/11/02.txt,inventory11,inventory/hybrid.json
+11,11.2 模型结构解析与分片权重加载,8,表 11-5,分片索引与张量头部的解析开销,typeset/11/02.txt,scan11,inventory/hybrid.json · inventory/dense.json
+11,11.2 模型结构解析与分片权重加载,9,表 11-6,加载前检查对小型构造样本的判定,typeset/11/02.txt,guard11,inventory/guard.json · guard.py
+11,11.2 模型结构解析与分片权重加载,10,图 11-4,按张量读取与双缓冲传输的执行步骤,typeset/11/02.txt,staging11,checkpoint.py · readrun.py
+11,11.2 模型结构解析与分片权重加载,11,表 11-7,固定 64 MiB 分段上限时的权重读取和传输,typeset/11/02.txt,transfer11,inventory/load_hybrid
+11,11.2 模型结构解析与分片权重加载,11,表 11-8,双缓冲分段大小与两种模型的传输速度,typeset/11/02.txt,sizes11,inventory/load_hybrid · inventory/load_dense
+11,11.2 模型结构解析与分片权重加载,12,图 11-5,双缓冲容量变化对主机读取阶段的影响,typeset/11/02.txt,sizesfig11,inventory/load_hybrid · inventory/load_dense
+11,11.2 模型结构解析与分片权重加载,13,表 11-9,四套大规模检查点的索引和分片头核对结果,typeset/11/02.txt,large11,"inventory/{dense235, experts355, experts671, experts1000} · 模型索引 · guard"
+11,11.2 模型结构解析与分片权重加载,13,图 11-6,四套大规模检查点中各分片的有效数据量,typeset/11/02.txt,largeplot11,inventory/* · shards · 文件名按字典序
+11,11.2 模型结构解析与分片权重加载,14,表 11-10,索引总量字段与实际张量区间的对照,typeset/11/02.txt,largeextra11,inventory/*_guard.json · inventory/*.json
+11,11.3 按层生成执行计划与复用静态图,15,图 11-7,按权重、执行条件和请求状态组织单卡执行计划,typeset/11/03.txt,plan11,checkpoint.py · cworker.py · workbench.py · timeworker.py
+11,11.3 按层生成执行计划与复用静态图,16,表 11-11,图执行设置对服务启动各阶段的影响,typeset/11/03.txt,boot11,g13 e13 gw13 · runner.json 和 service.log
+11,11.3 按层生成执行计划与复用静态图,17,表 11-12,图执行与 Eager 在不同负载下的输出吞吐,typeset/11/03.txt,eager11,g13 e13 gw13 · regular
+11,11.3 按层生成执行计划与复用静态图,18,图 11-8,相同负载下图执行方式对 TPOT 的影响,typeset/11/03.txt,eagerfig11,g13 e13 gw13 · regular
+11,11.3 按层生成执行计划与复用静态图,19,表 11-13,残差与 RMSNorm 在普通执行下的单次用时,typeset/11/03.txt,norm11,inventory/micro_norm
+11,11.3 按层生成执行计划与复用静态图,20,表 11-14,固定目标地址时的显存增量和图回放时间,typeset/11/03.txt,reuse11,inventory/micro_norm
+11,11.3 按层生成执行计划与复用静态图,21,图 11-9,输入行数和执行方式对残差归一化融合收益的影响,typeset/11/03.txt,foldfig11,inventory/micro_norm
+11,11.4 单卡投影融合与低比特算子派发,23,表 11-15,两项输入投影合并前后的单次计算时间,typeset/11/04.txt,project11,inventory/micro_proj
+11,11.4 单卡投影融合与低比特算子派发,24,图 11-10,不同输出对齐方式下两组投影合并后的用时变化,typeset/11/04.txt,packfig11,inventory/micro_proj
+11,11.4 单卡投影融合与低比特算子派发,24,表 11-16,投影合并前后的服务吞吐与整批时间,typeset/11/04.txt,packservice11,s_ref s_pair2 · regular
+11,11.4 单卡投影融合与低比特算子派发,26,表 11-17,单行门控与上投影的增量显存、用时及误差,typeset/11/04.txt,lowpeak11,inventory/micro_low
+11,11.4 单卡投影融合与低比特算子派发,27,表 11-18,门控与上投影在不同输入行数下的计算时间,typeset/11/04.txt,lowmm11,inventory/micro_low
+11,11.4 单卡投影融合与低比特算子派发,27,图 11-11,四类投影在各输入行数下完整解包与融合计算的耗时比,typeset/11/04.txt,lowgrid11,inventory/micro_low
+11,11.4 单卡投影融合与低比特算子派发,28,图 11-12,单行、多行及敏感投影的计算路径,typeset/11/04.txt,cast11,量化专题/实验/scripts/adaptive.py · weights.py · lowbit.py
+11,11.4 单卡投影融合与低比特算子派发,28,表 11-19,自适应投影与四位 KV Cache 的参数转换记录,typeset/11/04.txt,lowstore11,kw13 km13 · conversion.json
+11,11.5 独立草稿模型的连续起草与批量验证,29,图 11-13,连续候选在不同失配位置下能够提交的输出,typeset/11/05.txt,accept11,贪心验证规则示例，字母仅作示意
+11,11.5 独立草稿模型的连续起草与批量验证,30,表 11-20,独立草稿接入时检查的 ID 范围与矩阵行数,typeset/11/05.txt,vocab11,inventory/draft.json · draft_pad.py
+11,11.5 独立草稿模型的连续起草与批量验证,31,表 11-21,独立草稿长度变化对六组请求的影响,typeset/11/05.txt,ar11,d15 d_k1 d_k3 · regular
+11,11.5 独立草稿模型的连续起草与批量验证,32,表 11-22,单路短请求中独立草稿的提议量和各位置接收量,typeset/11/05.txt,arpos11,d_k1 d_k3 · regular · delta
+11,11.5 独立草稿模型的连续起草与批量验证,33,表 11-23,全 Attention 对照模型单轮执行的设备耗时,typeset/11/05.txt,arclock11,tr_d tr_k1 tr_k3 tr_blk · steps_0 前四组报告请求的第 2 至 4 组
+11,11.5 独立草稿模型的连续起草与批量验证,33,图 11-14,相同目标模型下验证、起草及其余采样操作的设备时间,typeset/11/05.txt,arstep11,tr_d tr_k1 tr_k3 tr_blk · steps_0
+11,11.5 独立草稿模型的连续起草与批量验证,34,表 11-24,独立草稿在不同类型任务上的接收量与输出吞吐,typeset/11/05.txt,arstyles11,d15 d_k1 d_k3 · style
+11,11.5 独立草稿模型的连续起草与批量验证,34,图 11-15,独立草稿模型在四种任务上的输出吞吐变化,typeset/11/05.txt,arcost11,d15 d_k1 d_k3 · style
+11,11.6 原生 MTP 与 NextN 预测头的接入,36,表 11-25,原生预测头候选数量与可用容量的关系,typeset/11/06.txt,mtp11,s_b3 s_k1 s_k2 s_k3 s_k4 · regular · service.log
+11,11.6 原生 MTP 与 NextN 预测头的接入,37,表 11-26,主模型单路短请求中候选的连续接收情况,typeset/11/06.txt,mtppos11,s_k1 s_k2 s_k3 s_k4 · regular · delta
+11,11.6 原生 MTP 与 NextN 预测头的接入,37,图 11-16,每轮起草不同数量时接收到各候选位置的轮次占比,typeset/11/06.txt,mtpposfig11,s_k1 至 s_k4 · regular
+11,11.6 原生 MTP 与 NextN 预测头的接入,38,表 11-27,代码请求在不同并发与候选数下的输出吞吐,typeset/11/06.txt,mtpgroup11,s_b3 s_k1 s_k2 s_k3 s_k4 · group
+11,11.6 原生 MTP 与 NextN 预测头的接入,38,图 11-17,代码生成中候选数与并发共同变化时的吞吐增幅,typeset/11/06.txt,mtpeffect11,s_b3 至 s_k4 · group
+11,11.6 原生 MTP 与 NextN 预测头的接入,39,表 11-28,输入类型对两步原生预测的影响,typeset/11/06.txt,mtpstyle11,s_ref s_f2 · style
+11,11.6 原生 MTP 与 NextN 预测头的接入,40,表 11-29,主模型每轮设备用时与候选生成开销,typeset/11/06.txt,mtpclock11,tr_b2 tr_m tr_join · steps_0 第 2 至 4 组
+11,11.6 原生 MTP 与 NextN 预测头的接入,41,图 11-18,同一请求在两种生成方式下的流式输出过程,typeset/11/06.txt,stream11,s_ref s_f2 · regular · 第 1 批单路 128 / 128
+11,11.7 DSpark 整块预测与块内依赖处理,43,表 11-30,同一主模型两种预测方式在五类任务中的表现,typeset/11/07.txt,dswork11,s_b3 s_k2 s_ds27 · regular 512/128 · style
+11,11.7 DSpark 整块预测与块内依赖处理,43,图 11-19,七位并行预测在各任务中连续接收到不同位置的轮次占比,typeset/11/07.txt,dsdepth11,s_ds27 · regular · style
+11,11.7 DSpark 整块预测与块内依赖处理,44,图 11-20,代码生成请求增加时原生预测与并行预测的输出吞吐,typeset/11/07.txt,dsb11,s_b3 s_k2 s_k3 s_ds27 · group
+11,11.7 DSpark 整块预测与块内依赖处理,44,表 11-31,主模型接入原生预测头与并行预测器的资源和吞吐,typeset/11/07.txt,dscap11,s_b3 s_k2 s_ds27 · regular · service.log
+11,11.7 DSpark 整块预测与块内依赖处理,45,表 11-32,小型并行预测器的数据划分与监督窗口,typeset/11/07.txt,trset11,train/teacher · train/markov · train/extract
+11,11.7 DSpark 整块预测与块内依赖处理,47,图 11-21,四个位置的基础得分、块内修正与统一验证过程,typeset/11/07.txt,dslogic11,src/block.py · src/latent.py
+11,11.7 DSpark 整块预测与块内依赖处理,47,图 11-22,三种预测结构在各训练轮次的验证集连续命中数,typeset/11/07.txt,learn11,train/token · train/plain · train/markov · 验证集
+11,11.7 DSpark 整块预测与块内依赖处理,48,表 11-33,三种预测结构在独立测试请求中的连续命中数,typeset/11/07.txt,blockhit11,train/token · train/plain · train/markov · test
+11,11.7 DSpark 整块预测与块内依赖处理,48,图 11-23,加入 Markov 头后单个位置命中与连续命中的差距,typeset/11/07.txt,blockgap11,train/markov · test
+11,11.7 DSpark 整块预测与块内依赖处理,49,表 11-34,同一预测器改变 Markov 项系数后的连续命中,typeset/11/07.txt,toggle11,train/markov · test · weight
+11,11.7 DSpark 整块预测与块内依赖处理,49,图 11-24,八类测试请求中各预测结构平均连续命中的位置数,typeset/11/07.txt,bytask11,train/*_test · category 0 至 7
+11,11.7 DSpark 整块预测与块内依赖处理,50,表 11-35,连续置信度筛选对测试窗口的影响,typeset/11/07.txt,gate11,train/markov · test · curve
+11,11.7 DSpark 整块预测与块内依赖处理,51,表 11-36,新工单请求中的并行预测与服务吞吐,typeset/11/07.txt,blkspd11,d_orig d_sync d_k1 d_plain d_blk d_gate · domain
+11,11.7 DSpark 整块预测与块内依赖处理,51,表 11-37,更换提示与输出任务后的单路服务吞吐,typeset/11/07.txt,blktask11,d_orig d_k1 d_plain d_blk d_gate · regular 512/128 · style
+11,11.8 不同结构的服务接入与多位置验证故障定位,53,表 11-38,四种结构完成文本推理服务的装载记录,typeset/11/08.txt,family11,"inventory/{hybrid, gl9, ds16, k16} · s_ref gg9 ds15 kk2 / service.log"
+11,11.8 不同结构的服务接入与多位置验证故障定位,53,表 11-39,相同长度下四类模型的文本请求及小样本检查,typeset/11/08.txt,smoke11,s_ref regular · gg9 ds15 kk2 test · CE 前 128 · GSM 前 64
+11,11.8 不同结构的服务接入与多位置验证故障定位,54,表 11-40,四种文本服务在两套完整题集上的判定与回答长度限制,typeset/11/08.txt,whole11,s_ref denseFull sparseFull textFull · ceval gsm · env/archfull.sh · src/quality.py
+11,11.8 不同结构的服务接入与多位置验证故障定位,55,表 11-41,按原提示重新答题后检查末行格式与数值提取,typeset/11/08.txt,markers11,denseFull sparseFull textFull fmtDense fmtSparse fmtText · gsm · src/residue.py · env/tailstudy.sh
+11,11.8 不同结构的服务接入与多位置验证故障定位,56,表 11-42,按投影、KV Cache 与预测方式拆分的故障对照,typeset/11/08.txt,diag11,kw10 kmtp9 wmtp8 km13 live11 · regular · gsm_screen · km13 gsm[:64]
+11,11.8 不同结构的服务接入与多位置验证故障定位,57,图 11-25,各服务组合中单条请求最长连续重复段的中位数与最大值,typeset/11/08.txt,diagfig11,kw10 kmtp9 wmtp8 km13 live11 · regular · ids
+11,11.8 不同结构的服务接入与多位置验证故障定位,58,表 11-43,两种执行方式在第一处四位 Attention 的验证记录,typeset/11/08.txt,rowtrace11,qlens4 qlense4 · requests · lens · 最后 4 个独立请求
+11,11.8 不同结构的服务接入与多位置验证故障定位,58,图 11-26,输入 128 个 token 后实时序列长度与捕获分支所用长度,typeset/11/08.txt,rowtraceplot11,qlens4 qlense4 · lens · 128 token 输入
+11,11.8 不同结构的服务接入与多位置验证故障定位,59,图 11-27,多请求验证中各查询行的历史长度、页表和填充处理,typeset/11/08.txt,livegraph11,src/causal.py
+11,11.8 不同结构的服务接入与多位置验证故障定位,60,表 11-44,静态图回放中各类验证行的映射核验,typeset/11/08.txt,rowtest11,inventory/causal
+11,11.8 不同结构的服务接入与多位置验证故障定位,60,表 11-45,低比特与两步预测组合修复前后的完整题集结果,typeset/11/08.txt,recover11,s_ref wmtp8 kw10 km13 live11 live13 · ceval · gsm
+11,11.8 不同结构的服务接入与多位置验证故障定位,61,表 11-46,同一卡上低比特单步与逐行验证的有效服务吞吐,typeset/11/08.txt,recperf11,g13 kw13 live13 · regular
+11,11.9 单卡端到端对标与连续运行验证,62,表 11-47,单卡相同权重条件下投影合并与两步预测的分项结果,typeset/11/09.txt,ablation11,s_ref s_pair2 s_f2 s_join2 · regular
+11,11.9 单卡端到端对标与连续运行验证,63,表 11-48,固定输出总量下各组请求的累计用时,typeset/11/09.txt,delta11,s_ref s_join2 · regular · 各组 5 批相加
+11,11.9 单卡端到端对标与连续运行验证,64,表 11-49,单卡服务的首个 token、后续 token 与整批完成时间,typeset/11/09.txt,latencies11,s_ref s_join2 · regular · 客户端记录
+11,11.9 单卡端到端对标与连续运行验证,65,表 11-50,单卡更换巡检记录与启动顺序后的增幅复验,typeset/11/09.txt,replay11,s_ref s_join2 · regular · sr2b sj2b · rep_b · rep_c
+11,11.9 单卡端到端对标与连续运行验证,65,图 11-28,三组不同工单内容下各正式批次的单卡吞吐增幅,typeset/11/09.txt,repfig11,s_ref s_join2 · regular · sr2b sj2b · rep_b · rep_c
+11,11.9 单卡端到端对标与连续运行验证,66,表 11-51,改为按块读取响应后单卡六种负载的独立复测,typeset/11/09.txt,front11,front6 frontj6 · regular rep_b rep_c · buffer.py · measure.py
+11,11.9 单卡端到端对标与连续运行验证,67,表 11-52,固定输入后改变回答长度的单卡独立对照,typeset/11/09.txt,edge11,eb15 e215 e315 · edge.jsonl · sr2b / rep_b · src/edges.py
+11,11.9 单卡端到端对标与连续运行验证,68,表 11-53,单卡轮换启动顺序后各组吞吐增幅及达标批数,typeset/11/09.txt,hold11,h1b0m0 h1b0m2 h1b0m3 h1b1m0 h1b1m2 h1b1m3 h1b2m0 h1b2m2 h1b2m3 · hold · src/hold.py · env/hold.sh
+11,11.9 单卡端到端对标与连续运行验证,68,表 11-54,单卡各类负载采用两步与三步预测时的响应间隔,typeset/11/09.txt,refresh11,h1b0m2 h1b1m2 h1b2m2 h1b0m3 h1b1m3 h1b2m3 · hold · rows.t · service.log · src/buffer.py
+11,11.9 单卡端到端对标与连续运行验证,69,表 11-55,单卡综合配置与原版服务逐题对照,typeset/11/09.txt,switch11,s_ref s_join2 · ceval · gsm
+11,11.9 单卡端到端对标与连续运行验证,70,表 11-56,在相同卡组上重新部署原版与三步预测后的逐题核对,typeset/11/09.txt,stepquality11,hb1q h1b2m3 · ceval · gsm · src/quality.py
+11,11.9 单卡端到端对标与连续运行验证,70,表 11-57,全 Attention 对照模型反向启动试验中的性能与任务检查,typeset/11/09.txt,densecheck11,d0q d1q d3q dblq · regular · ceval · gsm
+11,11.9 单卡端到端对标与连续运行验证,71,表 11-58,单卡更换主干及请求内容后的相同工作量对照,typeset/11/09.txt,othertext11,x1lr x1lv x1sr x1sv · newticket · mathprefix · ceval · gsm · transfertext.py · checktext.sh
+11,11.9 单卡端到端对标与连续运行验证,72,表 11-59,单卡连续混合请求各组的吞吐与尾部延迟,typeset/11/09.txt,soaktb11,soak6 · soak
+11,11.9 单卡端到端对标与连续运行验证,73,图 11-29,同一进程连续切换负载时四种并发的短报告吞吐,typeset/11/09.txt,soakfig11,soak6 · soak · 128 / 128
+11,11.9 单卡端到端对标与连续运行验证,73,表 11-60,保持输入不变连续运行 320 轮后的吞吐与输出一致性,typeset/11/09.txt,fixed11,aged13 · sentinel · aging.py
+11,11.9 单卡端到端对标与连续运行验证,74,图 11-30,固定输入连续运行 320 轮时各并发量的吞吐变化,typeset/11/09.txt,ager11,aged13 · sentinel · aging.py
+13,13.1 多卡推理的性能瓶颈与对照方法,1,表 13-1,原版 vLLM 增加 TP 卡数后同批请求的输出吞吐,typeset/13/01.txt,scale13,s_ref t_b45 q_ref oct4 · runner.json · service.log · regular
+13,13.1 多卡推理的性能瓶颈与对照方法,2,图 13-1,不同并发量下增加 TP 卡数对每卡平均产出的影响,typeset/13/01.txt,cost13,s_ref t_b45 q_ref oct4 · runner.json · service.log · regular
+13,13.1 多卡推理的性能瓶颈与对照方法,2,表 13-2,相同输入和输出长度下各组服务的客户端时延,typeset/13/01.txt,lat13,s_ref t_b45 q_ref oct4 · runner.json · service.log · regular
+13,13.1 多卡推理的性能瓶颈与对照方法,3,表 13-3,卡数相同时改变切分或通信设置的结果,typeset/13/01.txt,mistake13,t_b67v t_pp67 q_b12 q_pipe · regular · c23 pc23 · strong
+13,13.1 多卡推理的性能瓶颈与对照方法,4,表 13-4,多卡推理测量条件及各项试验的固定因素,typeset/13/01.txt,terms13,inventory/platform.json · host.py · measure.py · quality.py · late.py · recover.py
+13,13.1 多卡推理的性能瓶颈与对照方法,5,图 13-2,多卡服务中参数归属、组内协同和请求分配的关系,typeset/13/01.txt,stack13,checkpoint.py · cworker.py · router.py · late.py · recover.py
+13,13.2 张量并行切分与本地计算,6,图 13-3,按中间通道对齐输入投影、输出投影和组合权重,typeset/13/02.txt,jointshape13,checkpoint.py · splitio.py · realmlp.py
+13,13.2 张量并行切分与本地计算,7,表 13-5,两类 Attention 层和 FFN 的权重矩阵切分,typeset/13/02.txt,shape13,inventory/hybrid.json · hybrid_tensors.jsonl · layoutworker.py
+13,13.2 张量并行切分与本地计算,7,表 13-6,FFN 的局部计算量与归约之前的输出大小,typeset/13/02.txt,act13,inventory/hybrid.json · hybrid_tensors.jsonl · 仅矩阵乘加，输出大小按隐藏宽度计算
+13,13.2 张量并行切分与本地计算,8,表 13-7,TP2 时组合投影逐段取值和直接等分的差异,typeset/13/02.txt,seg13,inventory/hybrid.json · hybrid_tensors.jsonl · splitio.py · in_proj_qkv.weight
+13,13.2 张量并行切分与本地计算,9,图 13-4,按完整头计算的每个 rank 的 Q、K、V 头数,typeset/13/02.txt,eight13,inventory/hybrid.json · hybrid_tensors.jsonl
+13,13.2 张量并行切分与本地计算,9,表 13-8,八张卡按三种方式分组后逐卡读取 Q、K、V 分片的核对结果,typeset/13/02.txt,layout13,inventory/*_check.json · p2x4a1 p2x6a2 p2x8a1 p2x10a1 nat4x4 nat4x8 nat8x4 · layoutcheck.py
+13,13.2 张量并行切分与本地计算,10,表 13-9,按原文件切分的文本权重与实际模型加载占用,typeset/13/02.txt,bytes13,inventory/hybrid.json · hybrid_tensors.jsonl · s_ref t_b45 q_ref · service.log
+13,13.2 张量并行切分与本地计算,11,表 13-10,各 rank 在 48 层中合并两个输入投影的实测开销,typeset/13/02.txt,pack13,s_pair2 t_join45 q_join8 octm4 · pair_*.json
+13,13.2 张量并行切分与本地计算,11,图 13-5,相同对齐粒度下补零行数相对于有效行数的比例,typeset/13/02.txt,pad13,s_pair2 t_join45 q_join8 octm4 · pair_*.json
+13,13.2 张量并行切分与本地计算,12,图 13-6,双卡执行时仅改变本地投影方式带来的输出吞吐变化,typeset/13/02.txt,inc13,t_b45 t_pair45 t_f45 t_join45 · regular
+13,13.3 按层切分与流水段的容量约束,13,表 13-11,双卡按层切分时前后两段的装载差异,typeset/13/03.txt,ppduo13,pp24a pp32a pp34a pp40a · runner.json · service.log · strong · group
+13,13.3 按层切分与流水段的容量约束,13,图 13-7,流水边界移动后输入端和输出端的模型装载占用,typeset/13/03.txt,ppdist13,pp24a pp32a pp34a pp40a · runner.json · service.log · strong · group
+13,13.3 按层切分与流水段的容量约束,14,图 13-8,相同的短请求使用不同流水边界时的单路和八路吞吐,typeset/13/03.txt,ppslow13,pp24a pp32a pp34a pp40a · runner.json · service.log · strong · group
+13,13.3 按层切分与流水段的容量约束,15,表 13-12,双卡改变流水边界后不同并发量的生成速度,typeset/13/03.txt,ppspeed13,pp24a pp32a pp34a pp40a · runner.json · service.log · strong · group
+13,13.3 按层切分与流水段的容量约束,16,表 13-13,对同一组请求使用层内并行或两段流水的对照,typeset/13/03.txt,pphyb13,t_b67v t_pp67 q_b12 q_pipe · regular
+13,13.3 按层切分与流水段的容量约束,16,表 13-14,四组公开检查点各层参数量与首尾附加权重,typeset/13/03.txt,bigseg13,inventory/ppplan.json · largeplan.py · 各模型所有分片头
+13,13.3 按层切分与流水段的容量约束,17,表 13-15,八段配置中调整边界前后的各段层数,typeset/13/03.txt,cutpoint13,inventory/ppplan.json · largeplan.py · 各模型所有分片头
+13,13.3 按层切分与流水段的容量约束,18,图 13-9,671B 检查点按层数分配及按字节调整后的八段容量,typeset/13/03.txt,cut13,inventory/ppplan.json · largeplan.py · 各模型所有分片头
+13,13.3 按层切分与流水段的容量约束,18,表 13-16,等层分段和按字节调整边界时最重一段的容量,typeset/13/03.txt,storage13,inventory/ppplan.json · largeplan.py · 各模型所有分片头
+13,13.3 按层切分与流水段的容量约束,19,表 13-17,前后两段各 32 层时去掉末段重复输入嵌入的结果,typeset/13/03.txt,clean13,plain14r lean14 · strong · service.log · pp_*.json
+13,13.3 按层切分与流水段的容量约束,20,表 13-18,235B 检查点各进程装载占用及服务启动时间,typeset/13/03.txt,real235,mainTP mainEP main42 main8e main8d main6d lean8d lean6d · service.log · runner.json · strong · ceval · env/suite235.sh · env/pipe235.sh · env/slim235.sh · inventory/share235.json
+13,13.3 按层切分与流水段的容量约束,21,图 13-10,相同分界下各流水段装载占用超出本段参数量的部分,typeset/13/03.txt,check235,mainTP mainEP main42 main8e main8d main6d lean8d lean6d · service.log · runner.json · strong · ceval · env/suite235.sh · env/pipe235.sh · env/slim235.sh · inventory/share235.json · inventory/ppplan.json
+13,13.3 按层切分与流水段的容量约束,22,表 13-19,同一完整检查点下首先提交的请求与预热后的稳态表现,typeset/13/03.txt,actual235,mainTP mainEP main42 main8e main8d main6d lean8d lean6d · service.log · runner.json · strong · ceval · env/suite235.sh · env/pipe235.sh · env/slim235.sh · inventory/share235.json
+13,13.3 按层切分与流水段的容量约束,23,表 13-20,六段流水处理长请求时的抢占次数和三批服务时间中位数,typeset/13/03.txt,pressure13,load6orig load6lean · pressure.jsonl · service.log · src/pressure235.py · env/pressure235.sh
+13,13.3 按层切分与流水段的容量约束,24,图 13-11,第一批 13 路中原服务停顿最久的一条请求与精简装载后的相同输入,typeset/13/03.txt,pause235,load6orig load6lean · pressure.jsonl · service.log · src/pressure235.py · env/pressure235.sh
+13,13.3 按层切分与流水段的容量约束,25,图 13-12,16 路同时提交时各条请求等待首个 token 的时间,typeset/13/03.txt,order235,load6orig load6lean · pressure.jsonl · service.log · src/pressure235.py · env/pressure235.sh
+13,13.3 按层切分与流水段的容量约束,26,表 13-21,同一批长输入在两次运行中从开头连续一致的回答数,typeset/13/03.txt,serial235,seq6orig seq6lean · order235.jsonl · src/order235.py · env/repeat235.sh
+13,13.3 按层切分与流水段的容量约束,27,表 13-22,相同长输入下完整答对的次数、逐行正确数和按单号核对的正确数,typeset/13/03.txt,meter235,meter6orig meter6lean · meter.jsonl · inventory/readingcards.json · src/meter235.py · env/meter235.sh
+13,13.3 按层切分与流水段的容量约束,28,表 13-23,先按单号排序再恢复提问次序时整份和逐项核对的变化,typeset/13/03.txt,sortrestore235,meter6orig meter6lean · meter.jsonl · spaced 和 shuffled · 按单号恢复用户次序
+13,13.3 按层切分与流水段的容量约束,28,表 13-24,按目标单号重新查找后各类上行量的核对结果,typeset/13/03.txt,digits235,meter6orig meter6lean · 逐组读取 answer · inventory/readingcards.json
+13,13.3 按层切分与流水段的容量约束,29,表 13-25,只限定每行格式和行数后相同输入的逐项核对结果,typeset/13/03.txt,form235,guard6lean · format.jsonl · src/format235.py · env/format235.sh
+13,13.3 按层切分与流水段的容量约束,30,表 13-26,相同提示下两组巡检表仅限位数与同时限制首位时的结果,typeset/13/03.txt,range235,bound6lean · range.jsonl · newcards.json · src/range235.py · env/range235.sh
+13,13.3 按层切分与流水段的容量约束,31,图 13-13,限制读数首位后每份巡检表中正确项数的变化,typeset/13/03.txt,rangeeffect235,bound6lean · range.jsonl · 每份 32 项 · 新正确数减只限位数的正确数
+13,13.4 按 rank 装载权重与分片一致性检查,32,表 13-27,按张量或整层归属确定每张卡的读取范围,typeset/13/04.txt,ranges13,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py
+13,13.4 按 rank 装载权重与分片一致性检查,32,图 13-14,先后改变切分和传输顺序对总传输量的影响,typeset/13/04.txt,transport13,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py
+13,13.4 按 rank 装载权重与分片一致性检查,33,表 13-28,三条分片路径从开始处理到最后一张卡完成的耗时,typeset/13/04.txt,split13,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py
+13,13.4 按 rank 装载权重与分片一致性检查,34,图 13-15,四卡并行装载在五轮试验中的全组完成时间,typeset/13/04.txt,splitcurve13,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py
+13,13.4 按 rank 装载权重与分片一致性检查,35,表 13-29,分片和传输阶段的设备临时空间与主机开销,typeset/13/04.txt,splitcost13,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py
+13,13.4 按 rank 装载权重与分片一致性检查,35,表 13-30,各卡缓冲区校验及首次制作本地连续分片的成本,typeset/13/04.txt,check13,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py
+13,13.4 按 rank 装载权重与分片一致性检查,36,图 13-16,四卡布局首次制作和多次重复装载的累计耗时估计,typeset/13/04.txt,pay13,split/tp45 · split/tp48 · split/pp45 · rt*.jsonl · splitio.py · TP4 中位耗时乘启动次数，首次制作单独加回
+13,13.4 按 rank 装载权重与分片一致性检查,37,表 13-31,原始分片与双卡专用分片的四次真实服务启动,typeset/13/04.txt,reload13,orig23a local23a local23b orig23b make23 · test · service.log · runner.json · split/state2.json
+13,13.4 按 rank 装载权重与分片一致性检查,37,表 13-32,两种实际装载改动前后的逐题答案和完整输出对照,typeset/13/04.txt,alike13,plain14r lean14 orig23a local23a · ceval_screen · gsm_screen
+13,13.5 跨卡通信、计算重叠与批量归约,38,表 13-33,相同消息大小下不同通信组的 AllReduce 耗时,typeset/13/05.txt,fabric13,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json
+13,13.5 跨卡通信、计算重叠与批量归约,39,图 13-17,不同设备组合的双卡归约耗时与 ICN2 双卡的比值,typeset/13/05.txt,link13,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json
+13,13.5 跨卡通信、计算重叠与批量归约,39,表 13-34,同一组四卡在不同集合通信操作上的实测开销,typeset/13/05.txt,collect13,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json
+13,13.5 跨卡通信、计算重叠与批量归约,40,表 13-35,双卡服务在两种设备组合下的实际输出吞吐,typeset/13/05.txt,topo13,t_b45 t_join45 sys215 syma215 · regular · inventory/topology.json
+13,13.5 跨卡通信、计算重叠与批量归约,41,表 13-36,四卡一次归约多段数据所节省的派发与新增的搬运,typeset/13/05.txt,contig13,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json
+13,13.5 跨卡通信、计算重叠与批量归约,41,图 13-18,各段原本连续和临时拼拆两种方法相对逐段归约的时间节省,typeset/13/05.txt,when13,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json
+13,13.5 跨卡通信、计算重叠与批量归约,42,表 13-37,四卡归约和独立矩阵计算的串行与异步排布,typeset/13/05.txt,async13,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json
+13,13.5 跨卡通信、计算重叠与批量归约,43,图 13-19,双卡、四卡和八卡上独立矩阵计算与归约重叠的时间节省,typeset/13/05.txt,overlap13,comm/ · c89 c810 c1011 c215 c8910 c8109 c811 · fabric.py · inventory/topology.json
+13,13.5 跨卡通信、计算重叠与批量归约,44,表 13-38,主模型第一层 FFN 在四组独立输入上的执行耗时,typeset/13/05.txt,ffn13,mlp/rev2 · mlp/rev4 · realmlp.py
+13,13.5 跨卡通信、计算重叠与批量归约,44,图 13-20,四卡 FFN 在四种排布下相对逐次同步的时间节省,typeset/13/05.txt,ffn13rate,mlp/rev2 · mlp/rev4 · realmlp.py
+13,13.5 跨卡通信、计算重叠与批量归约,45,表 13-39,各张卡上分组计算的数值与两种参照的差异,typeset/13/05.txt,sameffn13,mlp/rev2 · mlp/rev4 · realmlp.py
+13,13.5 跨卡通信、计算重叠与批量归约,46,表 13-40,相同输入下独立归约的组内一致性和精度对照,typeset/13/05.txt,order13,mlp/order4 · mlp/order2 · precision.py
+13,13.5 跨卡通信、计算重叠与批量归约,46,图 13-21,四卡在每种输入行数的四次试验中出现组内差异的次数,typeset/13/05.txt,rank13,mlp/order4 · mlp/order2 · precision.py
+13,13.5 跨卡通信、计算重叠与批量归约,47,表 13-41,四卡改变求和方式后处理四组输入的设备时间,typeset/13/05.txt,price13,mlp/order4 · mlp/order2 · precision.py
+13,13.6 多副本调度与跨卡负载均衡,48,表 13-42,固定四张卡时各副本布局的整组输出吞吐,typeset/13/06.txt,serve413,"routes/ · tp4base, tp4, dp2, dp4 · router.py · steady"
+13,13.6 多副本调度与跨卡负载均衡,48,图 13-22,固定四张物理卡时副本数量与整组服务吞吐的关系,typeset/13/06.txt,serves13,"routes/ · tp4base, tp4, dp2, dp4 · router.py"
+13,13.6 多副本调度与跨卡负载均衡,49,表 13-43,四张卡启用两步预测时各副本组合的尾部时延,typeset/13/06.txt,tails13,"routes/ · tp4base, tp4, dp2, dp4 · router.py · steady"
+13,13.6 多副本调度与跨卡负载均衡,50,图 13-23,长短请求按固定次序交替到达时四个副本分到的输出量,typeset/13/06.txt,pressurebygroup13,"routes/ · tp4base, tp4, dp2, dp4 · router.py · dp4_skew"
+13,13.6 多副本调度与跨卡负载均衡,51,表 13-44,请求长度混合与按固定顺序输入时的分流结果,typeset/13/06.txt,select13,"routes/ · tp4base, tp4, dp2, dp4 · router.py · mixed · skew"
+13,13.6 多副本调度与跨卡负载均衡,52,图 13-24,会话依赖、在途工作量和副本可用状态共同决定请求去向,typeset/13/06.txt,alloc13,"routes/ · tp4base, tp4, dp2, dp4 · router.py"
+13,13.6 多副本调度与跨卡负载均衡,52,表 13-45,八个会话各连续发起四轮请求时的前缀复用和总耗时,typeset/13/06.txt,affinity13,"routes/ · tp4base, tp4, dp2, dp4 · router.py · affinity"
+13,13.6 多副本调度与跨卡负载均衡,53,图 13-25,四个副本处理同批会话时不同轮次的 TTFT 中位数,typeset/13/06.txt,stay13,"routes/ · tp4base, tp4, dp2, dp4 · router.py · dp4_affinity"
+13,13.6 多副本调度与跨卡负载均衡,53,表 13-46,不启用预测时相同八卡按三种并行方式分组的结果,typeset/13/06.txt,spread13,routes/nat8x_steady · nat4x_steady · p2x_steady
+13,13.6 多副本调度与跨卡负载均衡,54,图 13-26,在途请求增加后八张卡采用不同分组时的首个 token 等待,typeset/13/06.txt,spreadd13,routes/nat8x_steady · nat4x_steady · p2x_steady
+13,13.6 多副本调度与跨卡负载均衡,54,表 13-47,同时提交 32 条请求时调整单实例序列上限的对照,typeset/13/06.txt,cap13,routes/nat8x_steady · routes/max8x4_steady · nat4x_steady · p2x_steady
+13,13.7 稀疏模型的专家负载与参数重排,55,表 13-48,留出请求在代表性稀疏层中的专家选择次数,typeset/13/07.txt,hot13,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py
+13,13.7 稀疏模型的专家负载与参数重排,56,表 13-49,不同专家分组数量下的平均偏差与较重层的偏差,typeset/13/07.txt,rangesmoe13,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py
+13,13.7 稀疏模型的专家负载与参数重排,57,图 13-27,按校准频率重新放置专家后两个阶段的平均负载偏差,typeset/13/07.txt,dispatch13,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py
+13,13.7 稀疏模型的专家负载与参数重排,57,图 13-28,两个专家组在各稀疏层的输入负载偏差,typeset/13/07.txt,depth13,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py
+13,13.7 稀疏模型的专家负载与参数重排,58,表 13-50,两组专家在不同类型的留出请求上的平均负载偏差,typeset/13/07.txt,types13,dex7/routing.jsonl · mapping/balance.jsonl · expertmap.py
+13,13.7 稀疏模型的专家负载与参数重排,58,表 13-51,同时检查两个阶段后保留的重排层及留出请求的负载偏差,typeset/13/07.txt,selected13,mapping/select.jsonl · selector.py
+13,13.7 稀疏模型的专家负载与参数重排,59,表 13-52,双卡重排时八个原始专家编号对应的新编号,typeset/13/07.txt,repmoe13,mapping/permutation2.json · mapping/verified.json
+13,13.7 稀疏模型的专家负载与参数重排,59,表 13-53,两张相同物理卡上三个稀疏模型部署方式的输出吞吐,typeset/13/07.txt,ep13,dst45 dse45 epg45 · regular
+13,13.7 稀疏模型的专家负载与参数重排,60,图 13-29,不同并发量下普通 TP 和两种 EP 方式处理代码任务的吞吐,typeset/13/07.txt,epgrp13,dst45 dse45 epg45 · group
+13,13.7 稀疏模型的专家负载与参数重排,60,表 13-54,稀疏模型小样本答题及两种 EP 布局的逐题差异,typeset/13/07.txt,eptest13,dst45 dse45 epg45 · ceval · gsm
+13,13.7 稀疏模型的专家负载与参数重排,61,表 13-55,重排前后按原编号比较同一输入位置选中的六个专家,typeset/13/07.txt,expair13,dex7 ex2a ex2b · mapping/permutation2.json · mapping/exchange.jsonl · exchange.py
+13,13.7 稀疏模型的专家负载与参数重排,61,表 13-56,第二组双卡使用三种专家顺序时的输出吞吐与完整题集得分,typeset/13/07.txt,selreal13,ept23a ept23b ept23c · regular · group · ceval · gsm · mapping/selectedok.json
+13,13.7 稀疏模型的专家负载与参数重排,62,表 13-57,结合原始专家顺序检查重排后逐题判分的变化,typeset/13/07.txt,selpair13,ept23a ept23b ept23c · regular · group · ceval · gsm · mapping/selectedok.json
+13,13.7 稀疏模型的专家负载与参数重排,62,表 13-58,切换专家放置方式后同一组八卡的吞吐及首个 token 到达时间,typeset/13/07.txt,eptp235,mainTP mainEP · regular · env/suite235.sh
+13,13.8 跨卡等待的定位和服务副本恢复,63,表 13-59,一次在 rank 0 推迟 5 ms 的四卡归约记录,typeset/13/08.txt,onefault13,mlp/hold4_r*.jsonl · late.py · pause=5 rep=0
+13,13.8 跨卡等待的定位和服务副本恢复,64,表 13-60,四卡轮换引入等待时三种定位方法命中的次数,typeset/13/08.txt,late13,mlp/hold4_r*.jsonl · late.py
+13,13.8 跨卡等待的定位和服务副本恢复,64,图 13-30,改变提交前的等待时间后各进程在归约调用内的耗时,typeset/13/08.txt,wait13,mlp/hold4_r*.jsonl · late.py
+13,13.8 跨卡等待的定位和服务副本恢复,65,表 13-61,连接建立之前注入单个失效地址的多副本分流测试,typeset/13/08.txt,refuse13,routes/dp2_fail · routes/dp4_fail · router.py
+13,13.8 跨卡等待的定位和服务副本恢复,66,表 13-62,两个双卡副本实际退出和恢复时的服务表现,typeset/13/08.txt,recover13,fault/switch.jsonl · recover.py · switcha switchb switchc
+13,13.8 跨卡等待的定位和服务副本恢复,67,图 13-31,退出前、旧地址重发、单副本运行和恢复后连续 16 批的输出吞吐,typeset/13/08.txt,cutover13,fault/switch.jsonl · recover.py · switcha switchb switchc
+13,13.9 同卡数端到端对照与持续运行结果,68,表 13-63,双卡在相同生成位置采集的单次迭代设备耗时,typeset/13/09.txt,evsteps13,ev23 evs23 · slices · steps_0 · steps_1 · timeworker.py
+13,13.9 同卡数端到端对照与持续运行结果,68,表 13-64,固定输出 192 个 token 时不同输入的候选采纳与服务表现,typeset/13/09.txt,uptake13,ev23 evs23 · slices · steps_0 · steps_1 · timeworker.py
+13,13.9 同卡数端到端对照与持续运行结果,69,表 13-65,不合并投影时双卡服务改变预测步数的实际结果,typeset/13/09.txt,width13,t_b67v t_k1 t_k2 t_k3 · regular
+13,13.9 同卡数端到端对照与持续运行结果,69,表 13-66,双卡相同权重条件下投影合并与两步预测的分项结果,typeset/13/09.txt,ablation13,t_b45 t_pair45 t_f45 t_join45 · regular
+13,13.9 同卡数端到端对照与持续运行结果,70,表 13-67,双卡服务的首个 token、后续 token 与整批完成时间,typeset/13/09.txt,latencies13,t_b45 t_join45 · regular · 客户端记录
+13,13.9 同卡数端到端对照与持续运行结果,70,表 13-68,同一组设备内不开启和开启投影合并与两步预测的输出吞吐,typeset/13/09.txt,wide13,t_b45 t_join45 regular · tb67b tj67b rep_b · tb67b tj67b rep_c · q_ref q_join8 regular · qb8b qj8b rep_b · qb8b qj8b rep_c · oct4 octm4 regular · ob4b oj4b rep_b · ob4b oj4b rep_c
+13,13.9 同卡数端到端对照与持续运行结果,71,图 13-32,第一组请求中双卡、四卡和八卡在六种输入输出组合下的吞吐增幅,typeset/13/09.txt,cardgain13,t_b45 t_join45 regular · tb67b tj67b rep_b · tb67b tj67b rep_c · q_ref q_join8 regular · qb8b qj8b rep_b · qb8b qj8b rep_c · oct4 octm4 regular · ob4b oj4b rep_b · ob4b oj4b rep_c
+13,13.9 同卡数端到端对照与持续运行结果,71,表 13-69,双卡更换巡检记录与启动顺序后的增幅复验,typeset/13/09.txt,replay13,t_b45 t_join45 · regular · tb67b tj67b · rep_b · rep_c
+13,13.9 同卡数端到端对照与持续运行结果,72,图 13-33,双卡三组对照中各批次的吞吐增幅及 20% 参照线,typeset/13/09.txt,repfig13,t_b45 t_join45 · regular · tb67b tj67b · rep_b · rep_c
+13,13.9 同卡数端到端对照与持续运行结果,72,表 13-70,九组对照中每组六种负载的增幅分布,typeset/13/09.txt,rerun13,t_b45 t_join45 regular · tb67b tj67b rep_b · tb67b tj67b rep_c · q_ref q_join8 regular · qb8b qj8b rep_b · qb8b qj8b rep_c · oct4 octm4 regular · ob4b oj4b rep_b · ob4b oj4b rep_c
+13,13.9 同卡数端到端对照与持续运行结果,72,表 13-71,单路输入 2048 个 token 时三批低于目标的记录,typeset/13/09.txt,low13,t_b45 t_join45 regular · tb67b tj67b rep_b · tb67b tj67b rep_c · q_ref q_join8 regular · qb8b qj8b rep_b · qb8b qj8b rep_c · oct4 octm4 regular · ob4b oj4b rep_b · ob4b oj4b rep_c · rep_b
+13,13.9 同卡数端到端对照与持续运行结果,73,表 13-72,服务配置不变时按块读取流式响应的独立复测,typeset/13/09.txt,front13,front67 frontj67 front8r frontj8 frontoct frontjoct · regular rep_b rep_c · buffer.py
+13,13.9 同卡数端到端对照与持续运行结果,73,表 13-73,固定输入后改变回答长度的双卡独立对照,typeset/13/09.txt,edge13,eb23 e223 e323 · edge.jsonl · tb67b / rep_b · src/edges.py
+13,13.9 同卡数端到端对照与持续运行结果,74,表 13-74,双卡轮换启动顺序后各组吞吐增幅及达标批数,typeset/13/09.txt,hold13,h2b0m0 h2b0m2 h2b0m3 h2b1m0 h2b1m2 h2b1m3 h2b2m0 h2b2m2 h2b2m3 · hold · src/hold.py · env/hold.sh
+13,13.9 同卡数端到端对照与持续运行结果,75,表 13-75,原版与两种预测步数在相同工单下的逐组和逐批比较,typeset/13/09.txt,repeatwide13,"h{2,4,8}b{0,1,2}m{0,2,3} · hold · env/hold.sh · src/hold.py"
+13,13.9 同卡数端到端对照与持续运行结果,75,表 13-76,输入和输出各 128 个 token采用两步与三步预测时的响应间隔,typeset/13/09.txt,refresh13,h2b0m2 h2b1m2 h2b2m2 h2b0m3 h2b1m3 h2b2m3 h4b0m2 h4b1m2 h4b2m2 h4b0m3 h4b1m3 h4b2m3 h8b0m2 h8b1m2 h8b2m2 h8b0m3 h8b1m3 h8b2m3 · hold · rows.t · service.log · src/buffer.py
+13,13.9 同卡数端到端对照与持续运行结果,76,表 13-77,双卡综合配置与原版服务逐题对照,typeset/13/09.txt,switch13,t_b45 t_join45 · ceval · gsm
+13,13.9 同卡数端到端对照与持续运行结果,76,表 13-78,四卡和八卡更改配置前后的逐题判定及输出一致性,typeset/13/09.txt,again13,q_ref q_join8 ob4b oj4b · ceval · gsm
+13,13.9 同卡数端到端对照与持续运行结果,76,表 13-79,在相同卡组上重新部署原版与三步预测后的逐题核对,typeset/13/09.txt,stepquality13,hb2q h2b2m3 hb4q h4b2m3 hb8q h8b2m3 · ceval · gsm · src/quality.py
+13,13.9 同卡数端到端对照与持续运行结果,77,表 13-80,双卡更换主干及请求内容后的相同工作量对照,typeset/13/09.txt,othertext13,x2lr x2lv x2sr x2sv · newticket · mathprefix · ceval · gsm · transfertext.py · checktext.sh
+13,13.9 同卡数端到端对照与持续运行结果,78,表 13-81,双卡连续混合请求各组的吞吐与尾部延迟,typeset/13/09.txt,soaktb13,tj67b · soak
+13,13.9 同卡数端到端对照与持续运行结果,78,图 13-34,双卡服务连续切换负载时各轮短报告的吞吐,typeset/13/09.txt,soakfig13,tj67b · soak · 128 / 128
+13,13.9 同卡数端到端对照与持续运行结果,79,表 13-82,三种卡数下持续轮换八种输入组合的完成情况,typeset/13/09.txt,steady13,tj67b qj8b oj4b · soak
+20,20.1 从一项表格操作看长上下文服务的等待,1,表 20-1,同一项表格填充任务两次成功执行的逐轮记录,typeset/20/01.txt,example20,visits/proofA_ref · proofA_opt · 01b269ae · compare_table
+20,20.1 从一项表格操作看长上下文服务的等待,1,图 20-1,同一份表格上选择、填充和保存三个动作的处理时间,typeset/20/01.txt,examline20,visits/proofA_ref · proofA_opt · 01b269ae · compare_table
+20,20.1 从一项表格操作看长上下文服务的等待,2,表 20-2,不复用已有输入时增加上下文长度对等待时间的影响,typeset/20/01.txt,waiting20,noc14 long14 kc14 · context · measure.py
+20,20.1 从一项表格操作看长上下文服务的等待,3,图 20-2,相同输出长度下第一次响应与完整回答所需的时间,typeset/20/01.txt,waitctx20,noc14 long14 kc14 · context · measure.py
+20,20.1 从一项表格操作看长上下文服务的等待,3,表 20-3,同一组 56 项任务按是否成功分开核对终止状态,typeset/20/01.txt,choice20,visits/proofA_ref · proofA_opt · raw/desktop/selection.json
+20,20.1 从一项表格操作看长上下文服务的等待,5,表 20-4,各项服务试验的执行条件和每次比较固定的内容,typeset/20/01.txt,conditions20,runner.json · long14 kc14 lb14 lk14 pool6 poolk6 fifo6 prio6 dia7 visionA · desktop/selection.json
+20,20.1 从一项表格操作看长上下文服务的等待,5,图 20-3,一次请求使用历史状态、交付工具动作并核对最终结果的过程,typeset/20/01.txt,loop20,sessions.py · tracesched.py · dialogs.py · app/agent.py · app/judge.py
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,6,表 20-5,连续流按单字节与分块读取时服务端和客户端的时间,typeset/20/02.txt,wire20,wire14/wire.jsonl · wire.py · same prompt and output digests
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,7,图 20-4,不同输入长度下读取响应的线程 CPU 时间和服务端生成时间,typeset/20/02.txt,wirecpu20,wire14/wire.jsonl · wire.py · same prompt and output digests
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,7,表 20-6,读取方式改变前后 64 个输出 token 的到达节奏,typeset/20/02.txt,drain20,wire14/wire.jsonl · wire.py · same prompt and output digests
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,8,图 20-5,同一条 32768 个 token 输入下各输出位置实际到达客户端的时刻,typeset/20/02.txt,emit20,wire14/wire.jsonl · wire.py · same prompt and output digests · rep=0 · s=32768
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,8,表 20-7,统一按块接收且不命中历史前缀时的长输入完整复测,typeset/20/02.txt,steadyin20,wire14 wirek14 wiren14 · context · wire.py
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,10,表 20-8,输入相同时引擎实际复用量与第一次响应的等待,typeset/20/02.txt,block20,wiren14 wire14 wirek14 · prefix.jsonl · wire.py · sessions.py
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,10,表 20-9,输入 8192 个 token 时改变一个位置后的服务端命中和等待,typeset/20/02.txt,at20,wiren14 wire14 wirek14 · prefix.jsonl · wire.py · sessions.py
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,11,图 20-6,相同原文与中间变动时服务端实际复用的输入比例,typeset/20/02.txt,reuse20,wiren14 wire14 wirek14 · prefix.jsonl · wire.py · sessions.py
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,11,表 20-10,两种 KV Cache 下 24 次原文重访按实际输入量汇总,typeset/20/02.txt,steadykv20,wiren14 wire14 wirek14 · prefix.jsonl · wire.py · sessions.py
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,12,表 20-11,在第一次完整处理前保存不同位置的前缀对三次访问的影响,typeset/20/02.txt,anchor20,branch3 branchk3 · branch · anchor.py · buffer.py
+20,20.2 长输入的交付耗时与 KV Cache 复用边界,13,图 20-7,计入额外请求后不同输入长度与预读位置对应的三次访问总用时,typeset/20/02.txt,readbranch20,branch3 branchk3 · branch · anchor.py
+20,20.3 非连续显存分配与多会话共用前缀,14,表 20-12,固定 2 GiB 预算时两种 KV Cache 的实际分组与分配,typeset/20/03.txt,reserve20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · service.log
+20,20.3 非连续显存分配与多会话共用前缀,15,表 20-13,首条 6800 个 token 的请求在调度时使用的物理编号,typeset/20/03.txt,pglist20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool6/pg00_00_00
+20,20.3 非连续显存分配与多会话共用前缀,16,图 20-8,未压缩配置第一次分支试验中三个请求的全 Attention 物理块编号,typeset/20/03.txt,forkmap20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · pool6/events · pg00_04_*
+20,20.3 非连续显存分配与多会话共用前缀,16,表 20-14,三个分支共享前缀时最后一块的独占关系,typeset/20/03.txt,forkcheck20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool · pg00_04_*
+20,20.3 非连续显存分配与多会话共用前缀,17,表 20-15,十个连续阶段的批次复用量与客户端耗时,typeset/20/03.txt,revisit20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool
+20,20.3 非连续显存分配与多会话共用前缀,18,图 20-9,输入长度同为 6800 个 token 时原请求与修改请求的等待时间,typeset/20/03.txt,readagain20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool
+20,20.3 非连续显存分配与多会话共用前缀,18,表 20-16,两种压力负载中的抢占次数和请求完成时间,typeset/20/03.txt,drop20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool
+20,20.3 非连续显存分配与多会话共用前缀,19,图 20-10,两组配置在十个连续阶段记录到的最少可用物理块数,typeset/20/03.txt,frees20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool
+20,20.3 非连续显存分配与多会话共用前缀,19,表 20-17,三轮显存压力试验完成后核对分配记录与服务计数,typeset/20/03.txt,end20,pool6 poolk6 · allocation.json · runner.json · poolbench.py · tracesched.py · events · pool
+20,20.3 非连续显存分配与多会话共用前缀,20,表 20-18,更换物理卡后按原顺序重做压力试验并核对输出摘要,typeset/20/03.txt,poolverify20,pool6 poolk6 poolaudit_ref poolaudit_opt · pool · events · tools/paired.py
+20,20.3 非连续显存分配与多会话共用前缀,21,表 20-19,关闭跨批复用后相同输入在不同提交顺序下的输出一致数,typeset/20/03.txt,play20,seqbig seqcompact · replay · events · src/replaypool.py · env/replaypool.sh
+20,20.4 长资料检索与会话版本的正确性,22,表 20-20,查询、修改和恢复版本时三种服务在相同问题上的累计用时,typeset/20/04.txt,seek20,noc14 long14 kc14 · search · sessions.py
+20,20.4 长资料检索与会话版本的正确性,22,图 20-11,每份 1800 行资料依次提问、修改和恢复时的请求耗时中位数,typeset/20/04.txt,seektime20,noc14 long14 kc14 · search · sessions.py
+20,20.4 长资料检索与会话版本的正确性,23,表 20-21,放宽至 131072 个 token 后同一批工单问题的处理结果,typeset/20/04.txt,far20,lb14 lk14 · far · far.py · sessions.bill
+20,20.4 长资料检索与会话版本的正确性,23,图 20-12,输入约 126000 个 token 时同一份资料前后五次提问的判定结果,typeset/20/04.txt,where20,lb14 lk14 · far · far.py · sessions.bill
+20,20.4 长资料检索与会话版本的正确性,24,表 20-22,同一份 7300 行资料在五个连续问题中的前缀响应,typeset/20/04.txt,history20,lb14 lk14 · far · far.py · sessions.bill
+20,20.4 长资料检索与会话版本的正确性,24,表 20-23,同一工单修改和恢复时两种查找方式返回的实际处理码,typeset/20/04.txt,ticket20,clip15 · windows998 · windows4942 · versions.py · lb14/far · 998 · 0
+20,20.4 长资料检索与会话版本的正确性,25,图 20-13,按工单号定位原始记录并按资料版本复用已取窗口,typeset/20/04.txt,evidence20,clip15 · windows998 · windows4942 · versions.py · lb14/far
+20,20.4 长资料检索与会话版本的正确性,25,表 20-24,两组独立工单记录在三种资料组织方式下的结果,typeset/20/04.txt,clip20,clip15 · windows998 · windows4942 · versions.py · lb14/far
+20,20.4 长资料检索与会话版本的正确性,26,表 20-25,LongBench 两个中文任务在不同输入组织与 KV Cache 下的实测,typeset/20/04.txt,read20,read14 readk14 · cn_lookup_all · cn_lookup_three · cn_qa_all · chinese.py
+20,20.4 长资料检索与会话版本的正确性,27,图 20-14,同一组中文段落定位题在全文输入和保留三段时的累计用时,typeset/20/04.txt,passages20,read14 readk14 · cn_lookup_all · cn_lookup_three · cn_qa_all · chinese.py
+20,20.4 长资料检索与会话版本的正确性,27,表 20-26,中文段落定位只取前三个候选时漏掉的原段落,typeset/20/04.txt,notfound20,read14 readk14 · cn_lookup_all · cn_lookup_three · cn_qa_all · chinese.py
+20,20.4 长资料检索与会话版本的正确性,28,表 20-27,中文三段输入漏掉的四道题在选择资料时的实测分数,typeset/20/04.txt,whygate20,choice4/language_zh · choice5/language_en · route_read.py
+20,20.4 长资料检索与会话版本的正确性,29,表 20-28,在中英文段落定位中根据匹配情况决定是否保留原文,typeset/20/04.txt,route20,choice4/language_zh · choice5/language_en · route_read.py
+20,20.4 长资料检索与会话版本的正确性,29,表 20-29,按资料是否缩减分组核对真实段落和回答,typeset/20/04.txt,whichroute20,choice4/language_zh · choice5/language_en · route_read.py
+20,20.5 连续批处理与不同优先级的等待,30,表 20-30,各组 16 条长短请求在两种接纳方式下的处理结果,typeset/20/05.txt,continuous20,fifo6 fifo7 prio6 prio7 · admission · queues.py · burst
+20,20.5 连续批处理与不同优先级的等待,31,图 20-15,同一组 16 条请求在两种接入方式下等待提交、首次响应和后续生成的时间,typeset/20/05.txt,burst20,fifo6 fifo7 prio6 prio7 · admission · queues.py · fifo6 · rep=0 · burst
+20,20.5 连续批处理与不同优先级的等待,32,表 20-31,6 号设备按到达先后处理时用户等待时间的不同起点,typeset/20/05.txt,seen20,fifo6 fifo7 prio6 prio7 · admission · queues.py · fifo6 · burst
+20,20.5 连续批处理与不同优先级的等待,32,表 20-32,两组输入中四条紧急请求的到达时机与处理工作量,typeset/20/05.txt,arrive20,fifo6 fifo7 prio6 prio7 · admission · queues.py
+20,20.5 连续批处理与不同优先级的等待,33,表 20-33,普通与紧急请求混合到达时的等待和交付时间,typeset/20/05.txt,urgent20,fifo6 fifo7 prio6 prio7 · admission · queues.py · fifo6 prio6
+20,20.5 连续批处理与不同优先级的等待,33,图 20-16,对先到的长回答和长输入分别设置优先级后两类请求的首次响应,typeset/20/05.txt,ordinary20,fifo6 fifo7 prio6 prio7 · admission · queues.py
+20,20.5 连续批处理与不同优先级的等待,34,表 20-34,两张卡倒置启动顺序后紧急请求首次响应和整批吞吐,typeset/20/05.txt,reorder20,fifo6 fifo7 prio6 prio7 · admission · queues.py · decode prefill
+20,20.5 连续批处理与不同优先级的等待,34,表 20-35,短请求连续进入时不同处理方式下的首次响应,typeset/20/05.txt,quota20,fair15 · quota.jsonl · quota.py
+20,20.5 连续批处理与不同优先级的等待,35,表 20-36,保持四个在途位置时改变短请求连续入场数的复测,typeset/20/05.txt,shares20,shares15 · shares.jsonl · shares.py
+20,20.5 连续批处理与不同优先级的等待,35,图 20-17,入口允许连续放行的紧急请求数量对两类首次响应 P95 的影响,typeset/20/05.txt,quotafig20,shares15 · shares.jsonl · shares.py
+20,20.6 工具返回的有效版本与多模态输入复用,36,表 20-37,同一工单的四次返回在两种提交顺序下留下的值,typeset/20/06.txt,changes20,dia7/dialogs · inventory/state · dialogs.py · sid=0
+20,20.6 工具返回的有效版本与多模态输入复用,37,图 20-18,工具返回写入会话时所执行的对象核对和顺序检查,typeset/20/06.txt,reply20,dia7/dialogs · inventory/state · dialogs.py
+20,20.6 工具返回的有效版本与多模态输入复用,37,表 20-38,模拟 1000 个会话的事件顺序和提交检查,typeset/20/06.txt,events20,dia7/dialogs · inventory/state · dialogs.py
+20,20.6 工具返回的有效版本与多模态输入复用,38,表 20-39,12 次实际工具查询在更正、重发和迟到之后的回答,typeset/20/06.txt,live20,dia7/dialogs · inventory/state · dialogs.py
+20,20.6 工具返回的有效版本与多模态输入复用,38,表 20-40,650 行历史记录中各次发给模型的实际输入和复用,typeset/20/06.txt,replied20,dia7/dialogs · inventory/state · dialogs.py
+20,20.6 工具返回的有效版本与多模态输入复用,39,图 20-19,不同长度的原始历史在首次查询和三次工具返回后的完整响应时间,typeset/20/06.txt,statewait20,dia7/dialogs · inventory/state · dialogs.py
+20,20.6 工具返回的有效版本与多模态输入复用,39,表 20-41,八张相同来源的桌面图按四种宽度重新编码与推理,typeset/20/06.txt,screen20,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA
+20,20.6 工具返回的有效版本与多模态输入复用,40,表 20-42,保留或改变图文输入时两类缓存的实际命中,typeset/20/06.txt,picture20,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA
+20,20.6 工具返回的有效版本与多模态输入复用,41,图 20-20,同一服务内各宽度的五种请求实际命中的图像数量,typeset/20/06.txt,imguse20,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA
+20,20.6 工具返回的有效版本与多模态输入复用,41,表 20-43,重新启动视觉服务后用相同的画面和问题重复五步访问,typeset/20/06.txt,newimg20,desktop/imgbench · imgfresh · visionA · cold2 · photobench.py
+20,20.6 工具返回的有效版本与多模态输入复用,42,表 20-44,只改图后文字时各分辨率下能复用的输入与响应时间,typeset/20/06.txt,widthhit20,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA
+20,20.6 工具返回的有效版本与多模态输入复用,42,图 20-21,只改变图后文字与另外指定复用范围时各尺寸画面的首次响应,typeset/20/06.txt,visionwait20,desktop/imgbench.jsonl · photobench.py · proofA_ref · visionA
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,43,表 20-45,所选 OSWorld 版本中三个应用的任务筛选和原文件检查,typeset/20/07.txt,scope20,desktop/selection.json · transfer.json · untouched.score · unopened.score · selection.py · imore.py
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,44,表 20-46,三类桌面文件的工具执行方式与完成依据,typeset/20/07.txt,audit20,app/agent.py · actions.py · visual.py · slides_agent.py · judge.py · ijudge.py
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,44,图 20-22,桌面实例从原始文件准备、模型调用到独立文件判定的顺序,typeset/20/07.txt,desktopflow20,desktop/selection.json · transfer.json · untouched.score · unopened.score · selection.py · imore.py · audit.py
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,45,表 20-47,改变图像宽度及每轮动作上限后的四组完整尝试,typeset/20/07.txt,pilot20,visits/world0_* · app/design.py · agent.py · judge.py
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,46,表 20-48,首次放宽动作数后无法执行的回复及实际占用,typeset/20/07.txt,invalid20,visits/world0_* · app/design.py · agent.py · judge.py
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,46,图 20-23,图像宽度和每轮动作上限相同时能够解析与未能解析的输出总量,typeset/20/07.txt,discard20,visits/world0_* · app/design.py · agent.py · judge.py
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,47,表 20-49,分步调整动作输出和可见状态时的全题结果,typeset/20/07.txt,improve20,visits/structA_* · pairA_* · pairB_* · viewA_* · structured.py · fast.py · visual.py
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,47,表 20-50,采用 768 像素画面时同题配对的得失,typeset/20/07.txt,risk20,visits/structA_* · pairA_* · pairB_* · viewA_* · structured.py · fast.py · visual.py
+20,20.7 多模态 Agent 的桌面执行与失败样本复查,48,图 20-24,不同尝试中主动保存、重复中止、不支持和预算耗尽的任务数,typeset/20/07.txt,stages20,visits/world0_* · app/design.py · agent.py · judge.py · visits/structA_* · pairA_* · pairB_* · viewA_* · structured.py · fast.py · visual.py
+20,20.8 同一批文件的重复交付与提速来源,49,表 20-51,交换先后及更换任务顺序后三轮逐题判定,typeset/20/08.txt,panel20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py"
+20,20.8 同一批文件的重复交付与提速来源,49,表 20-52,四项工作表修改出现相反判定时的动作与结果,typeset/20/08.txt,cases20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py · A · desktop/range_checks.json"
+20,20.8 同一批文件的重复交付与提速来源,50,表 20-53,按轮次、应用及每轮都交付的文件分别计算用时,typeset/20/08.txt,paired20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py"
+20,20.8 同一批文件的重复交付与提速来源,51,图 20-25,三轮共同成功文件在两种执行方式下的实际耗时,typeset/20/08.txt,fastpair20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py"
+20,20.8 同一批文件的重复交付与提速来源,51,表 20-54,在共同成功与其他任务上实际消耗的推理和操作次数,typeset/20/08.txt,mech20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py"
+20,20.8 同一批文件的重复交付与提速来源,52,表 20-55,把同一项工作的时间分解到模型请求、画面准备和文档编辑,typeset/20/08.txt,account20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py"
+20,20.8 同一批文件的重复交付与提速来源,52,图 20-26,共同交付的 52 对结果中各段累计占用的时间,typeset/20/08.txt,clock20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py"
+20,20.8 同一批文件的重复交付与提速来源,53,表 20-56,三轮中每种终止状态的总数、通过数和用时,typeset/20/08.txt,failend20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py"
+20,20.8 同一批文件的重复交付与提速来源,53,表 20-57,从开始执行到完成评分逐步扩大计时范围的影响,typeset/20/08.txt,limits20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py"
+20,20.8 同一批文件的重复交付与提速来源,54,表 20-58,按原始任务整体抽样得到的三个指标的区间端点,typeset/20/08.txt,resample20,"visits/proof{A,B,C}_{ref,opt} · desktop/proof{A,B,C} · confirm.py · audit.py · trial20.samples · 50000 · seed=810"
+20,20.8 同一批文件的重复交付与提速来源,55,表 20-59,统一每次输出预算和隔离方式后的五组完整重跑,typeset/20/08.txt,equal20,"visits/equal_{ref,one,six,big,free} · desktop/equal.json · equaldsg.py · equal.py"
+20,20.8 同一批文件的重复交付与提速来源,56,图 20-27,五种设置逐对比较时共同通过检查的文件数量,typeset/20/08.txt,samefiles20,"visits/equal_{ref,one,six,big,free} · desktop/equal.json · equaldsg.py · equal.py"
+20,20.8 同一批文件的重复交付与提速来源,56,表 20-60,改变一组条件后两种设置均能完成的实际文件数和用时,typeset/20/08.txt,vary20,"visits/equal_{ref,one,six,big,free} · desktop/equal.json · equaldsg.py · equal.py"
+20,20.9 跨应用复测与推理服务的实际贡献,57,表 20-61,启用预测头和更换应用时逐次执行与合并执行的判定,typeset/20/09.txt,transfer20,"visits/proof{M,N} · transfer{A,B} · confirm.py · transfer.py · visionM · visionA"
+20,20.9 跨应用复测与推理服务的实际贡献,57,表 20-62,预测服务及演示文稿任务扩大计时范围前后的共同交付速度,typeset/20/09.txt,moved20,"visits/proof{M,N} · transfer{A,B} · confirm.py · transfer.py · visionM · visionA"
+20,20.9 跨应用复测与推理服务的实际贡献,58,表 20-63,演示文稿上共同成功文件的两轮实际输入和文件操作,typeset/20/09.txt,slides20,"visits/proof{M,N} · transfer{A,B} · confirm.py · transfer.py · visionM · visionA"
+20,20.9 跨应用复测与推理服务的实际贡献,58,图 20-28,两种实际计时范围对文档、表格及演示文稿完成速度的影响,typeset/20/09.txt,timebox20,"visits/proof{M,N} · transfer{A,B} · confirm.py · transfer.py · visionM · visionA"
+20,20.9 跨应用复测与推理服务的实际贡献,59,图 20-29,三种执行方式实际使用的推理服务、画面和动作条件,typeset/20/09.txt,order91,app/crossdesign.py · both_apps.py · env/cross.sh
+20,20.9 跨应用复测与推理服务的实际贡献,60,表 20-64,三套执行方式互换卡号和次序后全部文件的评分与操作,typeset/20/09.txt,all91,"visits/cross{A,B}_{raw,ui,joint} · crossdesign.py · equal.py · both_apps.py · fullscore.py"
+20,20.9 跨应用复测与推理服务的实际贡献,61,表 20-65,联合优化与逐次执行在三个应用上的同题得失,typeset/20/09.txt,delta91,"visits/cross{A,B}_{raw,ui,joint} · crossdesign.py · equal.py · both_apps.py · fullscore.py"
+20,20.9 跨应用复测与推理服务的实际贡献,61,表 20-66,逐次执行与联合优化按同一批成功文件对照的耗时,typeset/20/09.txt,speed91,"visits/cross{A,B}_{raw,ui,joint} · crossdesign.py · equal.py · both_apps.py · fullscore.py"
+20,20.9 跨应用复测与推理服务的实际贡献,62,图 20-30,两轮逐次执行与联合优化共同成功任务的逐项用时,typeset/20/09.txt,pair91,"visits/cross{A,B}_{raw,ui,joint} · crossdesign.py · equal.py · both_apps.py · fullscore.py"
+20,20.9 跨应用复测与推理服务的实际贡献,62,表 20-67,保持三种方式实际交付的文件完全一致后分解节省的时间,typeset/20/09.txt,joint91,"visits/cross{A,B}_{raw,ui,joint} · crossdesign.py · equal.py · both_apps.py · fullscore.py"
+20,20.9 跨应用复测与推理服务的实际贡献,63,图 20-31,三个应用中三种方式都通过的文件累计执行时间,typeset/20/09.txt,byapp91,"visits/cross{A,B}_{raw,ui,joint} · crossdesign.py · equal.py · both_apps.py · fullscore.py"
+20,20.9 跨应用复测与推理服务的实际贡献,63,表 20-68,三组共同成功文件的请求数量和实际阶段时间,typeset/20/09.txt,per91,"visits/cross{A,B}_{raw,ui,joint} · crossdesign.py · equal.py · both_apps.py · fullscore.py"
+20,20.10 交付前的结果检查与任务完成速度,64,表 20-69,查找公式与三个段落在保存后实际留下的内容,typeset/20/10.txt,watchex20,"visits/watch{A,B}_{plain,scoped,check} · watchdesign.py · assurance.py · target_audit.py · desktop/target{A,B}.json · desktop/range_checks"
+20,20.10 交付前的结果检查与任务完成速度,65,表 20-70,增加选区反馈和结果校验后两轮任务的执行情况,typeset/20/10.txt,watch20,"visits/watch{A,B}_{plain,scoped,check} · watchdesign.py · assurance.py · target_audit.py · desktop/target{A,B}.json"
+20,20.10 交付前的结果检查与任务完成速度,66,表 20-71,保留原任务预算时返回逐次执行的次数和交付情况,typeset/20/10.txt,fallback91,"visits/flex{A,B}_{raw,ui,joint} · flexdesign.py · flexible.py · fullscore.py"
+20,20.10 交付前的结果检查与任务完成速度,67,表 20-72,启用结果校验和逐次回退以后与原版按题号核对,typeset/20/10.txt,taken91,"visits/flex{A,B}_{raw,ui,joint} · flexdesign.py · flexible.py · fullscore.py"
+20,20.10 交付前的结果检查与任务完成速度,67,表 20-73,加入结果校验后相同成功任务在两种计时范围内的耗时,typeset/20/10.txt,robust91,"visits/flex{A,B}_{raw,ui,joint} · flexdesign.py · flexible.py · fullscore.py"
+20,20.10 交付前的结果检查与任务完成速度,68,表 20-74,沿用前一次试验的共同成功文件后复查新增调用和总时间,typeset/20/10.txt,stableapp91,"visits/cross{A,B}_{raw,joint} · visits/flex{A,B}_{raw,joint} · desktop/adaptive.json"
+20,20.10 交付前的结果检查与任务完成速度,68,图 20-32,三种设置在两轮完整尝试中用于准备、交互与评分的时间,typeset/20/10.txt,allcost91,"visits/flex{A,B}_{raw,ui,joint} · flexdesign.py · flexible.py · fullscore.py"
+20,20.10 交付前的结果检查与任务完成速度,69,表 20-75,从打开文件到独立评分的成功交付和全部尝试,typeset/20/10.txt,whole91,"visits/flex{A,B}_{raw,ui,joint} · flexdesign.py · flexible.py · fullscore.py · cross{A,B} · full evaluation"
+20,20.10 交付前的结果检查与任务完成速度,69,表 20-76,按任务编号重复抽样时完成速度与通过率变化的范围,typeset/20/10.txt,ci91,"visits/flex{A,B}_{raw,ui,joint} · flexdesign.py · flexible.py · fullscore.py · cross{A,B} · trial20.py / samples(3)"
+20,20.10 交付前的结果检查与任务完成速度,70,表 20-77,两轮不同执行方式的操作检查、逐次回退与全程用时,typeset/20/10.txt,scoperule20,"visits/scope{A,B}_{raw,ui,limit,joint} · desktop/*.rules.jsonl · scopeedit.py · scopedesign.py · scopelog.py"
+20,20.10 交付前的结果检查与任务完成速度,71,表 20-78,三个跨页编辑任务的模型调用次数、执行用时与文件判分,typeset/20/10.txt,role20,"scope{A,B}_{limit,joint} · desktop/*.rules.jsonl · visits/*.jsonl · app/scopelog.py"
+20,20.10 交付前的结果检查与任务完成速度,72,表 20-79,固定模型操作后，切换执行规则对保存内容和文件得分的影响,typeset/20/10.txt,isolate20,desktop/command_replay.json · app/command_set.py · app/command_cases.py · app/command_score.py
+20,20.10 交付前的结果检查与任务完成速度,72,图 20-33,四种方式共同完成的文件在准备、执行和判分上的累计用时,typeset/20/10.txt,scopefour20,"visits/scope{A,B}_{raw,ui,limit,joint} · desktop/*.rules.jsonl · scopeedit.py · scopedesign.py · scopelog.py"
+20,20.10 交付前的结果检查与任务完成速度,73,表 20-80,按对象确认与逐次执行在相同成功任务上的逐项对照,typeset/20/10.txt,scopeall20,"visits/scope{A,B}_{raw,ui,limit,joint} · desktop/*.rules.jsonl · scopeedit.py · scopedesign.py · scopelog.py"
+20,20.10 交付前的结果检查与任务完成速度,73,表 20-81,保留失败和中止任务后与逐次执行比较的单位时间交付量,typeset/20/10.txt,scopegain20,"visits/scope{A,B}_{raw,ui,limit,joint} · desktop/*.rules.jsonl · scopeedit.py · scopedesign.py · scopelog.py"
+20,20.10 交付前的结果检查与任务完成速度,74,表 20-82,更换模型后同一批任务的通过次数与共同交付用时,typeset/20/10.txt,transfermodel20,"visits/check{A,B}_{raw,joint} · desktop/*.rules.jsonl · app/checkdesign.py · app/scopeedit.py · env/checksmall.sh"
+20,20.10 交付前的结果检查与任务完成速度,76,表 20-83,同一批文件采用三种交付判定时的通过次数和全程速度,typeset/20/10.txt,finish20,"visits/scope{A,B}_{raw,joint} · check{A,B}_{raw,joint} · desktop/second_read.json · desktop/zoom_check.json · app/zoomcheck.py"
+20,20.10 交付前的结果检查与任务完成速度,76,表 20-84,两套模型、两轮均通过的相同文件与全部尝试的单位时间交付量,typeset/20/10.txt,subset20,"visits/scope{A,B}_{raw,joint} · visits/check{A,B}_{raw,joint} · trial20.py / samples"
+20,20.10 交付前的结果检查与任务完成速度,77,表 20-85,同一批文件上的推理请求数、动作数和各阶段用时,typeset/20/10.txt,sametime20,"visits/scope{A,B}_{raw,joint} · visits/check{A,B}_{raw,joint} · trial20.py / samples"
+20,20.10 交付前的结果检查与任务完成速度,77,表 20-86,按任务编号重复抽样时两套模型各自的时间和通过率变化,typeset/20/10.txt,sensitivity20,"visits/scope{A,B}_{raw,joint} · visits/check{A,B}_{raw,joint} · trial20.py / samples"

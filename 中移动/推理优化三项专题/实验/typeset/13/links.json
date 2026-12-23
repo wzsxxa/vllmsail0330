@@ -1,0 +1,9 @@
+{
+ "ds16": "https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V2-Lite-Chat",
+ "q235": "https://www.modelscope.cn/models/Qwen/Qwen3-235B-A22B",
+ "g355": "https://www.modelscope.cn/models/ZhipuAI/GLM-4.5",
+ "d671": "https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V3",
+ "k1000": "https://www.modelscope.cn/models/moonshotai/Kimi-K2-Instruct",
+ "ceval": "https://huggingface.co/datasets/ceval/ceval-exam/tree/617524a00b307ff6f9933702f724131fe12ca7ce",
+ "gsm": "https://github.com/openai/grade-school-math/tree/master/grade_school_math/data"
+}

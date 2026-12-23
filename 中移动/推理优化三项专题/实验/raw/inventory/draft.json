@@ -1,0 +1,13 @@
+{
+  "target": 152064,
+  "draft": 151936,
+  "nominal": 151665,
+  "max_id": 151664,
+  "extra": 128,
+  "tensors": 290,
+  "tied": true,
+  "shape": [
+    151936,
+    896
+  ]
+}

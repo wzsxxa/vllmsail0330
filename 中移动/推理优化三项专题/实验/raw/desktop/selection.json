@@ -1,0 +1,599 @@
+{
+  "origin": "https://github.com/xlang-ai/OSWorld",
+  "revision": "c357695dc49cef6aef5c9fd80fd47e3dcc65764d",
+  "manifest": "evaluation_examples/test_all.json",
+  "sha256": "47c54203369bd438abf279f6b9836bffc5aa43de6cbaccdfed546993f3fe9149",
+  "total": 368,
+  "cases": [
+    {
+      "domain": "libreoffice_writer",
+      "id": "0810415c-bde4-4443-9047-d5f70165a697",
+      "name": "Novels_Intro_Packet.docx",
+      "sha256": "9e615941ced6d491c595f9904d50213c6b6447a8bc6391f052d3745104ded5ed",
+      "config_sha256": "25b48b75bbe896e3b50f5304c831ff8c768ddf6057c4cca2f1901ba1ad6a4e3d",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_line_spacing",
+        "compare_line_spacing"
+      ]
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "0a0faba3-5580-44df-965d-f562a99b291c",
+      "name": "04 CHIN9505 EBook Purchasing info 2021 Jan.docx",
+      "sha256": "efe354c69b84d33e87696922afb7b397a18167d19dbe8fabc64ff6931693f101",
+      "config_sha256": "8a6dba40b4279df2bcad960c9d2918ff13996185572ee2b6c985a3d9f643bfe8",
+      "eligibility": "single_input_in_place",
+      "metric": "check_tabstops"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "0b17a146-2934-46c7-8727-73ff6b6483e8",
+      "name": "H2O_Factsheet_WA.docx",
+      "sha256": "d853fe6eb1d49cfe6c31108c587a23de239314608c7ca036e38291efc9461e11",
+      "config_sha256": "4f3be5a89f23c2b1eaf258b0a963bbd28095cd7830db9c3bcce2b0ef95f2f199",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_docx_files",
+        "compare_subscript_contains"
+      ]
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+      "name": "LibreOffice_Open_Source_Word_Processing.docx",
+      "sha256": "14bf1830fe564811f847eb688fc36ae5c64317481f7aaad7473965d035cd2b28",
+      "config_sha256": "4395cc3300da919051c2a318f0000db1d5c5de32af616abda99df7a284bed61d",
+      "eligibility": "single_input_in_place",
+      "metric": "has_page_numbers_in_footers"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "0e763496-b6bb-4508-a427-fad0b6c3e195",
+      "name": "Dublin_Zoo_Intro.docx",
+      "sha256": "76d9039c2b6c86381cbcf1a87178c6c50bbcf9b1e3d651ddb6e9caa189988430",
+      "config_sha256": "2f6a974907368e79518a7379e8d05a0153024f40756c0e2c2e180e54ae3b3818",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_font_names"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "3ef2b351-8a84-4ff2-8724-d86eae9b842e",
+      "name": "Constitution_Template_With_Guidelines.docx",
+      "sha256": "29c478b49fbc9f460ad4a9c4d1b23b71513167c118f0ed5fec3de98c28ba5251",
+      "config_sha256": "4a78ade0632e1b3134a6224850243377da8b6b3140214d24742d1ddf4a6fb84b",
+      "eligibility": "single_input_in_place",
+      "metric": "is_first_line_centered"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2",
+      "name": "sample-recruitment-phone-script.odt",
+      "sha256": "83c59a66298ef427ac33128b396ad56aea09a352be10e3b1bbbc7859597b43d3",
+      "config_sha256": "9137ee28cd3ff57d6fb0d48e361e8726e864b253c620b60221b7a17f6c3b165b",
+      "eligibility": "single_input_in_place",
+      "metric": "check_highlighted_words"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "6f81754e-285d-4ce0-b59e-af7edb02d108",
+      "name": "HK_train_record.docx",
+      "sha256": "2fa349ad07260342f07d632ef5125cb3f501b0e13d2181bb9944f33c96e4e1e4",
+      "config_sha256": "084cc318765a7f1e80b92b5d5fc4fcd6341874a834a6150036b6e815e9c01c14",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_unique_train_records"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "72b810ef-4156-4d09-8f08-a0cf57e7cefe",
+      "name": "GEOG2169_Course_Outline_2022-23.docx",
+      "sha256": "6c960a6d9e4983b410eb3e27b610b1569649a20c5b470116e3db52ca9220dd50",
+      "config_sha256": "0ccfc3cd89567c19dd5496cacc3eb3d7780d6a91a0c6ec5ac85c42298f3079b7",
+      "eligibility": "single_input_in_place",
+      "metric": "evaluate_strike_through_last_paragraph"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+      "name": "Dolch_Sight_Words_Primer.docx",
+      "sha256": "b60e48bcb34463803fad16fb8d3a1fbe34d9353237ab8a8e5cb096d4b594e283",
+      "config_sha256": "a90b691658f28daa6a04a43721d2f5b3c8f5997fe7cb4177335e408c1c4606fc",
+      "eligibility": "single_input_in_place",
+      "metric": "evaluate_colored_words_in_tables"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "88fe4b2d-3040-4c70-9a70-546a47764b48",
+      "name": "CCCH9003_Tutorial_guidelines.docx",
+      "sha256": "b0753ca50e8806130c56d3cc3ec607ba58bb9cf2c77d3d384c71afb582a3bfce",
+      "config_sha256": "910b3453148dc8ff6dce02a55c11886c0ed374abcdc00d3ea8597032fe0443cb",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_docx_files",
+        "compare_docx_files",
+        "compare_docx_files",
+        "compare_docx_files"
+      ]
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "936321ce-5236-426a-9a20-e0e3c5dc536f",
+      "name": "Graphemes_Sound_Letter_Patterns.docx",
+      "sha256": "c66b6d7bf814e71acd4777353b7be5eca1c9735dc9f510fa61993d78aef492ca",
+      "config_sha256": "5340e3f98ab20bf2f9e3178539305bfcbcc13be92401329a3724eb13d964127a",
+      "eligibility": "single_input_in_place",
+      "metric": [
+        "compare_docx_tables",
+        "compare_docx_tables"
+      ]
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "adf5e2c3-64c7-4644-b7b6-d2f0167927e7",
+      "name": "Essay_Writing_English_for_uni.docx",
+      "sha256": "245f3064d64dead11e37b341ca5ab42e4435c6ac63ad0fe14c3f7513a37e249a",
+      "config_sha256": "29ed30973a11578413f942f48351e1c6e85450ac47bb345c8047e28cd02c686d",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_docx_files"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+      "name": "CCHU9045_Course_Outline_2019-20.docx",
+      "sha256": "f58ab6dfb76fa597fe8d2962838d01aa15b060bdd8c4981b02777a0faa3dc252",
+      "config_sha256": "bed2fc55cee47d767ff3e93f948f2800305db3c59debc3852533430cbfc2fef7",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_line_spacing"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "d53ff5ee-3b1a-431e-b2be-30ed2673079b",
+      "name": "presentation_instruction_2023_Feb.docx",
+      "sha256": "26932140b262b8886b42d82e3a8acd1e48a4c9c97abe803791e9cf1ab10d3ce8",
+      "config_sha256": "50cebf79a1c2abcc63cdc4da51a4ff1cf31d0e86ae204c34327230f4b481f9a0",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_docx_files"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "e246f6d8-78d7-44ac-b668-fcf47946cb50",
+      "name": "Y22-2119-assign4.docx",
+      "sha256": "51b35873bde4e9041a5e7557e52685db5fc92a8244c87bf65dbc0b19f3cd81f1",
+      "config_sha256": "700af6c12e3814d3ce20e5efb79cf439cff1abc853ccb64e80ed00f40add1e15",
+      "eligibility": "single_input_in_place",
+      "metric": "check_italic_font_size_14"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "e528b65e-1107-4b8c-8988-490e4fece599",
+      "name": "Geography_And_Magical_Realism.docx",
+      "sha256": "b7a84074837e33be184bac095e0c6824bd818a79791c3358ef2cdcd352f046b4",
+      "config_sha256": "7e6cb1e0f871ff5b1fe5efbf2f83634c9efd0a9222e2501d2c1d1f1e049ff5ae",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_docx_files"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "ecc2413d-8a48-416e-a3a2-d30106ca36cb",
+      "name": "Sample_Statutory_Declaration.docx",
+      "sha256": "82f131afdd70eff51751bdb433846f9fcd62728c5293bec7c962836eab7ec2db",
+      "config_sha256": "1e16f271cdec21560263cdb42eff7ac1712a4497482aacdd4a6313c8253ac563",
+      "eligibility": "single_input_in_place",
+      "metric": "contains_page_break"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "357ef137-7eeb-4c80-a3bb-0951f26a8aff",
+      "name": "Multiply_Time_Number.xlsx",
+      "sha256": "a6f792dd99a2251bf7f2ed1f55896e3588718a4a53d291ecc5db25a5b3ac8b17",
+      "config_sha256": "c7cb07720392d1fd5da5aa323e989d8e9d772de02b8317b0f05370d6ab896511",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "42e0a640-4f19-4b28-973d-729602b5a4a7",
+      "name": "NetIncome.xlsx",
+      "sha256": "4bf3c94407240969c2dc55b098d2fab6b247f3b530fe48bae0f39a923b397300",
+      "config_sha256": "5c0c002f0f659ca895129fa0595d1f0575f59e23dd2226cc2f62067a21e869a6",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "51719eea-10bc-4246-a428-ac7c433dd4b3",
+      "name": "BoomerangSales.xlsx",
+      "sha256": "9962eddeb2e47c89d67374922dce5065a65e233bd806eb024506b4c6647bd6b2",
+      "config_sha256": "4ac8a67762b85c0d3172e356c2ea1e6fa9b0170cebb1e111a11460a714cbeeba",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "1954cced-e748-45c4-9c26-9855b97fbc5e",
+      "name": "Invoices.xlsx",
+      "sha256": "ec2b02ac769ef4d7fd1821c8b7d27a128c064223ead4d80f98a31c3776eb0e4b",
+      "config_sha256": "3e57e1dfbe80339562b22d9ef25fefb98eb012f9b1ca339bfcc4b8f420b258d0",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "1273e544-688f-496b-8d89-3e0f40aa0606",
+      "name": "NetIncome.xlsx",
+      "sha256": "4bf3c94407240969c2dc55b098d2fab6b247f3b530fe48bae0f39a923b397300",
+      "config_sha256": "b3d9e2418321555df034c3408adc72950191f6773727f4af646af628dadc1227",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "12382c62-0cd1-4bf2-bdc8-1d20bf9b2371",
+      "name": "WeeklySales.xlsx",
+      "sha256": "5add57623a183f18267bd53129a9638ef30d5553665946395e8c5ee590e0ce51",
+      "config_sha256": "e9d1d6230e9bb2f3e1582295d79f0f3dea18882d104dc8693455427332793a36",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "f9584479-3d0d-4c79-affa-9ad7afdd8850",
+      "name": "Quarterly_Product_Sales_by_Zone.xlsx",
+      "sha256": "b3f924e716a00b7eb3f9baf8e4138aaa7993026c1036b5211a11ad889606b44f",
+      "config_sha256": "6d0906f314d0245bec218b97c01ae39b073cbc8f3bcd2941cc1112a1fe533a8a",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "535364ea-05bd-46ea-9937-9f55c68507e8",
+      "name": "SummerSales.xlsx",
+      "sha256": "712b3eab23eeb201e55f1dc02d8cd936f19ddfad5d746cb7270870d123bb94fb",
+      "config_sha256": "540dd112cabdd2975ae5b5c99f2f993ccac924910d116da914fe63295072b97d",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+      "name": "VLOOKUP_Fill_the_form.xlsx",
+      "sha256": "e08832bd2b6996eb495ea8216b235167bdc771c373baff8739fa2d602e4bdd23",
+      "config_sha256": "f3c3058fc15008d37ba60f5aee8b179d094d804348e8089f4c5b3f2d940410ef",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "04d9aeaf-7bed-4024-bedb-e10e6f00eb7f",
+      "name": "SmallBalanceSheet.xlsx",
+      "sha256": "4249084517378a0c24a0ff20b5e7b771942f2bf96dce95fbee22598d337fcc5a",
+      "config_sha256": "6f83faf8a9492770f2c3fcd939ee55ea614e3c800aae10fdc7d901a08387aaaf",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "6054afcb-5bab-4702-90a0-b259b5d3217c",
+      "name": "Date_Budget_Variance_HideNA.xlsx",
+      "sha256": "980d9dfc8a6787799cfd038caa34515642f0a42b895ce49ed17f518bb870266e",
+      "config_sha256": "0badf4cf0a5eb20219e76135536d926336a63b2a2e42f72a1185242c502206fe",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "abed40dc-063f-4598-8ba5-9fe749c0615d",
+      "name": "Names_Duplicate_Unique.xlsx",
+      "sha256": "0b4de861a9ad5caa5564d1a840abd1644cb4877766eae53ad13185a3df93563b",
+      "config_sha256": "e0f67b3c0dfdfff58a311fb78e9371dff848643a04ad489ea35f050e08bc7d2c",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "37608790-6147-45d0-9f20-1137bb35703d",
+      "name": "Employee_Roles_and_Ranks.xlsx",
+      "sha256": "55a78a8f2469d28c3fcb4e417e615bb6c65a65094243c973cc3b1524162ab269",
+      "config_sha256": "a9bd04e76842a3e404c5006ced29dd3ddddcc40b71e4c4d0e62519fd8e95e201",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "26a8440e-c166-4c50-aef4-bfb77314b46b",
+      "name": "SalesRep.xlsx",
+      "sha256": "f4e54c5b2394e7c7dc5975d1f0bea29f93227aa435827d6649ce86b64734428f",
+      "config_sha256": "4e4cb9df003e43ca1bba4561e745912631ff8c41cf3acb00fe48d196f0a2bd20",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "d681960f-7bc3-4286-9913-a8812ba3261a",
+      "name": "Student_Grades_and_Remarks.xlsx",
+      "sha256": "014f9f32109a44669ec3fb4bc7d4becf93ea5622cfe208100a2783851d887aa0",
+      "config_sha256": "ad07797371115bab65126cb58d70b885967d504a566bc5224b64955bf58dc1a8",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "035f41ba-6653-43ab-aa63-c86d449d62e5",
+      "name": "IncomeStatement2.xlsx",
+      "sha256": "8f9da5481c2bcefefebae562e037a71b5b93163ff6b48295fd4df30b86cf8279",
+      "config_sha256": "dfbe8aa7a548e5b7101e098599e8beb43f0ffb115ae65aebe40c270b2f360417",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "7efeb4b1-3d19-4762-b163-63328d66303b",
+      "name": "Order_Sales_Serial#.xlsx",
+      "sha256": "d0d3cfbb42f4d94b2ecff4adf6b21ae76c6eb4bc83f1c385b60f57750f0cf5cf",
+      "config_sha256": "c1a8af1bfe3309391da542d024a94a468843f15b05a732b35fb54e9c362bf47c",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "1de60575-bb6e-4c3d-9e6a-2fa699f9f197",
+      "name": "EntireSummerSales.xlsx",
+      "sha256": "af5da0ac14d0ef8044becabba3392d1a06cb3f64cfba347ed84f862f44d0a93f",
+      "config_sha256": "6e4979e4d9ba6b82fa178c0157b55337db0bc0034a1226285fe826571db7d995",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "51b11269-2ca8-4b2a-9163-f21758420e78",
+      "name": "Arrang_Value_min_to_max.xlsx",
+      "sha256": "cfe3f5f1f6b91636b9b816cf447418bbb183767f42045206c011b47f4dbac4e0",
+      "config_sha256": "4339f8f3beeddc6763983b6cc5b4122692aa2b9f312ee56420e00a27ff7b4817",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "1e8df695-bd1b-45b3-b557-e7d599cf7597",
+      "name": "WeeklySales.xlsx",
+      "sha256": "5add57623a183f18267bd53129a9638ef30d5553665946395e8c5ee590e0ce51",
+      "config_sha256": "efdb04527c72feb98d4d78b72cf5f57c975dc6e5c3874f99025f728039ea5f19",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "ecb0df7a-4e8d-4a03-b162-053391d3afaf",
+      "name": "Order_Id_Mark_Pass_Fail.xlsx",
+      "sha256": "c72c9bb3446ecebf1b10fd4e48833670683aaff02b20cfd10309e5b1626de5fa",
+      "config_sha256": "7011efda37467e2afc1073cd0d2236462ba353319426f8889180787c8af73684",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "8b1ce5f2-59d2-4dcc-b0b0-666a714b9a14",
+      "name": "Calendar_Highlight_Weekend_Days.xlsx",
+      "sha256": "a29c48e75f1b5894100a15e9ce204a0a599c7ce9bc5a8101d226dd1c4d68f70f",
+      "config_sha256": "9f9003c26a3132e563992f2caff5b11056f795f368a58188ad495536bbe18e72",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "0326d92d-d218-48a8-9ca1-981cd6d064c7",
+      "name": "SalesRep.xlsx",
+      "sha256": "f4e54c5b2394e7c7dc5975d1f0bea29f93227aa435827d6649ce86b64734428f",
+      "config_sha256": "e5d6ba86094773b8a295916fe8b815928207b8df5f3269e0c33690ebd4223fa6",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "0a2e43bf-b26c-4631-a966-af9dfa12c9e5",
+      "name": "SalesRep.xlsx",
+      "sha256": "f4e54c5b2394e7c7dc5975d1f0bea29f93227aa435827d6649ce86b64734428f",
+      "config_sha256": "8448096f6742bb790d88da93c24d2dd780d60f43ab6abf1056ba29cd88eb7da8",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "4188d3a4-077d-46b7-9c86-23e1a036f6c1",
+      "name": "Freeze_row_column.xlsx",
+      "sha256": "d70cd1383ae8bf74de2903cc7ffd616aca6d29f3c3483d426b28a42ff87ec51b",
+      "config_sha256": "c3a9c694d83e99388ab1cacdf14d5a35928fe3eee5e1e71cfc8256ebb71bfb0d",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "347ef137-7eeb-4c80-a3bb-0951f26a8aff",
+      "name": "Create_column_charts_using_statistics.xlsx",
+      "sha256": "2cb82453a684fcde57610987b4622949bdd34a01eabf218120e132493a906286",
+      "config_sha256": "f653db874f5133e604c73b89b58af92a9cd2d6374b02e6899ebf6b5947eb21e8",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "eb03d19a-b88d-4de4-8a64-ca0ac66f426b",
+      "name": "Students_Class_Subject_Marks.xlsx",
+      "sha256": "e046cddeab16513e081c6b6573637278b486acabc69b329cf8347a784876ff29",
+      "config_sha256": "15b4cf5355477ef70a9820073627fa920807d360bfcbd2a396e4dc243c199cae",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "0cecd4f3-74de-457b-ba94-29ad6b5dafb6",
+      "name": "copy_sheet_insert.xlsx",
+      "sha256": "86d5618bbdc2ebbd7de484564fa39b905c7077129278ba9a3f50d2fa7454ee1f",
+      "config_sha256": "ca66b23e400a26626a7fb9da6b26e184d2f62caf0405239317a0b8e777305bff",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "1d17d234-e39d-4ed7-b46f-4417922a4e7c",
+      "name": "FutureValue.xlsx",
+      "sha256": "10bf193a7f5de4f534acb34ad4de622b7556bdc1b523b9c832fd6119b56d2211",
+      "config_sha256": "fffa2d7c634574ada99ee0c25a09e4250d1c26cecd38eee874207620ae62f8a8",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "01b269ae-2111-4a07-81fd-3fcd711993b0",
+      "name": "Student_Level_Fill_Blank.xlsx",
+      "sha256": "44a4981d2dd13a56f4a4b9d4dff4d51e1e36d057d5d08cd74961302bedaf8f70",
+      "config_sha256": "e2e6b2ff285afa8c5bb10703a34b046eb92fd0159b3ee03e02a24bceaf87b074",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+      "name": "Movie_title_garbage_clean.xlsx",
+      "sha256": "69d84c5e51932cab5108539875437ca2325d36f03d848586781a08f79dcb5d36",
+      "config_sha256": "2bbeb9baea9ab5612fc303edbf426f38b7e1500919a632c609687e4513f5a1ee",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "7a4e4bc8-922c-4c84-865c-25ba34136be1",
+      "name": "Name_Order_Id_move_column.xlsx",
+      "sha256": "903d84381ff8d559617c4e35239ed980a698c8389f891ad6e24057a35c8551f1",
+      "config_sha256": "a8752c29719d5b56760ac38245571ca4f094aa3c95381693bcb0a5f5d3b57a08",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "4de54231-e4b5-49e3-b2ba-61a0bec721c0",
+      "name": "RampUpAndDown.xlsx",
+      "sha256": "d86f02749766e1c33512b521eca32aed4222a21bafc6c8f28f546ffcdcd10f40",
+      "config_sha256": "9c0ee133ecd121efda206f98ff023b7e92c8d8884bfec07c138dd80da91e4186",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "30e3e107-1cfb-46ee-a755-2cd080d7ba6a",
+      "name": "DemographicProfile.xlsx",
+      "sha256": "63b02a319f350d65643fe4923ea63f9b50eae7dedd2073a92b4e56e0315107d5",
+      "config_sha256": "39be57a243f4ec4bdcdc405255910169c16e478a5eb83ee0fc98cea22ef8f1e2",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+      "name": "MaturityDate.xlsx",
+      "sha256": "7e36c0099cf96f45ef92d59b6a8441541700d467e9af5fa7c33318df3e09ef83",
+      "config_sha256": "86801cc3a630515a4651d20ebe7b7b76b8b71da559f1d6319d131ba729957e31",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+      "name": "Zoom_Out_Oversized_Cells.xlsx",
+      "sha256": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+      "config_sha256": "9465bce469f898817e0f124ef9bc3f99eb7443a2fa94a3050a6491d1b60a7761",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+      "name": "BoomerangSales.xlsx",
+      "sha256": "9962eddeb2e47c89d67374922dce5065a65e233bd806eb024506b4c6647bd6b2",
+      "config_sha256": "780d75625fb67a279b07889aeca23ec107cb66aff9927d4055d33ecf7fceea2b",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "21ab7b40-77c2-4ae6-8321-e00d3a086c73",
+      "name": "PeriodRate.xlsx",
+      "sha256": "3a3d75fae5a1ef3b91ac5fbba9ab94aadabce8f833e608634bbf8dda7e7afcfc",
+      "config_sha256": "350bb1d562ef3a5226d4cd4da34e60dcb10ceb322444ac5bc7740a0ecebecf23",
+      "eligibility": "single_input_in_place",
+      "metric": "compare_table"
+    }
+  ],
+  "skipped": [
+    {
+      "domain": "libreoffice_writer",
+      "id": "4bcb1253-a636-4df4-8cb0-a35c04dfef31",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "66399b0d-8fda-4618-95c4-bfc6191617e9",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "6ada715d-3aae-4a32-a6a7-429b2e43fb93",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "f178a4a9-d090-4b56-bc4c-4b72a61a035d",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "id": "bb8ccc78-479f-4a2f-a71e-d565e439436b",
+      "reason": "infeasible"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "2bd59342-0664-4ccb-ba87-79379096cc08",
+      "reason": "infeasible"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "3aaa4e37-dc91-482e-99af-132a612d40f3",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "4f07fbe9-70de-4927-a4d5-bb28bc12c52c",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "0bf05a7d-b28b-44d2-955a-50b41e24012a",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "aa3a8974-2e85-438b-b29e-a64df44deb4b",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "a01fbce3-2793-461f-ab86-43680ccbae25",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "4e6fcf72-daf3-439f-a232-c434ce416af6",
+      "reason": "extra_environment_steps"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "21df9241-f8d7-4509-b7f1-37e501a823f7",
+      "reason": "other_output"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "id": "6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5",
+      "reason": "other_output"
+    }
+  ]
+}

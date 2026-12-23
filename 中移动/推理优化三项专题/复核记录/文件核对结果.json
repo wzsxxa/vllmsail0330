@@ -1,0 +1,153 @@
+{
+ "11": {
+  "正文与分页": {
+   "title": "第十一章 大模型加载与单卡图优化方案",
+   "pages": 75,
+   "captions": 90,
+   "figures": 30,
+   "tables": 60,
+   "equations": 13,
+   "headings": 71,
+   "paragraphs": 348,
+   "body_characters": 50318,
+   "word_links": 90,
+   "external_sources": 11,
+   "word_bookmarks": 160,
+   "font_files": 11,
+   "word_table_cells": 2282,
+   "pdf_fonts": 11,
+   "pdf_links": 95,
+   "pdf_body_bottom": [
+    618,
+    782
+   ],
+   "pdf_last_bottom": 317,
+   "issues": 0
+  },
+  "工作簿独立核验": {
+   "sheets": 26,
+   "charts": 2,
+   "data_rows": 25123,
+   "formulas": 4232,
+   "formula_sheet_counts": {
+    "指标核对": 54,
+    "分组对照": 180,
+    "逐批计时": 720,
+    "长输入边界": 298,
+    "轮换分组": 126,
+    "轮换逐批": 720,
+    "完整分片": 236,
+    "跨模型逐批": 300,
+    "题集汇总": 30,
+    "连续运行": 1568
+   },
+   "links": 239,
+   "graphic_entries": 90,
+   "discrepancies": 0
+  }
+ },
+ "13": {
+  "正文与分页": {
+   "title": "第十三章 多卡并行与分布式推理加速方案",
+   "pages": 79,
+   "captions": 116,
+   "figures": 34,
+   "tables": 82,
+   "equations": 17,
+   "headings": 85,
+   "paragraphs": 438,
+   "body_characters": 58870,
+   "word_links": 117,
+   "external_sources": 7,
+   "word_bookmarks": 200,
+   "font_files": 11,
+   "word_table_cells": 3462,
+   "pdf_fonts": 12,
+   "pdf_links": 118,
+   "pdf_body_bottom": [
+    564,
+    783
+   ],
+   "pdf_last_bottom": 678,
+   "issues": 0
+  },
+  "工作簿独立核验": {
+   "sheets": 43,
+   "charts": 2,
+   "data_rows": 49178,
+   "formulas": 40050,
+   "formula_sheet_counts": {
+    "指标核对": 108,
+    "分组对照": 540,
+    "逐批计时": 2160,
+    "长输入边界": 298,
+    "轮换分组": 378,
+    "轮换逐批": 2160,
+    "完整分片": 236,
+    "大模型分段": 36,
+    "大模型请求": 264,
+    "六卡长请求": 36,
+    "输出间隔": 18,
+    "长输出复验": 832,
+    "摘录请求": 576,
+    "逐行摘录": 18432,
+    "摘录逐批": 60,
+    "摘录配对": 192,
+    "恢复次序": 6144,
+    "数字核对": 384,
+    "首位配对": 288,
+    "首位逐行": 6144,
+    "跨模型逐批": 300,
+    "题集汇总": 80,
+    "连续运行": 384
+   },
+   "links": 325,
+   "graphic_entries": 116,
+   "discrepancies": 0
+  }
+ },
+ "20": {
+  "正文与分页": {
+   "title": "第二十章 长上下文服务与多模态 Agent 端到端加速方案",
+   "pages": 77,
+   "captions": 119,
+   "figures": 33,
+   "tables": 86,
+   "equations": 7,
+   "headings": 80,
+   "paragraphs": 386,
+   "body_characters": 50334,
+   "word_links": 121,
+   "external_sources": 5,
+   "word_bookmarks": 198,
+   "font_files": 11,
+   "word_table_cells": 3495,
+   "pdf_fonts": 12,
+   "pdf_links": 126,
+   "pdf_body_bottom": [
+    543,
+    783
+   ],
+   "pdf_last_bottom": 734,
+   "issues": 0
+  },
+  "工作簿独立核验": {
+   "sheets": 35,
+   "charts": 2,
+   "data_rows": 14301,
+   "formulas": 16054,
+   "formula_sheet_counts": {
+    "指标核对": 45,
+    "交付速度": 574,
+    "同题配对": 13440,
+    "交付判定": 1092,
+    "相同文件": 112,
+    "对象检查": 728,
+    "独立重评": 63
+   },
+   "links": 316,
+   "graphic_entries": 119,
+   "discrepancies": 0
+  }
+ }
+}
