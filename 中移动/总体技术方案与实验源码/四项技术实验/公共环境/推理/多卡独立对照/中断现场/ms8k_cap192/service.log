@@ -1,0 +1,3785 @@
+(EngineCore pid=2964888) INFO 12-23 12:48:52 [core.py:139] Initializing a V1 LLM engine (v0.33.1.dev0+g4ba787ec9959e566d3b587a796dff07673324da5.d20261122) with config: model='$HYBRID', speculative_config=None
+(Worker pid=2964963) INFO 12-23 12:49:12 [pynccl.py:148] vLLM is using nccl==2.27.3
+(Worker pid=2964963) INFO 12-23 12:49:13 [cuda_communicator.py:353] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=2964963) INFO 12-23 12:49:14 [parallel_state.py:2385] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker_TP0 pid=2964963) INFO 12-23 12:49:18 [default_loader.py:506] Loading weights took 1.77 seconds
+(Worker_TP6 pid=2964964) INFO 12-23 12:49:19 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.615210 seconds
+(Worker_TP0 pid=2964963) INFO 12-23 12:49:19 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.732256 seconds
+(Worker_TP2 pid=2964966) INFO 12-23 12:49:19 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.736895 seconds
+(Worker_TP4 pid=2964967) INFO 12-23 12:49:19 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.737457 seconds
+(Worker_TP3 pid=2964969) INFO 12-23 12:49:19 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.738209 seconds
+(Worker_TP5 pid=2964968) INFO 12-23 12:49:19 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.739072 seconds
+(Worker_TP1 pid=2964962) INFO 12-23 12:49:19 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.741509 seconds
+(Worker_TP7 pid=2964965) INFO 12-23 12:49:19 [model_runner.py:428] Model loading took 6.45 GiB memory and 4.748580 seconds
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/11 [00:00<?, ?it/s][umd error]: 
+Exception trap:
+Demangled name: void scatter_gather<8, 256>(Peers, int, unsigned int const*, unsigned int*, int)
+=>		s.trap	0x6
+Exception trap:
+Demangled name: void scatter_gather<8, 256>(Peers, int, unsigned int const*, unsigned int*, int)
+=>		s.trap	0x6
+Exception trap:
+Demangled name: void scatter_gather<8, 256>(Peers, int, unsigned int const*, unsigned int*, int)
+=>		s.trap	0x6
+Exception trap:
+Demangled name: void scatter_gather<8, 256>(Peers, int, unsigned int const*, unsigned int*, int)
+=>		s.trap	0x6
+(Worker_TP0 pid=2964963) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP0 pid=2964963) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP0 pid=2964963) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP0 pid=2964963) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(EngineCore pid=2964888) ERROR 12-23 12:49:51 [core.py:1584] RuntimeError: Worker failed with error 'CUDA error: unspecified launch failure
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+Traceback (most recent call last):
+Traceback (most recent call last):
+torch.AcceleratorError: CUDA error: unspecified launch failure
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+(Worker_TP3 pid=2964969) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP3 pid=2964969) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP3 pid=2964969) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP3 pid=2964969) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+(Worker_TP5 pid=2964968) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP5 pid=2964968) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP5 pid=2964968) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP5 pid=2964968) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+Exception trap:
+Demangled name: void scatter_gather<8, 256>(Peers, int, unsigned int const*, unsigned int*, int)
+=>		s.trap	0x6
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: echo: write errorwrite errorwrite error: Broken pipe: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+(Worker_TP2 pid=2964966) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP2 pid=2964966) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP2 pid=2964966) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP2 pid=2964966) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+(Worker_TP6 pid=2964964) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP6 pid=2964964) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP6 pid=2964964) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP6 pid=2964964) ERROR 12-23 12:49:51 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorecho: write error: Broken pipewrite error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: echo: write errorwrite errorwrite error: Broken pipe: Broken pipe: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipeecho: 
+write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+Exception trap:
+Demangled name: void scatter_gather<8, 256>(Peers, int, unsigned int const*, unsigned int*, int)
+=>		s.trap	0x6
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: echo: write errorwrite error: Broken pipe: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+echo: write error: Broken pipe
+Exception trap:
+Demangled name: void scatter_gather<8, 256>(Peers, int, unsigned int const*, unsigned int*, int)
+=>		s.trap	0x6
+Exception trap:
+Demangled name: void scatter_gather<8, 256>(Peers, int, unsigned int const*, unsigned int*, int)
+=>		s.trap	0x6
+(Worker_TP1 pid=2964962) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP1 pid=2964962) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP1 pid=2964962) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP1 pid=2964962) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP4 pid=2964967) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP4 pid=2964967) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP4 pid=2964967) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP4 pid=2964967) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP7 pid=2964965) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP7 pid=2964965) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP7 pid=2964965) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+(Worker_TP7 pid=2964965) ERROR 12-23 12:49:53 [multiproc_executor.py:1189] torch.AcceleratorError: CUDA error: unspecified launch failure
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+torch.AcceleratorError: CUDA error: unspecified launch failure
+torch.AcceleratorError: CUDA error: unspecified launch failure
+torch.AcceleratorError: CUDA error: unspecified launch failure
+torch.AcceleratorError: CUDA error: unspecified launch failure
+torch.AcceleratorError: CUDA error: unspecified launch failure
+torch.AcceleratorError: CUDA error: unspecified launch failure
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Traceback (most recent call last):
+RuntimeError: Worker failed with error 'CUDA error: unspecified launch failure
+Traceback (most recent call last):
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+Traceback (most recent call last):
+ImportError: sys.meta_path is None, Python is likely shutting down

@@ -1,0 +1,6 @@
+{
+ "server": "ms8c",
+ "client_status": null,
+ "reason": "host and client exited during partial experiment, HTTP service stopped separately",
+ "abandoned": true
+}

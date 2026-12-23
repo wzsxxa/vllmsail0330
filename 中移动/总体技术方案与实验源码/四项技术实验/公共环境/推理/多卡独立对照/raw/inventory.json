@@ -1,0 +1,37 @@
+{
+ "python": "3.12.3",
+ "install": {
+  "torch": "2.13.0+v0.1.0.ppu2.2.0",
+  "vllm": "0.33.0+v0.1.0.ppu2.2.1",
+  "requests": "2.34.2",
+  "transformers": "5.16.1",
+  "tokenizers": "0.23.3",
+  "safetensors": "0.8.0"
+ },
+ "driver": "PPU-SMI 1.31          Driver Version: 2.1.1-rbd225  HGGC Version: 13.3",
+ "compiler": "Cuda compilation tools, release 13.0, V13.0.0",
+ "inputs": {
+  "CE": {
+   "bytes": 511499,
+   "sha256": "847de2bb928b194e693cb2544f1db2252fdb871e683bc8f9a175ce06d5601f0c"
+  },
+  "GSM": {
+   "bytes": 749738,
+   "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+  }
+ },
+ "model": {
+  "config.json": {
+   "bytes": 4312,
+   "sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
+  },
+  "tokenizer.json": {
+   "bytes": 12809320,
+   "sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+  },
+  "model.safetensors.index.json": {
+   "bytes": 112216,
+   "sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df"
+  }
+ }
+}

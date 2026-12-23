@@ -1,0 +1,14 @@
+(EngineCore_DP0 pid=2945207) INFO 12-23 11:58:52 [core.py:139] Initializing a V1 LLM engine (v0.33.1.dev0+g4ba787ec9959e566d3b587a796dff07673324da5.d20261122) with config: model='$HYBRID', speculative_config=None
+(Worker pid=2945342) INFO 12-23 11:59:11 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2945342) INFO 12-23 11:59:22 [default_loader.py:506] Loading weights took 9.06 seconds
+(Worker pid=2945342) INFO 12-23 11:59:23 [model_runner.py:428] Model loading took 50.13 GiB memory and 11.744739 seconds
+(Worker pid=2945341) INFO 12-23 11:59:23 [model_runner.py:428] Model loading took 50.13 GiB memory and 11.935581 seconds
+(Worker pid=2945342) INFO 12-23 11:59:41 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.08 GiB
+(Worker pid=2945342) INFO 12-23 11:59:41 [gpu_worker.py:772] Available KV cache memory: 29.63 GiB
+(EngineCore_DP0 pid=2945207) INFO 12-23 11:59:41 [kv_cache_utils.py:1147] GPU KV cache size: 298,285 tokens, Maximum concurrency for 8,192 tokens per request: 36.41x
+(Worker pid=2945342) INFO 12-23 11:59:43 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.09 GiB
+(Worker pid=2945341) INFO 12-23 11:59:49 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.08 GiB
+(EngineCore_DP1 pid=2945251) INFO 12-23 11:59:49 [kv_cache_utils.py:1147] GPU KV cache size: 279,491 tokens, Maximum concurrency for 8,192 tokens per request: 34.12x
+(Worker pid=2945341) INFO 12-23 11:59:51 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.08 GiB
+INFO:     Application startup complete.
+INFO:     Application startup complete.

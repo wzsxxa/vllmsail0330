@@ -1,0 +1,6 @@
+{
+ "server": "ms22a",
+ "client_status": 143,
+ "reason": "host and client exited during partial experiment, HTTP service stopped separately",
+ "abandoned": true
+}

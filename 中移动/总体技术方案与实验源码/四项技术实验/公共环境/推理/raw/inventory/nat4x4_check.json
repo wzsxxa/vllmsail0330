@@ -1,0 +1,17 @@
+{
+ "tag": "nat4x4",
+ "tp": 4,
+ "ok": 192,
+ "fail": 0,
+ "issues": [],
+ "n": {
+  "q": 64,
+  "k": 64,
+  "v": 64
+ },
+ "bytes": 2348810240,
+ "distinct": 192,
+ "wrong_count": 0,
+ "missing_bytes": 0,
+ "pair_dup": 0
+}

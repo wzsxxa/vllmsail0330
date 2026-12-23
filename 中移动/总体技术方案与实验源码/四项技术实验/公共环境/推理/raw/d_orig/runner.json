@@ -1,0 +1,60 @@
+{
+  "tag": "d_orig",
+  "cards": [
+    15
+  ],
+  "port": 27815,
+  "argv": [
+    "d_orig",
+    "15",
+    "--mdl",
+    "DENSE",
+    "--port",
+    "27815"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "$DENSE",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "27815",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--pipeline-parallel-size",
+    "1",
+    "--attention-backend",
+    "FLASH_ATTN",
+    "--enable-prefix-caching"
+  ],
+  "checkpoint": {
+    "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "15",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/d_orig",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797956747.8911638,
+  "pid": 1572701,
+  "runner": 1572700,
+  "ready": 78.88959053903818,
+  "rc": 0,
+  "end_ts": 1797956981.7700152
+}

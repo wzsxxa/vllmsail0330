@@ -1,0 +1,82 @@
+{
+ "ts": 1798002517.5792742,
+ "cards": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "design": "A",
+ "hashes": {
+  "ms8a": "6d98b10bb0037629078a5221f61fe5bf6c849c31d7c0cc22e1c717a6525c1bd2",
+  "ms8k": "c97cf1001a04f53e81dc8970f5501781f277cf9147392e6eb48dc69e28f3470f",
+  "ms44a": "4f590c94a0639d2fd0fe005686e09c2a1658364ba003e2a1122c3395729268e6"
+ },
+ "valid_on": [
+  "B",
+  "C"
+ ],
+ "budget": 8192,
+ "multiplier": 2,
+ "note": "Compare stationary workload classes only. No live switches and no best-of aggregation.",
+ "assignments": [
+  [
+   1,
+   128,
+   128,
+   "tp8"
+  ],
+  [
+   8,
+   128,
+   128,
+   "tp8"
+  ],
+  [
+   16,
+   128,
+   128,
+   "tp8"
+  ],
+  [
+   32,
+   128,
+   128,
+   "tp8"
+  ],
+  [
+   32,
+   128,
+   512,
+   "tp8"
+  ],
+  [
+   32,
+   512,
+   128,
+   "two_tp4"
+  ],
+  [
+   32,
+   1024,
+   64,
+   "two_tp4"
+  ],
+  [
+   32,
+   384,
+   256,
+   "tp8"
+  ],
+  [
+   64,
+   128,
+   128,
+   "tp8"
+  ]
+ ]
+}

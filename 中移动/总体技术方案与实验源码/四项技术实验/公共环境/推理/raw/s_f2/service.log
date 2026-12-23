@@ -1,0 +1,12 @@
+(EngineCore pid=1537804) INFO 12-23 00:11:42 [default_loader.py:506] Loading weights took 8.66 seconds
+(EngineCore pid=1537804) INFO 12-23 00:11:44 [default_loader.py:506] Loading weights took 0.83 seconds
+(EngineCore pid=1537804) INFO 12-23 00:11:45 [model_runner.py:428] Model loading took 50.93 GiB memory and 12.506211 seconds
+(EngineCore pid=1537804) INFO 12-23 00:11:45 [interface.py:1108] Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=1537804) INFO 12-23 00:11:54 [backends.py:1187] [backbone] Dynamo bytecode transform time: 8.58 s
+(EngineCore pid=1537804) INFO 12-23 00:11:56 [backends.py:417] [backbone] Compiling a graph for compile range (1, 4096) takes 0.77 s
+(EngineCore pid=1537804) INFO 12-23 00:11:59 [backends.py:1187] [eagle_head] Dynamo bytecode transform time: 0.34 s
+(EngineCore pid=1537804) INFO 12-23 00:12:00 [backends.py:417] [eagle_head] Compiling a graph for compile range (1, 4096) takes 0.06 s
+(EngineCore pid=1537804) INFO 12-23 00:12:05 [model_runner.py:1163] Graph capturing finished in 4 secs, took 0.26 GiB
+(EngineCore pid=1537804) INFO 12-23 00:12:06 [gpu_worker.py:772] Available KV cache memory: 28.62 GiB
+(EngineCore pid=1537804) INFO 12-23 00:12:06 [kv_cache_utils.py:1147] GPU KV cache size: 196,251 tokens, Maximum concurrency for 8,192 tokens per request: 23.96x
+(EngineCore pid=1537804) INFO 12-23 00:12:11 [model_runner.py:1163] Graph capturing finished in 4 secs, took 0.30 GiB

@@ -1,0 +1,28 @@
+{
+ "gates": 26,
+ "expert_tensors": 4992,
+ "total": 5291,
+ "details": [
+  {
+   "name": "model-00001-of-000004.safetensors",
+   "n": 1329,
+   "sha256": "cc9df21729b0fd0561c6e4f7c9e8dd25b095709a67da55f85dd4ad57e44d64e9"
+  },
+  {
+   "name": "model-00002-of-000004.safetensors",
+   "n": 1491,
+   "sha256": "68403131a145e95b75fe70f728b9580d9959061ca286fbf73e06f46c7eda607a"
+  },
+  {
+   "name": "model-00003-of-000004.safetensors",
+   "n": 1491,
+   "sha256": "8260acf9665f543f53c27e4a7a9c31366701393e3281ab6279c0fa54a060a283"
+  },
+  {
+   "name": "model-00004-of-000004.safetensors",
+   "n": 980,
+   "sha256": "76fed35580f06f806be8560c9d041bd551ace95efbd01ed3ec67c2700dc31bae"
+  }
+ ],
+ "seconds": 50.28230781387538
+}

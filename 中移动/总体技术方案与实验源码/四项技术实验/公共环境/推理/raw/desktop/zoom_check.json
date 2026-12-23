@@ -1,0 +1,234 @@
+[
+ {
+  "run": "scopeA_raw",
+  "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+  "receipt": "45f98c3bdbf4cf1633bc6562cbbf3da63e674424bec21b96656c0872e9f3cebd",
+  "inhash": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+  "outhash": "9a163cea7266f3daeefec686162d82a4e2d48df1a907df14de9bf7a8e8bcfd15",
+  "status": "saved",
+  "score": 1,
+  "file_score": 1.0,
+  "initial": 260,
+  "final": 50,
+  "actions": [
+   [
+    "zoom",
+    50,
+    false
+   ],
+   [
+    "save",
+    null,
+    false
+   ]
+  ]
+ },
+ {
+  "run": "scopeA_joint",
+  "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+  "receipt": "73ec0eb611bb1a3a446a582aa35e77a1c682e3a9dc5650379fcbe59e2711d968",
+  "inhash": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+  "outhash": "bf150d9fdf1240815bb3f495843b59441f53c2f72df08e700fcd0a3d8848beea",
+  "status": "saved",
+  "score": 1,
+  "file_score": 1.0,
+  "initial": 260,
+  "final": 75,
+  "actions": [
+   [
+    "zoom",
+    75,
+    false
+   ],
+   [
+    "save",
+    null,
+    false
+   ]
+  ]
+ },
+ {
+  "run": "scopeB_raw",
+  "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+  "receipt": "3cc185c56fcf281899c1f26c4841337eab2d9dc59c1faf737b0500ee3c149b0b",
+  "inhash": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+  "outhash": "de3149625063d73ece620c035e26b5c7dd432d22ac0b9f8b8e33244edd0d700f",
+  "status": "saved",
+  "score": 1,
+  "file_score": 1.0,
+  "initial": 260,
+  "final": 50,
+  "actions": [
+   [
+    "zoom",
+    50,
+    false
+   ],
+   [
+    "save",
+    null,
+    false
+   ]
+  ]
+ },
+ {
+  "run": "scopeB_joint",
+  "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+  "receipt": "d4cdea12040274b7c69563a8c56060801c1b829773fc691aa754531e55eee6ab",
+  "inhash": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+  "outhash": "bbd47b3b4b177fecc004f7f5f3c29510065b5faebbd42b61f352860f6bb78faf",
+  "status": "saved",
+  "score": 1,
+  "file_score": 1.0,
+  "initial": 260,
+  "final": 75,
+  "actions": [
+   [
+    "zoom",
+    75,
+    false
+   ],
+   [
+    "save",
+    null,
+    false
+   ]
+  ]
+ },
+ {
+  "run": "checkA_raw",
+  "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+  "receipt": "df087482fc95beccd9756430047feb23047f727085ceb2959b9b76da54411d45",
+  "inhash": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+  "outhash": "9c4e5a0d35497f381412c2a0dc86e7f6b78d962720e4c70e5a817156dc690f9c",
+  "status": "unsupported",
+  "score": 0,
+  "file_score": 1.0,
+  "initial": 260,
+  "final": 20,
+  "actions": [
+   [
+    "zoom",
+    50,
+    false
+   ],
+   [
+    "zoom",
+    25,
+    false
+   ],
+   [
+    "zoom",
+    20,
+    false
+   ],
+   [
+    "stop",
+    null,
+    true
+   ]
+  ]
+ },
+ {
+  "run": "checkA_joint",
+  "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+  "receipt": "198863669d8149fd7875d9c92ffa988834424534429828b1656cfc3587adc333",
+  "inhash": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+  "outhash": "86d887a60dbe69427c7c390ec9b9343ca33f3b7f6a1244e85834861ffd43c642",
+  "status": "repeated",
+  "score": 1,
+  "file_score": 1.0,
+  "initial": 260,
+  "final": 25,
+  "actions": [
+   [
+    "zoom",
+    50,
+    false
+   ],
+   [
+    "zoom",
+    75,
+    false
+   ],
+   [
+    "zoom",
+    50,
+    false
+   ],
+   [
+    "zoom",
+    25,
+    false
+   ],
+   [
+    "zoom",
+    25,
+    false
+   ],
+   [
+    "zoom",
+    25,
+    false
+   ]
+  ]
+ },
+ {
+  "run": "checkB_raw",
+  "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+  "receipt": "8cf5255c3103d242cae00de5583bdda07dbd59bd6df4494abeffebd5ee777a5b",
+  "inhash": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+  "outhash": "8e1ebad008dbe98f349392d6bc74f93dd80a1edb8253975ac2955ccca5513f8d",
+  "status": "saved",
+  "score": 1,
+  "file_score": 1.0,
+  "initial": 260,
+  "final": 50,
+  "actions": [
+   [
+    "zoom",
+    50,
+    false
+   ],
+   [
+    "save",
+    null,
+    false
+   ]
+  ]
+ },
+ {
+  "run": "checkB_joint",
+  "id": "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17",
+  "receipt": "23683ef10dd9cf41efd328e723317dc2bbd45d98b7a86c0d6fe61799ac263e8d",
+  "inhash": "5eff9cf0ce47825fcac953282fcbc7cf144f12cf99f1ad6914ae345a0a995967",
+  "outhash": "f66e4d8e9a94acefe69b32c52d6c5030b2ecdbb1fa12827726b150c0c0621d0f",
+  "status": "repeated",
+  "score": 1,
+  "file_score": 1.0,
+  "initial": 260,
+  "final": 25,
+  "actions": [
+   [
+    "zoom",
+    50,
+    false
+   ],
+   [
+    "zoom",
+    25,
+    false
+   ],
+   [
+    "zoom",
+    25,
+    false
+   ],
+   [
+    "zoom",
+    25,
+    false
+   ]
+  ]
+ }
+]

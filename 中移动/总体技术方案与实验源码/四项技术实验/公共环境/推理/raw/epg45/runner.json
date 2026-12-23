@@ -1,0 +1,62 @@
+{
+  "tag": "epg45",
+  "cards": [
+    4,
+    5
+  ],
+  "port": 29504,
+  "argv": [
+    "epg45",
+    "4,5",
+    "--mdl",
+    "models/ds16_perm",
+    "--auto-attn",
+    "--port",
+    "29504",
+    "--enable-expert-parallel"
+  ],
+  "cmd": [
+    "vllm",
+    "serve",
+    "models/ds16_perm",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "29504",
+    "--served-model-name",
+    "lab",
+    "--max-num-seqs",
+    "16",
+    "--max-model-len",
+    "8192",
+    "--max-num-batched-tokens",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.84",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "2",
+    "--pipeline-parallel-size",
+    "1",
+    "--enable-prefix-caching",
+    "--enable-expert-parallel"
+  ],
+  "checkpoint": {
+    "config.json": "f346286b0f1c8b044252fd54cb4fa78b9fab6472a6e8bebb9edfe03d414ea03d",
+    "model.safetensors.index.json": "c0413d309e16ff4dcaa5dbc298d50e5ae4dfa857c274643b8358c7c621234d65",
+    "tokenizer.json": "41f3bf64213da8c012d8bd0871a58a1fdf70463e8f08f110ddbb1082f529f669"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "4,5",
+    "VLLM_USE_AOT_COMPILE": "0",
+    "VLLM_CACHE_ROOT": "$T/cache/epg45",
+    "OMP_NUM_THREADS": "3"
+  },
+  "ts": 1797960385.9682317,
+  "pid": 1760377,
+  "runner": 1760375,
+  "ready": 288.91281305998564,
+  "rc": 0,
+  "end_ts": 1797960760.9095693
+}

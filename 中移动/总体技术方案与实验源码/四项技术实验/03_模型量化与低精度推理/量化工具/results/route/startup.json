@@ -1,0 +1,21 @@
+{
+  "run": "route",
+  "version": "0.33.1.dev0+g4ba787ec9959e566d3b587a796dff07673324da5.d20261122",
+  "started": false,
+  "peak_sampled_running": null,
+  "sampled_intervals": 0,
+  "block": 8192,
+  "kv_gib": null,
+  "tokens": null,
+  "padding_pct": 167.69,
+  "excerpts": [
+    "TurboQuant is not yet compatible with FlashAttention >= 3. Overriding flash_attn_version to 2. To silence this warning, pass --attention-config.flash_attn_version=2",
+    "Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.",
+    "Using AttentionBackendEnum.TURBOQUANT backend.",
+    "Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "Using FlashAttention version 2",
+    "Padding mamba page size by 167.69% to ensure that mamba page size and attention page size are exactly equal.",
+    "Setting attention block size to 8192 tokens so the quantized primary KV page covers the higher-precision padded-spec page.",
+    "ValueError: The resolved KV cache layout (LBNHC) does not store blocks as dense, unpadded pages (block stride 33554432 != page 8585216), so a manager block cannot be split into 64 kernel blocks of 128 tokens. Reduce --block-size to 128 or set VLLM_KV_CACHE_LAYOUT to a layer-compact layout (e.g. LBNHC)."
+  ]
+}

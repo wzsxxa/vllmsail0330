@@ -1,0 +1,117 @@
+{
+ "plan": {
+  "seed": 211,
+  "reps": 5,
+  "schedule": [
+   [
+    "vx8"
+   ],
+   [
+    "vx8k"
+   ],
+   [
+    "vx44",
+    "vx44_1"
+   ]
+  ],
+  "devices": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "assignments": [
+   [
+    384,
+    192,
+    "two_tp4",
+    "new"
+   ],
+   [
+    576,
+    320,
+    "tp8",
+    "new"
+   ],
+   [
+    960,
+    96,
+    "two_tp4",
+    "new"
+   ],
+   [
+    384,
+    128,
+    "two_tp4",
+    "recheck"
+   ],
+   [
+    256,
+    64,
+    "two_tp4",
+    "recheck"
+   ],
+   [
+    448,
+    256,
+    "tp8",
+    "new"
+   ],
+   [
+    384,
+    64,
+    "two_tp4",
+    "recheck"
+   ],
+   [
+    448,
+    192,
+    "two_tp4",
+    "new"
+   ],
+   [
+    640,
+    160,
+    "two_tp4",
+    "new"
+   ],
+   [
+    320,
+    192,
+    "tp8",
+    "new"
+   ],
+   [
+    192,
+    160,
+    "tp8",
+    "new"
+   ],
+   [
+    256,
+    128,
+    "two_tp4",
+    "recheck"
+   ]
+  ],
+  "sources": {
+   "src/validation13.py": "df62d168c0132b626ee8e5c8604e574ba8ee8b84e1e34de1d2507e471312e63f",
+   "src/measure.py": "f08bce7c3563296aca66b43f96587847d8fa1e1d8fb271d59f45c6f288d16a5d",
+   "src/parallel13.py": "83c4a1518e08a0c4c4c1862a5c214abcf96e68cd6a57bb530f86be531add2a34",
+   "env/validate13.sh": "00acd201b12c72e3a87526875f5cf16f9acb774249e7675b9ccf4171e048721a",
+   "env/validate_group.sh": "09b78a759b986fded6a4905220f5b93b04732020d7ed9d2444b947c5e38c25e4",
+   "raw/sweep_plan.json": "a806ac71a0e9948e38f46ae106997cbf6fd7ce6baa0696c0c4e3117667b497bd",
+   "raw/final8.json": "d317ac65bb2bf8849e58fb531d209e989d70d31897411bc31426fdc9219f88b6",
+   "raw/ms8kc/boundary.jsonl": "4803c701238f32ad76606bcd363ebee2474aa01ed8ab33b6ec6b60510694553a",
+   "raw/ms8c/boundary.jsonl": "8dfba2b041b418301a09db00f6b865feb35024dfc2dfbbf9beb59e151eb8a913",
+   "raw/ms44c/boundary.jsonl": "e7a79bfcf7149909a7c13c8887c26dada5e900dcc69c3c8de47ca8cfdc4f5b43"
+  }
+ },
+ "created": 1798009934.1711915,
+ "discovery": 8,
+ "note": "At 32 simultaneous requests only. s >= 2n selects two TP4 services. Disjoint prompts. Four repeated lengths and eight unseen pairs, evaluated separately."
+}

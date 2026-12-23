@@ -1,0 +1,31 @@
+{
+ "seq": "experts355",
+ "n": 44691,
+ "old": "layers",
+ "ok": true,
+ "types": "elements",
+ "declared": 358337791296,
+ "nextn": 1,
+ "categories": {
+  "embedding": 1,
+  "decoder": 44186,
+  "nextn": 502,
+  "output": 1,
+  "other": 1
+ },
+ "volumes": {
+  "embedding": 1551892480,
+  "decoder": 702491891328,
+  "nextn": 11079924864,
+  "output": 1551892480,
+  "other": 10240
+ },
+ "latency_ms": [
+  245.35102490335703,
+  278.681761585176,
+  263.9856645837426,
+  259.0196346864104,
+  276.9621489569545,
+  264.2292231321335
+ ]
+}

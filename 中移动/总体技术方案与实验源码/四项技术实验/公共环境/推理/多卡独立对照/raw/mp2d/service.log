@@ -1,0 +1,15 @@
+(EngineCore pid=2942891) INFO 12-23 11:54:35 [core.py:139] Initializing a V1 LLM engine (v0.33.1.dev0+g4ba787ec9959e566d3b587a796dff07673324da5.d20261122) with config: model='$HYBRID', speculative_config=None
+(Worker pid=2942954) INFO 12-23 11:54:53 [pynccl.py:148] vLLM is using nccl==2.27.3
+(Worker pid=2942954) INFO 12-23 11:54:54 [cuda_communicator.py:353] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=2942954) INFO 12-23 11:54:54 [parallel_state.py:2385] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker_TP0 pid=2942954) INFO 12-23 11:55:02 [default_loader.py:506] Loading weights took 5.87 seconds
+(Worker_TP1 pid=2942955) INFO 12-23 11:55:03 [model_runner.py:428] Model loading took 25.15 GiB memory and 8.323029 seconds
+(Worker_TP0 pid=2942954) INFO 12-23 11:55:03 [model_runner.py:428] Model loading took 25.15 GiB memory and 8.323641 seconds
+(Worker_TP1 pid=2942955) INFO 12-23 11:55:21 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.13 GiB
+(Worker_TP0 pid=2942954) INFO 12-23 11:55:21 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.13 GiB
+(Worker_TP0 pid=2942954) INFO 12-23 11:55:22 [gpu_worker.py:772] Available KV cache memory: 54.49 GiB
+(EngineCore pid=2942891) INFO 12-23 11:55:22 [kv_cache_utils.py:1147] GPU KV cache size: 1,097,246 tokens, Maximum concurrency for 8,192 tokens per request: 133.94x
+(Worker_TP0 pid=2942954) INFO 12-23 11:55:25 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.13 GiB
+(Worker_TP1 pid=2942955) INFO 12-23 11:55:25 [model_runner.py:1163] Graph capturing finished in 3 secs, took 0.13 GiB
+INFO:     Application startup complete.
+INFO:     Application shutdown complete.

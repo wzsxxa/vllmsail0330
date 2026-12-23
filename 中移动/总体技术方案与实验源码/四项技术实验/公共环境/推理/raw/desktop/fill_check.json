@@ -1,0 +1,148 @@
+[
+ {
+  "run": "scopeA_raw",
+  "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+  "receipt": "c60046b4b31189b155d1b49d5864baf7095248ca8b74ad1f853d1cc21e2e29fc",
+  "out": "0ef37181efd8590c42d61cb3c9ede4e29caed4fc955a9bc8143887706ebcbc6a",
+  "sequence": [
+   "select",
+   "select",
+   "set",
+   "fill_down",
+   "save"
+  ],
+  "rounds": 5,
+  "area": "C2:C29",
+  "formula_count": 1,
+  "nonempty": 1,
+  "errors": 0,
+  "file_score": 0
+ },
+ {
+  "run": "scopeA_ui",
+  "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+  "receipt": "a932262d80d54b26b5e4ec1bac61b08f8e7c2008bab52271dabc2ec2a17b494e",
+  "out": "cc679e7aabf1a0808b3c02451bf0244a990020ff66deacdf7e0e3feaa8a75684",
+  "sequence": [
+   "select",
+   "set",
+   "fill_down",
+   "save"
+  ],
+  "rounds": 1,
+  "area": "C2:C29",
+  "formula_count": 28,
+  "nonempty": 28,
+  "errors": 0,
+  "file_score": 1
+ },
+ {
+  "run": "scopeA_limit",
+  "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+  "receipt": "722c10d72b7a54b29e2541b8ebe4927b206bad669a5fc624a90959f52ffc8c77",
+  "out": "f8aedf4d0089c8d604ceb396fefcff5396194849fe1516036adb6a8f904df2e9",
+  "sequence": [
+   "select",
+   "fill_down",
+   "set",
+   "save"
+  ],
+  "rounds": 1,
+  "area": "C2:C29",
+  "formula_count": 1,
+  "nonempty": 1,
+  "errors": 0,
+  "file_score": 0
+ },
+ {
+  "run": "scopeA_joint",
+  "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+  "receipt": "bd8fb111724542123500691ec949b0a24e6f22209df49ae11f50429f255bbc89",
+  "out": "30c4c32f937435f25c429d3ad3aa68ba722dc79f2f382b4a5705faf415fe4652",
+  "sequence": [
+   "select",
+   "fill_down",
+   "set",
+   "save"
+  ],
+  "rounds": 1,
+  "area": "C2:C29",
+  "formula_count": 1,
+  "nonempty": 1,
+  "errors": 0,
+  "file_score": 0
+ },
+ {
+  "run": "scopeB_raw",
+  "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+  "receipt": "35a117da3590bfceea04931fbacf3f9a6ae9977f4603de846b6255390cab9ce4",
+  "out": "dfebd04f22b00d701ce5abc66e1bc56aa0ab5b1db83aabbea8b951a78420f484",
+  "sequence": [
+   "select",
+   "select",
+   "set",
+   "fill_down",
+   "save"
+  ],
+  "rounds": 5,
+  "area": "C2:C29",
+  "formula_count": 1,
+  "nonempty": 1,
+  "errors": 0,
+  "file_score": 0
+ },
+ {
+  "run": "scopeB_ui",
+  "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+  "receipt": "1822be04aed2288c206c3aecbf9fc01149cf151c707a35e6a9549de14726c323",
+  "out": "f7ea9c972fb2e7413451607eb59c0a89c032a5a241fd79f05c5f4f2d808f5203",
+  "sequence": [
+   "select",
+   "set",
+   "fill_down",
+   "save"
+  ],
+  "rounds": 1,
+  "area": "C2:C29",
+  "formula_count": 28,
+  "nonempty": 28,
+  "errors": 0,
+  "file_score": 1
+ },
+ {
+  "run": "scopeB_limit",
+  "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+  "receipt": "bb3be1fbb4f3ec53f76b59bcd2b76a3c15af9e91e23be70f157b21421df1781e",
+  "out": "daec3c3ddbb3d4f77723f75579d2c5c0dd67bd2d5a43ab7ac1afa422cc29c85e",
+  "sequence": [
+   "select",
+   "fill_down",
+   "set",
+   "save"
+  ],
+  "rounds": 1,
+  "area": "C2:C29",
+  "formula_count": 1,
+  "nonempty": 1,
+  "errors": 0,
+  "file_score": 0
+ },
+ {
+  "run": "scopeB_joint",
+  "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+  "receipt": "ade31ba781e6e09460e3d08f06c4b64dce696c7aef404e54946d78cab0708f04",
+  "out": "19365dfa8379071f3a808f55b4537774bf307a95ce0575a6556c60fb4e74d134",
+  "sequence": [
+   "select",
+   "fill_down",
+   "set",
+   "save"
+  ],
+  "rounds": 1,
+  "area": "C2:C29",
+  "formula_count": 1,
+  "nonempty": 1,
+  "errors": 0,
+  "file_score": 0
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "label": "zero",
+  "same": true,
+  "k0": 136,
+  "klen": 0.0,
+  "scale": 0.0,
+  "lo": 0.0,
+  "used": 1,
+  "absmax": 0.0,
+  "alternate_scale": 5.960464477539063e-08,
+  "alternate_error": 0.0
+ },
+ {
+  "label": "constant",
+  "same": true,
+  "k0": 136,
+  "klen": 0.0,
+  "scale": 0.0,
+  "lo": 1.25,
+  "used": 1,
+  "absmax": 0.0,
+  "alternate_scale": 5.960464477539063e-08,
+  "alternate_error": 0.0
+ },
+ {
+  "label": "tiny",
+  "same": true,
+  "k0": 136,
+  "klen": 0.0,
+  "scale": 0.0,
+  "lo": 0.0,
+  "used": 16,
+  "absmax": 2.551823854446411e-07,
+  "alternate_scale": 5.960464477539063e-08,
+  "alternate_error": 2.9802322387695312e-08
+ },
+ {
+  "label": "bipolar",
+  "same": true,
+  "k0": 136,
+  "klen": 0.0,
+  "scale": 0.13330078125,
+  "lo": -1.0,
+  "used": 16,
+  "absmax": 0.06494140625,
+  "alternate_scale": 0.13330078125,
+  "alternate_error": 0.06494140625
+ },
+ {
+  "label": "shifted",
+  "same": true,
+  "k0": 136,
+  "klen": 0.0,
+  "scale": 0.066650390625,
+  "lo": 8.0,
+  "used": 16,
+  "absmax": 0.033447265625,
+  "alternate_scale": 0.066650390625,
+  "alternate_error": 0.033203125
+ }
+]

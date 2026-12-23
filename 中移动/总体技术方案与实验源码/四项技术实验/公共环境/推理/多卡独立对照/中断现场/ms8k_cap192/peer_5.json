@@ -1,0 +1,12 @@
+{
+ "cut": 2,
+ "secondary": "d2826c31282658440e48529e33c8e962e700664fbfba39874f69082386fc2aa9",
+ "library": "libmore256.so",
+ "sha256": "38daa793f0017bf90b6c093edead04dbd1ffca42c8ad53280d1352f96024269e",
+ "limit": 192,
+ "rank": 5,
+ "size": 8,
+ "device": 5,
+ "observations": [],
+ "error": 0
+}

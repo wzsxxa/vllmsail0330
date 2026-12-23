@@ -1,0 +1,51 @@
+{
+  "version": "3.12.3",
+  "evaluators": {
+    "utils": "2476e28f1c4ae2b423bb5bd478b8bb1c7d1f0eb383ace9faf3f828e300ad183a",
+    "docs": "fcfcb2bdc0af1df69d24acfc20be1aa2a3b7fb8992bcda5b171df74284c82166",
+    "table": "2d04a95c198ae58c95708992c6f0b36df106372401c7885751e25c874349fb11",
+    "slides": "ea4cdbbc63cc35a172ddcb36af57a0fa6efd880bfa512cb7c27e36f5fd37813e"
+  },
+  "measurements": [
+    {
+      "name": "fieldB_joint",
+      "n": 91,
+      "files_passed": 36.0,
+      "passed": 36.0,
+      "early_stops": 18,
+      "initial_not_scored": 0,
+      "original_scores": "d9b197b228410c66c3a80ba1da18512f6f2c376b9288293186a30cbf67a8c18e",
+      "results": "c8df69459de866153f761e085fadd7978d3d6b4b4b4a0c7066ecaf9721056a4d",
+      "file_only": []
+    },
+    {
+      "name": "fieldB_raw",
+      "n": 91,
+      "files_passed": 33.0,
+      "passed": 33.0,
+      "early_stops": 13,
+      "initial_not_scored": 0,
+      "original_scores": "3b581762320fc6cbc6f32ace5835585950db7dc97743a1c2fcb25e9534c28c54",
+      "results": "c8bc7cbb72a060549ef5e0866abbc6f2664276df2de5c6a30fdd72568e167aa4",
+      "file_only": []
+    },
+    {
+      "name": "fieldB_ui",
+      "n": 91,
+      "files_passed": 37.0,
+      "passed": 37.0,
+      "early_stops": 15,
+      "initial_not_scored": 0,
+      "original_scores": "9a2f8e9ae2e3227f695126797c49704fe5527d5607803a6286494387eb48af1a",
+      "results": "6d8092911ce6d89f3ddc698aa72fd8154e50346f5ddd34eeb7aada1cf2d04f9c",
+      "file_only": []
+    }
+  ],
+  "totals": {
+    "n": 273,
+    "passed": 106.0,
+    "files_passed": 106.0,
+    "early_stops": 46,
+    "initial_not_scored": 0
+  }
+}

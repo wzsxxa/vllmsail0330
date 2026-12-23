@@ -1,0 +1,2615 @@
+{
+ "worker": 5,
+ "tp": 8,
+ "rank": 5,
+ "rows": [
+  {
+   "name": "language_model.model.embed_tokens",
+   "shape": [
+    31040,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.0.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.0.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.0.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.0.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.0.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.1.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.1.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.1.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.1.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.1.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.2.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.2.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.2.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.2.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.2.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.3.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "31ff62f37f594e2b274e29dbc808a0c7f065c6845b4f091019adbcb4b215fd64",
+    "aeac7a129bd1c50a5fc9e1ddfbe3cd25175746ec4bfb2f52f9906ed29e9e4bb5",
+    "5178bf6b72b5acf3d217eb134f1bdb8783b73adfe622f32220a0d6e819b9a2f5"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.3.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.3.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.3.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.4.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.4.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.4.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.4.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.4.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.5.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.5.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.5.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.5.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.5.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.6.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.6.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.6.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.6.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.6.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.7.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "c24e2a857ae4c68f8b16cdb9510c99d9900ea424d83c83b038ea7a5edd497575",
+    "c390a917d6cc961ee62718247d13a89fa9689822ce9c8a51ada6e73171e106b5",
+    "e6fcab12cd7d123f69209792ebdac9c9b6f2b0331e9b825645c1daa76c400253"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.7.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.7.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.7.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.8.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.8.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.8.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.8.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.8.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.9.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.9.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.9.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.9.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.9.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.10.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.10.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.10.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.10.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.10.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.11.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "601e6753f9b0c509e708ba8bcc65dbb4e1b58119e8cd861e952fabf88692864e",
+    "326ae692e6bac56a2b07c0d49bab87e081bb20c112837484cc2b145318688a09",
+    "1ef9100e7bd60da54e38f5f57a7f9a63a7904cb79740d3814e9f3451f45d772b"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.11.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.11.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.11.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.12.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.12.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.12.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.12.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.12.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.13.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.13.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.13.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.13.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.13.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.14.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.14.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.14.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.14.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.14.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.15.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "9c4bf955cebfa9a215c83991d98efc0e722cae6a41776349d68cd73c32469b37",
+    "7850081616a7f21de1a2c60a99c23e6bb322544ea7f53ebe32209ef97db6cde9",
+    "b43d056755de60eab80a9571a7dca107e5cbca5cc1124849c252542b76db72ca"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.15.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.15.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.15.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.16.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.16.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.16.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.16.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.16.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.17.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.17.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.17.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.17.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.17.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.18.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.18.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.18.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.18.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.18.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.19.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "33f3e7c0e26673f251060103dfdc496bb7c5f324523b28f060e94297942ac94e",
+    "b3c2e81ef9d3577c8ba86ef7edf895919124a3fecfa0408718961606d13c010b",
+    "00c3fd661fd264ff50c76372eb4e36717539376d971a2bb53c7d8e591b918e2f"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.19.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.19.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.19.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.20.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.20.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.20.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.20.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.20.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.21.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.21.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.21.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.21.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.21.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.22.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.22.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.22.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.22.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.22.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.23.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "e00785acb23da632239b7506439be521e3638387420678bb8231933c993f3c43",
+    "b1f59526959f7845427afdbb783ac5d36f17b737b6aa8f436c62de5405829a91",
+    "d15b268f2efbbeb696d173dc915bfa41c99e0f935db48c961ec68fb1d05a2112"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.23.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.23.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.23.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.24.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.24.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.24.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.24.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.24.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.25.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.25.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.25.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.25.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.25.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.26.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.26.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.26.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.26.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.26.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.27.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "7174219fe8b878c5cb272d712e9a088a7cba7f02b25a3ebf798a76edf9f70867",
+    "4927376140d1c1cec4b4b912a170b4934a5c1760366ace2abb2f4db495d2fc7b",
+    "0f090f838313bd9792e7f3415c554bde2028b7f8cf40cd0a496977ef33a6ac5c"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.27.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.27.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.27.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.28.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.28.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.28.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.28.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.28.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.29.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.29.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.29.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.29.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.29.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.30.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.30.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.30.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.30.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.30.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.31.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "e0b5ce2ee6130ff1b60850d5b849519c88ed88dd06d09375d36fb4e07ac9f657",
+    "a0b5aa481521d029af16c9ff1d0849117e0dc3ef52808fdecfb3046be4db41e2",
+    "20e9ed228df64180b4bb687e77244cbcc9b50d4d43be5d1333ac6a2fed0e4086"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.31.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.31.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.31.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.32.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.32.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.32.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.32.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.32.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.33.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.33.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.33.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.33.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.33.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.34.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.34.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.34.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.34.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.34.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.35.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "afb9c0587d5d3b1a58ee0ac2df326aac8105abeaae39beda726ca8bb8a81f580",
+    "9e16c7a56407b5ecd3fdce4818ef0332bfe58417dc7fdab718210d87be4fd0e5",
+    "f53a82db86bcbf194e0bafd0cbd54c1f5fcb3eb317562766d649fcb99cc18419"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.35.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.35.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.35.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.36.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.36.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.36.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.36.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.36.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.37.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.37.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.37.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.37.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.37.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.38.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.38.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.38.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.38.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.38.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.39.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "8e97cfec79ce54bb2017a08d07ec64b6cd21496bafa7bcfc612f60d94887e528",
+    "994108f0d9d4643e7e7fdf16bcef993c91f5bf80223d8f0928d694816d538e78",
+    "ca8c7e62584ff01f95e2a0fc5a8c5be827283c2849693434635798315c8ba674"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.39.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.39.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.39.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.40.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.40.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.40.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.40.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.40.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.41.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.41.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.41.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.41.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.41.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.42.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.42.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.42.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.42.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.42.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.43.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "9bbbc9c630358368991edb782cdea6051bf6ef85c163302013651acf460151eb",
+    "f07755545f51cd5ba17b617102995cdcd08c0a84bc90bc2089f70828d8f77aee",
+    "4103e2668dd69ad6cd9eea9c158cfb71dd66763bdd98b0b57ad5b9f25e536a45"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.43.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.43.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.43.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.44.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.44.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.44.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.44.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.44.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.45.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.45.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.45.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.45.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.45.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.46.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.46.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.46.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.46.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.46.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.47.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "c21f7375218a973d6179006f956faef3e80e06038f1ba4343534cb2ff85e043b",
+    "b545aa8852fe2386774dcea07a9fe2a4cfa601ab0e700ff3afed1bec66783b44",
+    "16ebee4a83cdb8cfa5baba9712ae0230246735bc3fbbdacb4c614c4899af02ba"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.47.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.47.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.47.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.48.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.48.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.48.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.48.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.48.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.49.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.49.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.49.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.49.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.49.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.50.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.50.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.50.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.50.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.50.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.51.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "4606e10fdaf354662bb7d7f1dccada70ecd324a00db0aa2ea1007c9e62fbc6b6",
+    "82c35325de8ef9253fc5eadd8235ddde5987bac1524a2f9e62c27769e5adc476",
+    "de60b9e65da32a37322949e49b0fb3184f82a8114be5e05a542798951a4c7cb7"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.51.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.51.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.51.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.52.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.52.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.52.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.52.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.52.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.53.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.53.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.53.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.53.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.53.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.54.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.54.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.54.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.54.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.54.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.55.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "381caf2bba1fc91aa570ba78173286eb557f0dbc86995d32a2b612d8226313b7",
+    "ad974664b27b861065480aaa5917e21bf3ba3006b08e5e277b1c31ed1dac6237",
+    "3885776a48f8d5e4956070c5e5e8a06bb5cfe3b1907769a70214de9ef8fd3503"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.55.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.55.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.55.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.56.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.56.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.56.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.56.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.56.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.57.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.57.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.57.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.57.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.57.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.58.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.58.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.58.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.58.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.58.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.59.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "803f08aef7110f3cdfdd924a168753fa807eca177332d8db7bdaa92859a64c2e",
+    "63073ce561192c6036b99f54ee1b92fb7ca505d9cb80fb822376c9695fbc025a",
+    "b2beeb7eddac9209352af4faafa5bdeac8ca4a0e116233f407b901f89b0f39d7"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.59.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.59.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.59.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.60.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.60.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.60.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.60.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.60.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.61.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.61.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.61.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.61.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.61.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.62.linear_attn.in_proj_qkvz",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.62.linear_attn.in_proj_ba",
+   "shape": [
+    12,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.62.linear_attn.out_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.62.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.62.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.63.self_attn.qkv_proj",
+   "shape": [
+    2048,
+    5120
+   ],
+   "dtype": "torch.bfloat16",
+   "range": [
+    1536,
+    256,
+    256
+   ],
+   "digests": [
+    "cb5c14767d0283e45e5c6097908bacfacc289e599f52dee4a6928c3ed399a7e1",
+    "5ebeb041777ec7136e49ed899af584ba9a292658211332dc66ea4fc3e2742fd2",
+    "2ab78cfafc4343744b809c9ee0ac517e683eb1acb53ab28c90428746c8be5bc9"
+   ]
+  },
+  {
+   "name": "language_model.model.layers.63.self_attn.o_proj",
+   "shape": [
+    5120,
+    768
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.63.mlp.gate_up_proj",
+   "shape": [
+    4352,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.model.layers.63.mlp.down_proj",
+   "shape": [
+    5120,
+    2176
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "name": "language_model.lm_head",
+   "shape": [
+    31040,
+    5120
+   ],
+   "dtype": "torch.bfloat16"
+  }
+ ]
+}

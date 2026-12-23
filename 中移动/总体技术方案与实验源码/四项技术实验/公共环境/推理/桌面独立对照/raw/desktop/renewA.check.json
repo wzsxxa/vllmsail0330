@@ -1,0 +1,64 @@
+{
+  "version": "3.12.3",
+  "evaluators": {
+    "utils": "2476e28f1c4ae2b423bb5bd478b8bb1c7d1f0eb383ace9faf3f828e300ad183a",
+    "docs": "fcfcb2bdc0af1df69d24acfc20be1aa2a3b7fb8992bcda5b171df74284c82166",
+    "table": "2d04a95c198ae58c95708992c6f0b36df106372401c7885751e25c874349fb11",
+    "slides": "ea4cdbbc63cc35a172ddcb36af57a0fa6efd880bfa512cb7c27e36f5fd37813e"
+  },
+  "measurements": [
+    {
+      "name": "renewA_focus",
+      "n": 91,
+      "files_passed": 21.0,
+      "passed": 21.0,
+      "early_stops": 3,
+      "initial_not_scored": 0,
+      "original_scores": "4d2be34dda4b74160dda874aea705dfb4d45ed8d684a0949b3d7d6c68c4cd687",
+      "results": "cc067be21223f076c104c0e331fe5da3c423d7b22aa519450c750e19bb2e371e",
+      "file_only": []
+    },
+    {
+      "name": "renewA_joint",
+      "n": 91,
+      "files_passed": 21.0,
+      "passed": 21.0,
+      "early_stops": 5,
+      "initial_not_scored": 0,
+      "original_scores": "b9a57db29f84aa7fc8e12c32a1289e0e7f03643e32f181b6ca9939be9c1687e6",
+      "results": "f210a8ebe1d5022ad12a66bde392c235d5101a280ecdcd38e6c998053e9c4ed1",
+      "file_only": []
+    },
+    {
+      "name": "renewA_raw",
+      "n": 91,
+      "files_passed": 20.0,
+      "passed": 19.0,
+      "early_stops": 7,
+      "initial_not_scored": 0,
+      "original_scores": "8f3e6f5c622ea4f555c4093481e4b5a3c2a67f8f47d61a333ab0a7f18a47a205",
+      "results": "56d70dc6ef872f2e35dbe1fd876a9688ab9311a5a45fce26e59c9163c6af931a",
+      "file_only": [
+        "1334ca3e-f9e3-4db8-9ca7-b4c653be7d17"
+      ]
+    },
+    {
+      "name": "renewA_ui",
+      "n": 91,
+      "files_passed": 19.0,
+      "passed": 19.0,
+      "early_stops": 5,
+      "initial_not_scored": 0,
+      "original_scores": "108a75e15b55397e9edbea700f5393fe742ef8d7b75a82308e089ec22941b397",
+      "results": "24c59d0a79076759cdd9896491e4cd475b0069da680308612a446e8c5ed37561",
+      "file_only": []
+    }
+  ],
+  "totals": {
+    "n": 364,
+    "passed": 80.0,
+    "files_passed": 81.0,
+    "early_stops": 20,
+    "initial_not_scored": 0
+  }
+}
