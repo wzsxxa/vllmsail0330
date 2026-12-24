@@ -42,7 +42,7 @@ extern "C" int clean(Host*h,int phase){
     return 0;
 }
 template<int N, int U>
-__global__ void peer_reduce(Peers peers,int rank,const u32 *__restrict__ input,u32 *__restrict__ out,int len){
+__global__ void xian_peer_reduce(Peers peers,int rank,const u32 *__restrict__ input,u32 *__restrict__ out,int len){
     State*me=peers.a[rank];
     __shared__ u32 epoch;
     if(threadIdx.x==0){u32 next=me->epochs[blockIdx.x]+1;epoch=next;me->epochs[blockIdx.x]=next;}
@@ -98,7 +98,7 @@ __global__ void peer_reduce(Peers peers,int rank,const u32 *__restrict__ input,u
 extern "C" int reduce(Host*h,const u32*x,u32*y,int n,cudaStream_t stream){
     if(n<2||n>LIMIT*2||n%2||((uintptr_t(x)|uintptr_t(y))&3))return -1;
     int len=n/2;int blocks=(len+NT-1)/NT;if(blocks>K)blocks=K;
-    #define DISPATCH(N) peer_reduce<N,2><<<blocks,NT,0,stream>>>(h->peers,h->rank,x,y,len)
+    #define DISPATCH(N) xian_peer_reduce<N,2><<<blocks,NT,0,stream>>>(h->peers,h->rank,x,y,len)
     if(h->count==2){DISPATCH(2);}else if(h->count==4){DISPATCH(4);}else {DISPATCH(8);}
     return int(cudaPeekAtLastError());
 }

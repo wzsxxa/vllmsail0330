@@ -14,7 +14,7 @@ __device__ __forceinline__ u32 recv(State*me, const volatile word*src,u32 epoch)
     return u32(v);
 }
 template<int N,int NB>
-__global__ void scatter_gather(Peers peers,int rank,const u32* __restrict__ in,u32* __restrict__ out,int size){
+__global__ void xian_scatter_gather(Peers peers,int rank,const u32* __restrict__ in,u32* __restrict__ out,int size){
     State*me=peers.a[rank];
     __shared__ u32 epoch;
     if(threadIdx.x==0){
@@ -59,7 +59,7 @@ extern "C" int reduce(Host*h,const u32*x,u32*y,int n,cudaStream_t stream){
     if(n<2||n>LIMIT*2||n%(h->count*2)||((uintptr_t(x)|uintptr_t(y))&3))return -1;
     int len=n/(h->count*2);constexpr int NB=RS_THREADS;
     int blocks=(len+NB-1)/NB;if(blocks>K)blocks=K;
-    #define STAGED(N) scatter_gather<N,NB><<<blocks,NB,0,stream>>>(h->peers,h->rank,x,y,len)
+    #define STAGED(N) xian_scatter_gather<N,NB><<<blocks,NB,0,stream>>>(h->peers,h->rank,x,y,len)
     if(h->count==2){STAGED(2);}else if(h->count==4){STAGED(4);}else{STAGED(8);}
     return int(cudaPeekAtLastError());
 }
