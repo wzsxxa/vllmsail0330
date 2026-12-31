@@ -1,0 +1,214 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <title>Qwen3.8-27B · 真武 ZW810E 推理扩展实测</title><style>
+:root{--ink:#112c34;--soft:#50666e;--mid:#cee0df;--green:#006d61;--blue:#224d67;--rust:#9f472d;--paper:#f6f8f8;--white:#fff;--rule:#dde6e6}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{font:15px/1.7 -apple-system,BlinkMacSystemFont,"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);margin:0;background:var(--paper);font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1190px,92%);margin:auto}
+header{background:#102e36;color:white;border-bottom:4px solid #4ccbb0}
+header>div{padding:30px 0 32px}
+header a{color:#b1ded5;text-decoration:none}
+header a:hover{text-decoration:underline}
+nav,.line{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav{padding-bottom:25px;border-bottom:1px solid #345058;margin-bottom:28px}
+.links{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:14px}
+.eyebrow{font:600 13px ui-monospace,monospace;letter-spacing:.08em;display:inline-flex;align-items:center;gap:12px;color:#dcefee}
+.mark{height:18px;display:flex;align-items:end;gap:3px}
+.mark i{height:9px;width:5px;background:#6cdfc2}
+.mark i:nth-of-type(2){height:13px}.mark i:nth-of-type(3){height:18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,40px);line-height:1.35;letter-spacing:-.035em}
+header p{margin-top:12px;color:#c3dbdb;letter-spacing:.008em}
+.stamp{display:grid;text-align:right;color:#c3dbdb;font:13px/1.85 ui-monospace,monospace}
+.stamp b{font-size:18px;color:#90efd2}
+section{margin:38px 0 46px}
+h2{font-size:23px;font-weight:680;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+h2 small{font:600 12px ui-monospace,monospace;letter-spacing:.04em;background:#deeeea;padding:5px 7px;border-radius:5px;color:#026c5e}
+.lead{font-size:15px;line-height:1.9;color:var(--soft);max-width:76em;margin:7px 0 18px}
+.tablebox,details,.measure{background:white;border:1px solid var(--mid);border-radius:10px;overflow:hidden}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{text-align:right;padding:12px 16px;line-height:1.55}
+th{background:#edf3f3;color:#4a656c;font-size:13px;font-weight:600}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0}
+td:first-child{font-weight:550;background:white}
+tbody tr:hover td{background:#f4f9f8}
+td{border-top:1px solid var(--rule)}
+td strong{font-size:15px}
+.up{color:var(--green)}.down{color:var(--rust)}
+.comparison{font-size:15px}
+.comparison td{padding-top:15px;padding-bottom:15px}
+.comparison th:nth-child(2),.comparison th:nth-child(3),.comparison td:nth-child(2),.comparison td:nth-child(3){text-align:left}
+code{font:13px/1.5 ui-monospace,Consolas,monospace;color:#405e69}
+td small{font-size:12px;color:#53696d;margin-left:10px}
+.number{display:inline-block;min-width:74px;font-weight:700}
+.meter{display:inline-block;width:116px;position:relative;height:10px;background:#f0f4f3;border-radius:1px;vertical-align:middle;margin-left:13px}
+.meter:before{content:"";position:absolute;left:40%;height:16px;top:-3px;width:1px;background:#87a29e}
+.meter span{position:absolute;top:0;height:100%;border-radius:1px;background:#138977}
+.meter .negative{background:#c07353}
+.note{padding:13px 17px;color:var(--soft);font-size:13px;line-height:1.75;background:#fbfcfc;border-top:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:16px 18px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f8fbfb}
+summary>span:first-child{display:flex;align-items:center;gap:12px;font-weight:600}
+summary>span:first-child:before{content:"+";font-size:23px;font-family:monospace;line-height:1;color:#0b7866}
+details[open] summary>span:first-child:before{content:"−"}
+details[open] summary{background:#f8fbfb;border-bottom:1px solid var(--mid)}
+summary small{color:var(--soft);font-size:13px;font-weight:400}
+summary b{min-width:74px;display:inline-block;text-align:right}
+details{margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.measure{padding:18px 20px}
+h3{font-weight:600;font-size:16px}
+.measure strong{font-size:26px;letter-spacing:-.02em;display:block;margin:5px 0;color:var(--green)}
+.measure p{color:var(--soft);font-size:14px}
+.measure p + p{margin-top:9px}
+.stack{display:grid;gap:18px}
+footer{padding:8px 0 45px;font-size:13px;color:#54696d}
+footer code{display:block;overflow-wrap:anywhere;margin-top:6px;font-size:12px}
+.footrule{border-top:1px solid var(--mid);margin-bottom:14px}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #eea24d;outline-offset:-3px}
+@media(max-width:850px){.pair{grid-template-columns:1fr}.stamp{display:flex;gap:10px;text-align:left;align-items:baseline}.stamp b{font-size:15px}nav{gap:14px;margin-bottom:18px;padding-bottom:16px}.links{font-size:13px}td,th{padding:11px 13px}.line{gap:8px}section{margin:28px 0 36px}.lead{font-size:14px}h2{font-size:20px}details summary{gap:10px;flex-wrap:wrap}summary small{display:none}header>div{padding:22px 0}.comparison td{font-size:14px}.comparison .meter{display:none}}
+@media(max-width:600px){td small{display:block;margin:4px 0 0}.comparison th:nth-child(2),.comparison td:nth-child(2){display:none}.comparison td:first-child{max-width:132px;white-space:normal;box-shadow:2px 0 5px #17333809}.measure strong{font-size:21px}summary>span:first-child{font-size:14px;gap:7px}summary{padding:13px 12px}td,th{font-size:13px;padding:11px 10px}.note{font-size:12px}.links{gap:8px 15px}}
+@media(max-width:720px){
+#speed .scroll{overflow:visible}
+.comparison,.comparison tbody{display:block}
+.comparison thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+.comparison tr{display:grid;grid-template-columns:minmax(105px,1fr) minmax(71px,auto) minmax(75px,auto);gap:9px 12px;align-items:baseline;padding:14px 13px 13px;border-top:1px solid var(--rule)}
+.comparison tr:first-child{border-top:0}
+.comparison tr:hover td{background:none}
+.comparison td{padding:0!important;border:0;font-size:14px;white-space:nowrap}
+.comparison tr td:first-child{position:static;grid-column:1/3;grid-row:1;box-shadow:none;max-width:none;font-weight:640;font-size:15px;white-space:nowrap}
+.comparison td small{display:inline-block;margin:0 0 0 8px;font-weight:500}
+.comparison td:nth-child(2){display:none}
+.comparison td:nth-child(3){grid-column:1;grid-row:2;font-size:12px;color:var(--soft)}
+.comparison td:nth-child(4){grid-column:2;grid-row:2}
+.comparison td:nth-child(5){grid-column:3;grid-row:2}
+.comparison td:nth-child(6){grid-column:3;grid-row:1}
+.comparison td:nth-child(4):before,.comparison td:nth-child(5):before{font-size:11px;display:block;font-weight:450;color:var(--soft)}
+.comparison td:nth-child(4):before{content:"基线"}
+.comparison td:nth-child(5):before{content:"测试"}
+.comparison td:nth-child(4),.comparison td:nth-child(5),.comparison td:nth-child(3){align-self:end}
+.comparison td:nth-child(3){line-height:1.82}
+.comparison .number{min-width:0}
+.scroll table:not(.comparison) td:first-child,.scroll table:not(.comparison) th:first-child{box-shadow:1px 0 3px #18323410;white-space:normal;min-width:91px;max-width:120px}
+}
+@media(max-width:370px){
+.comparison tr{grid-template-columns:minmax(93px,1fr) minmax(64px,auto) minmax(64px,auto);gap:9px 7px;padding:12px 8px}
+.comparison td:nth-child(3){font-size:11px}
+.comparison tr td:first-child,.comparison td strong{font-size:14px}
+.measure strong{font-size:18px}
+.measure{padding:14px}
+}
+.examples{padding:6px 18px 2px;line-height:1.75}.examples p{font-size:14px;color:var(--soft);margin:7px 0}
+pre{max-width:100%;overflow-x:auto;background:#183640;border-radius:7px;padding:13px 16px;margin:9px 0 18px}pre code{color:#deefee;font:13px/1.85 "SFMono-Regular",Consolas,monospace}
+#commands{margin-top:18px}#commands summary{color:var(--green)}
+#long .stack:before,#long .stack:after{display:none}
+#long .measure strong{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.examples{padding:3px 11px 3px}pre{padding:9px 11px}pre code{font-size:12px}.measure strong{letter-spacing:-.04em}.line p{font-size:14px}.pair,.stack{gap:12px}}
+@media print{body{background:white;font-size:11px}main,header>div,footer{width:100%}header{color:var(--ink);background:white}.stamp b,.stamp,header p{color:var(--ink)}nav,.links,.meter{display:none}td,th,.comparison td,.comparison th{font-size:10px;padding:6px 5px}td strong{font-size:10px}table,details,.measure,tr{break-inside:avoid}.scroll{overflow:visible}h2{break-after:avoid}.lead{font-size:11px}section{margin:22px 0 25px}}
+</style></head><body><header><div>
+    <nav><div class="eyebrow"><span class="mark"><i></i><i></i><i></i></span>vLLM-SAIL &nbsp; / &nbsp; ZW810E</div>
+    <div class="links"><a href="#speed">吞吐</a><a href="#quality">任务评分</a><a href="#long">长上下文</a><a href="#office">文档操作</a><a href="#detail">逐档数据</a></div></nav>
+    <div class="line"><div><h1>Qwen3.8-27B 推理扩展实测</h1><p>真武 ZW810E 96 GiB　·　各组使用相同权重文件和设备，依次运行基线与优化配置</p></div>
+    <div class="stamp"><b>v1.1.0</b>2026-12-31</div></div></div></header><main>
+<section id="speed"><h2><small>01</small>代表负载的吞吐</h2><p class="lead">吞吐单位为输出 token/s。多卡取 13 档合计吞吐，其他配置取指定负载下 5 批的中位数。请在同一行内比较。</p>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class="comparison"><thead><tr><th scope="col">服务配置</th><th scope="col">物理卡号</th><th scope="col">输入 → 输出</th><th scope="col">基线</th><th scope="col">测试路径</th><th scope="col">吞吐变化</th></tr></thead><tbody><tr><td>单卡融合与 MTP<small>single</small></td><td><code>0</code></td><td>1 路 128 → 128</td><td>37.70</td><td><strong>59.57</strong></td><td><span class="number up">+58.02%</span><span aria-hidden="true" class="meter"><span class="" style="left:40.000%;width:37.713%"></span></span></td></tr><tr><td>跨组 TP4<small>tp</small></td><td><code>2,3,14,15</code></td><td>13 档合计</td><td>741.26</td><td><strong>894.34</strong></td><td><span class="number up">+20.65%</span><span aria-hidden="true" class="meter"><span class="" style="left:40.000%;width:13.423%"></span></span></td></tr><tr><td>跨组 TP8<small>tp</small></td><td><code>4,5,6,7,8,9,10,11</code></td><td>13 档合计</td><td>986.92</td><td><strong>1,320.70</strong></td><td><span class="number up">+33.82%</span><span aria-hidden="true" class="meter"><span class="" style="left:40.000%;width:21.984%"></span></span></td></tr><tr><td>INT8 与四位 KV<small>int8</small></td><td><code>13</code></td><td>8 路 128 → 128</td><td>199.67</td><td><strong>288.37</strong></td><td><span class="number up">+44.43%</span><span aria-hidden="true" class="meter"><span class="" style="left:40.000%;width:28.877%"></span></span></td></tr><tr><td>调优 INT4<small>int4</small></td><td><code>12</code></td><td>8 路 128 → 128</td><td>199.57</td><td><strong>260.57</strong></td><td><span class="number up">+30.57%</span><span aria-hidden="true" class="meter"><span class="" style="left:40.000%;width:19.868%"></span></span></td></tr><tr><td>原 G32 参考路径<small>int4-fit</small></td><td><code>5</code></td><td>8 路 128 → 128</td><td>199.67</td><td><strong>107.80</strong></td><td><span class="number down">-46.01%</span><span aria-hidden="true" class="meter"><span class="negative" style="left:10.094%;width:29.906%"></span></span></td></tr><tr><td>长输入 INT8<small>prefill</small></td><td><code>1</code></td><td>1 路 32,768 → 64</td><td>3.78</td><td><strong>5.13</strong></td><td><span class="number up">+35.75%</span><span aria-hidden="true" class="meter"><span class="" style="left:40.000%;width:23.236%"></span></span></td></tr><tr><td>长上下文四位 KV<small>long</small></td><td><code>4</code></td><td>1 路 32,768 → 64</td><td>3.62</td><td><strong>3.60</strong></td><td><span class="number down">-0.60%</span><span aria-hidden="true" class="meter"><span class="negative" style="left:39.607%;width:0.393%"></span></span></td></tr></tbody></table></div><div class="note">原 G32 路径仅供对照。部署四位权重时选择 int4。跨组 TP 的收益取决于卡间拓扑。</div></div>
+<details id="commands"><summary><span>查看安装、基线与优化启动命令</span><small>Linux x86_64　·　Python 3.12</small></summary><div class="examples">
+<p>在完整交付包解压出的 ppu-optim 目录操作。使用匹配的 vLLM-SAIL 底座，将 MODEL 换成实际挂载路径。</p>
+<pre tabindex="0"><code>source /opt/vllm/.venv/bin/activate
+bash install.sh
+export MODEL=/models/Qwen3.8-27B
+ppu-serve "$MODEL" --profile single --devices 0 --check</code></pre>
+<p>每次只运行一种服务。在同一卡组上切换时，先按 Ctrl+C 停止服务并确认显存已释放。多卡按实际拓扑修改卡号。</p>
+<pre tabindex="0"><code># 1. 单卡。BF16 原版与 GDN 投影融合加两步 MTP
+ppu-serve "$MODEL" --profile single --devices 0 --baseline
+ppu-serve "$MODEL" --profile single --devices 0
+
+# 2. 单机多卡。原生集合通信与短消息分路归约
+TP8=4,5,6,7,8,9,10,11
+ppu-serve "$MODEL" --profile tp --devices "$TP8" --baseline
+ppu-serve "$MODEL" --profile tp --devices "$TP8"
+
+TP4=2,3,14,15
+ppu-serve "$MODEL" --profile tp --devices "$TP4" --baseline
+ppu-serve "$MODEL" --profile tp --devices "$TP4"
+
+# 3. 量化。按相同调度参数运行 BF16、INT8 加四位 KV、调优版 INT4
+ppu-serve "$MODEL" --profile int8 --devices 0 --baseline
+ppu-serve "$MODEL" --profile int8 --devices 0
+ppu-serve "$MODEL" --profile int4 --devices 0 --baseline
+ppu-serve "$MODEL" --profile int4 --devices 0
+
+# 4a. 8K 至 32K 长输入。整段预填充的 BF16 对照和 INT8 加速
+ppu-serve "$MODEL" --profile prefill --devices 0 --baseline
+ppu-serve "$MODEL" --profile prefill --devices 0
+
+# 4b. 长上下文。BF16 KV 与四位 KV，均启用前缀缓存
+ppu-serve "$MODEL" --profile long --devices 0 --baseline
+ppu-serve "$MODEL" --profile long --devices 0
+
+# 4c. 多模态文档 Agent。启动一次共享服务
+ppu-serve "$MODEL" --profile agent --devices 0</code></pre>
+<p>文档 Agent 在另一个终端切换客户端策略。提前准备 LibreOffice、UNO 与 X11，激活同一个 Python 环境。</p>
+<pre tabindex="0"><code>ppu-agent --check
+ppu-agent --demo calc --baseline --output calc-base
+ppu-agent --demo calc --output calc-opt</code></pre>
+<p>也可停止手工服务，选择一条自动对照命令。配对工具依次启动、测试、停止两套服务，结果写入新目录。</p>
+<pre tabindex="0"><code>ppu-pair "$MODEL" --profile single --devices 0 --suite quick --reps 1 --output quick-check
+ppu-pair "$MODEL" --profile single --devices 0 --output single-result
+ppu-pair "$MODEL" --profile tp --devices 4,5,6,7,8,9,10,11 --output tp8-result
+ppu-pair "$MODEL" --profile int8 --devices 0 --output int8-result
+ppu-pair "$MODEL" --profile int4 --devices 0 --output int4-result
+ppu-pair "$MODEL" --profile prefill --devices 0 --suite prefill retrieval --output prefill-result
+ppu-pair "$MODEL" --profile long --devices 0 --suite long prefix retrieval limit --output long-result</code></pre>
+</div></details>
+</section>
+<section id="quality"><h2><small>02</small>完整题集评分</h2><p class="lead">两侧使用相同的题目与提示 token。允许自然停止，最后一列是测试正确率减去基线正确率，单位为百分点。</p>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">服务配置</th><th scope="col">题集</th><th scope="col">基线答对</th><th scope="col">测试答对</th><th scope="col">基线正确率</th><th scope="col">测试正确率</th><th scope="col">变化（百分点）</th></tr></thead><tbody><tr><td>单卡融合与 MTP</td><td>C-Eval</td><td>1108/1346</td><td>1109/1346</td><td>82.32%</td><td>82.39%</td><td>+0.074</td></tr><tr><td>单卡融合与 MTP</td><td>GSM8K</td><td>1263/1319</td><td>1263/1319</td><td>95.75%</td><td>95.75%</td><td>+0.000</td></tr><tr><td>跨组 TP4</td><td>C-Eval</td><td>1108/1346</td><td>1109/1346</td><td>82.32%</td><td>82.39%</td><td>+0.074</td></tr><tr><td>跨组 TP4</td><td>GSM8K</td><td>1266/1319</td><td>1264/1319</td><td>95.98%</td><td>95.83%</td><td>-0.152</td></tr><tr><td>跨组 TP8</td><td>C-Eval</td><td>1109/1346</td><td>1108/1346</td><td>82.39%</td><td>82.32%</td><td>-0.074</td></tr><tr><td>跨组 TP8</td><td>GSM8K</td><td>1264/1319</td><td>1267/1319</td><td>95.83%</td><td>96.06%</td><td>+0.227</td></tr><tr><td>INT8 与四位 KV</td><td>C-Eval</td><td>1108/1346</td><td>1098/1346</td><td>82.32%</td><td>81.58%</td><td>-0.743</td></tr><tr><td>INT8 与四位 KV</td><td>GSM8K</td><td>1267/1319</td><td>1264/1319</td><td>96.06%</td><td>95.83%</td><td>-0.227</td></tr><tr><td>调优 INT4</td><td>C-Eval</td><td>1108/1346</td><td>1105/1346</td><td>82.32%</td><td>82.10%</td><td>-0.223</td></tr><tr><td>调优 INT4</td><td>GSM8K</td><td>1267/1319</td><td>1268/1319</td><td>96.06%</td><td>96.13%</td><td>+0.076</td></tr><tr><td>原 G32 参考路径</td><td>C-Eval</td><td>1108/1346</td><td>1105/1346</td><td>82.32%</td><td>82.10%</td><td>-0.223</td></tr><tr><td>长输入 INT8</td><td>C-Eval</td><td>1108/1346</td><td>1098/1346</td><td>82.32%</td><td>81.58%</td><td>-0.743</td></tr><tr><td>长输入 INT8</td><td>GSM8K</td><td>1267/1319</td><td>1261/1319</td><td>96.06%</td><td>95.60%</td><td>-0.455</td></tr></tbody></table></div><div class="note">C-Eval 为 1,346 道中文单项选择题。GSM8K 为 1,319 道数学题，按末行数值严格评分。</div></div>
+</section>
+<section id="long"><h2><small>03</small>长上下文与前缀复用</h2><p class="lead">long 保留 BF16 权重，按四位格式存放 KV。prefill 使用 INT8 加速长输入，改变了调度预算和最大长度。</p>
+<div class="stack"><div class="pair"><div class="measure"><h3>long 的引擎 KV 容量</h3><strong>450,742 → 1,444,132 token</strong>
+        <p>约为原来的 3.20 倍。单请求的输入与输出总长度上限仍为 65,536 token。</p></div>
+        <div class="measure"><h3>long 的六档合计吞吐</h3><strong>9.673 → 9.673 token/s</strong>
+        <p>合计变化 -0.01%。长上下文容量和单次请求速度应分开判断。</p></div></div>
+<div class="measure"><h3>prefill 单路 32,768 输入时的首 token 时间</h3><strong>15.263 → 11.102 秒</strong><p>首 token 等待时间变化 -27.26%。每次固定输出 64 个 token，计时包含本机 HTTP 开销。</p></div>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">模式</th><th scope="col">边界输入 token</th><th scope="col">输出 token</th><th scope="col">工单答对</th><th scope="col">KV 容量 token</th></tr></thead><tbody><tr><td>long · 基线</td><td>65,504</td><td>32</td><td>5/5</td><td>450,742</td></tr><tr><td>long · 优化</td><td>65,504</td><td>32</td><td>5/5</td><td>1,444,132</td></tr><tr><td>prefill · 基线</td><td>32,800</td><td>32</td><td>5/5</td><td>382,310</td></tr><tr><td>prefill · 优化</td><td>32,800</td><td>32</td><td>5/5</td><td>2,075,451</td></tr></tbody></table></div><div class="note">对 1,800 行表格进行前、中、后三次检索，再修改并回滚中间行。边界测试单独发送固定长度请求。</div></div>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">long 前缀测试</th><th scope="col">首次 TTFT（ms）</th><th scope="col">复用 TTFT（ms）</th><th scope="col">复用命中 token</th><th scope="col">隔离命中 token</th><th scope="col">同模式输出</th></tr></thead><tbody><tr><td>基线</td><td>15,956.04</td><td>405.24</td><td>32,144</td><td>0</td><td>一致</td></tr><tr><td>优化</td><td>15,796.56</td><td>1,177.40</td><td>30,720</td><td>0</td><td>一致</td></tr></tbody></table></div><div class="note">同一份 32,768 token 提示先后复用，再换一个缓存命名空间。每种条件只测一次。本次四位 KV 的复用命中较少，第二次请求的首 token 等待更长。</div></div>
+</div></section>
+<section id="office"><h2><small>04</small>多模态文档 Agent</h2><p class="lead">基线和优化客户端共用一个多模态服务。每个示例先预热，再交替顺序各测三次。时间从桌面就绪算到完成保存，以下为中位数。</p>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">应用</th><th scope="col">基线调用数</th><th scope="col">优化调用数</th><th scope="col">基线秒</th><th scope="col">优化秒</th></tr></thead><tbody><tr><td>Calc 表格</td><td>2</td><td>1</td><td>2.446</td><td>1.061</td></tr><tr><td>Writer 文档</td><td>3</td><td>1</td><td>3.358</td><td>1.259</td></tr><tr><td>Impress 演示文稿</td><td>2</td><td>1</td><td>2.353</td><td>1.071</td></tr></tbody></table></div><div class="note">含预热共 24 次，均成功保存并从磁盘读取校验。另测试六种格式的文件输入接口。示例仅覆盖选定功能，未进行全量 OSWorld 评分。</div></div>
+</section>
+<section id="detail"><h2><small>05</small>逐档吞吐与延迟</h2><p class="lead">展开各项查看中位数。每行标题右侧是总输出除以总时长得到的吞吐及其变化。TTFT 为首个 token 的等待时间，TPOT 为后续每个 token 的平均用时，均以毫秒为单位。</p>
+<details><summary><span>单卡融合与 MTP</span><span><small>11,840 token　·　72.08 → 110.60 token/s　</small><span class="number up">+53.43%</span></span></summary>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">并发</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">基线吞吐</th><th scope="col">测试吞吐</th><th scope="col">变化</th><th scope="col">基线 TTFT</th><th scope="col">测试 TTFT</th><th scope="col">基线 TPOT</th><th scope="col">测试 TPOT</th></tr></thead><tbody><tr><td>1</td><td>128</td><td>128</td><td>37.70</td><td>59.57</td><td><span class="number up">+58.02%</span></td><td>81.68</td><td>77.57</td><td>26.09</td><td>16.30</td></tr><tr><td>1</td><td>512</td><td>128</td><td>36.15</td><td>53.72</td><td><span class="number up">+48.62%</span></td><td>230.01</td><td>262.48</td><td>26.08</td><td>16.97</td></tr><tr><td>1</td><td>2,048</td><td>64</td><td>25.18</td><td>31.80</td><td><span class="number up">+26.27%</span></td><td>900.00</td><td>914.29</td><td>26.04</td><td>17.46</td></tr><tr><td>4</td><td>128</td><td>128</td><td>106.27</td><td>193.79</td><td><span class="number up">+82.36%</span></td><td>300.68</td><td>263.83</td><td>35.55</td><td>17.60</td></tr><tr><td>8</td><td>128</td><td>128</td><td>199.56</td><td>324.94</td><td><span class="number up">+62.83%</span></td><td>498.30</td><td>459.52</td><td>36.46</td><td>19.89</td></tr><tr><td>1</td><td>128</td><td>512</td><td>38.16</td><td>56.96</td><td><span class="number up">+49.28%</span></td><td>80.28</td><td>78.00</td><td>26.10</td><td>17.44</td></tr></tbody></table></div></div>
+</details>
+<details><summary><span>跨组 TP4</span><span><small>237,120 token　·　741.26 → 894.34 token/s　</small><span class="number up">+20.65%</span></span></summary>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">并发</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">基线吞吐</th><th scope="col">测试吞吐</th><th scope="col">变化</th><th scope="col">基线 TTFT</th><th scope="col">测试 TTFT</th><th scope="col">基线 TPOT</th><th scope="col">测试 TPOT</th></tr></thead><tbody><tr><td>1</td><td>128</td><td>128</td><td>77.72</td><td>98.20</td><td><span class="number up">+26.35%</span></td><td>57.06</td><td>57.41</td><td>12.51</td><td>9.81</td></tr><tr><td>1</td><td>512</td><td>128</td><td>74.62</td><td>93.43</td><td><span class="number up">+25.21%</span></td><td>117.86</td><td>116.40</td><td>12.58</td><td>9.87</td></tr><tr><td>1</td><td>2,048</td><td>64</td><td>51.88</td><td>60.34</td><td><span class="number up">+16.31%</span></td><td>435.92</td><td>433.51</td><td>12.66</td><td>9.95</td></tr><tr><td>4</td><td>128</td><td>128</td><td>229.68</td><td>269.91</td><td><span class="number up">+17.52%</span></td><td>174.94</td><td>162.61</td><td>16.16</td><td>13.45</td></tr><tr><td>8</td><td>128</td><td>128</td><td>420.65</td><td>512.28</td><td><span class="number up">+21.78%</span></td><td>271.79</td><td>267.87</td><td>17.01</td><td>13.61</td></tr><tr><td>1</td><td>128</td><td>512</td><td>79.20</td><td>100.66</td><td><span class="number up">+27.09%</span></td><td>57.31</td><td>58.42</td><td>12.54</td><td>9.84</td></tr><tr><td>16</td><td>128</td><td>128</td><td>690.50</td><td>878.94</td><td><span class="number up">+27.29%</span></td><td>458.44</td><td>458.24</td><td>19.73</td><td>14.70</td></tr><tr><td>32</td><td>128</td><td>128</td><td>1,105.31</td><td>1,366.83</td><td><span class="number up">+23.66%</span></td><td>871.86</td><td>851.17</td><td>22.23</td><td>16.85</td></tr><tr><td>32</td><td>128</td><td>512</td><td>1,332.33</td><td>1,723.19</td><td><span class="number up">+29.34%</span></td><td>881.35</td><td>853.01</td><td>22.32</td><td>16.92</td></tr><tr><td>32</td><td>512</td><td>128</td><td>677.65</td><td>766.37</td><td><span class="number up">+13.09%</span></td><td>1,823.63</td><td>1,721.23</td><td>33.05</td><td>28.36</td></tr><tr><td>32</td><td>1,024</td><td>64</td><td>263.87</td><td>276.87</td><td><span class="number up">+4.93%</span></td><td>4,769.77</td><td>4,940.36</td><td>46.79</td><td>38.32</td></tr><tr><td>32</td><td>384</td><td>256</td><td>1,010.65</td><td>1,219.42</td><td><span class="number up">+20.66%</span></td><td>1,744.61</td><td>1,740.86</td><td>24.95</td><td>19.56</td></tr><tr><td>64</td><td>128</td><td>128</td><td>1,116.06</td><td>1,371.07</td><td><span class="number up">+22.85%</span></td><td>2,301.51</td><td>1,942.85</td><td>22.59</td><td>17.26</td></tr></tbody></table></div></div>
+</details>
+<details><summary><span>跨组 TP8</span><span><small>237,120 token　·　986.92 → 1,320.70 token/s　</small><span class="number up">+33.82%</span></span></summary>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">并发</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">基线吞吐</th><th scope="col">测试吞吐</th><th scope="col">变化</th><th scope="col">基线 TTFT</th><th scope="col">测试 TTFT</th><th scope="col">基线 TPOT</th><th scope="col">测试 TPOT</th></tr></thead><tbody><tr><td>1</td><td>128</td><td>128</td><td>82.00</td><td>129.06</td><td><span class="number up">+57.38%</span></td><td>59.78</td><td>59.19</td><td>11.82</td><td>7.34</td></tr><tr><td>1</td><td>512</td><td>128</td><td>78.35</td><td>120.31</td><td><span class="number up">+53.55%</span></td><td>117.57</td><td>118.07</td><td>11.93</td><td>7.45</td></tr><tr><td>1</td><td>2,048</td><td>64</td><td>62.07</td><td>85.29</td><td><span class="number up">+37.41%</span></td><td>270.88</td><td>271.94</td><td>12.06</td><td>7.59</td></tr><tr><td>4</td><td>128</td><td>128</td><td>254.63</td><td>349.84</td><td><span class="number up">+37.39%</span></td><td>145.92</td><td>132.87</td><td>14.27</td><td>9.94</td></tr><tr><td>8</td><td>128</td><td>128</td><td>492.88</td><td>692.71</td><td><span class="number up">+40.54%</span></td><td>200.10</td><td>195.65</td><td>14.76</td><td>10.08</td></tr><tr><td>1</td><td>128</td><td>512</td><td>83.62</td><td>133.33</td><td><span class="number up">+59.44%</span></td><td>59.14</td><td>59.29</td><td>11.87</td><td>7.39</td></tr><tr><td>16</td><td>128</td><td>128</td><td>943.03</td><td>1,236.91</td><td><span class="number up">+31.16%</span></td><td>305.37</td><td>302.76</td><td>14.67</td><td>10.61</td></tr><tr><td>32</td><td>128</td><td>128</td><td>1,527.68</td><td>2,064.09</td><td><span class="number up">+35.11%</span></td><td>562.20</td><td>520.79</td><td>16.60</td><td>11.47</td></tr><tr><td>32</td><td>128</td><td>512</td><td>1,803.96</td><td>2,529.86</td><td><span class="number up">+40.24%</span></td><td>551.82</td><td>568.04</td><td>16.66</td><td>11.54</td></tr><tr><td>32</td><td>512</td><td>128</td><td>1,024.61</td><td>1,214.49</td><td><span class="number up">+18.53%</span></td><td>1,736.25</td><td>1,756.94</td><td>17.68</td><td>12.66</td></tr><tr><td>32</td><td>1,024</td><td>64</td><td>428.66</td><td>457.28</td><td><span class="number up">+6.68%</span></td><td>2,861.23</td><td>2,874.82</td><td>29.63</td><td>24.70</td></tr><tr><td>32</td><td>384</td><td>256</td><td>1,448.90</td><td>1,864.71</td><td><span class="number up">+28.70%</span></td><td>982.47</td><td>1,048.66</td><td>18.20</td><td>13.07</td></tr><tr><td>64</td><td>128</td><td>128</td><td>1,561.60</td><td>2,070.99</td><td><span class="number up">+32.62%</span></td><td>1,600.35</td><td>1,293.75</td><td>16.93</td><td>11.92</td></tr></tbody></table></div></div>
+</details>
+<details><summary><span>INT8 与四位 KV</span><span><small>8,320 token　·　124.68 → 183.50 token/s　</small><span class="number up">+47.18%</span></span></summary>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">并发</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">基线吞吐</th><th scope="col">测试吞吐</th><th scope="col">变化</th><th scope="col">基线 TTFT</th><th scope="col">测试 TTFT</th><th scope="col">基线 TPOT</th><th scope="col">测试 TPOT</th></tr></thead><tbody><tr><td>1</td><td>128</td><td>128</td><td>37.70</td><td>57.09</td><td><span class="number up">+51.43%</span></td><td>81.23</td><td>75.74</td><td>26.10</td><td>17.07</td></tr><tr><td>4</td><td>128</td><td>128</td><td>106.25</td><td>156.34</td><td><span class="number up">+47.13%</span></td><td>301.27</td><td>258.06</td><td>35.55</td><td>23.73</td></tr><tr><td>8</td><td>128</td><td>128</td><td>199.67</td><td>288.37</td><td><span class="number up">+44.43%</span></td><td>497.07</td><td>424.85</td><td>36.45</td><td>24.59</td></tr></tbody></table></div></div>
+</details>
+<details><summary><span>调优 INT4</span><span><small>8,320 token　·　124.85 → 175.37 token/s　</small><span class="number up">+40.47%</span></span></summary>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">并发</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">基线吞吐</th><th scope="col">测试吞吐</th><th scope="col">变化</th><th scope="col">基线 TTFT</th><th scope="col">测试 TTFT</th><th scope="col">基线 TPOT</th><th scope="col">测试 TPOT</th></tr></thead><tbody><tr><td>1</td><td>128</td><td>128</td><td>37.98</td><td>67.87</td><td><span class="number up">+78.70%</span></td><td>79.96</td><td>112.32</td><td>25.88</td><td>13.97</td></tr><tr><td>4</td><td>128</td><td>128</td><td>106.25</td><td>139.54</td><td><span class="number up">+31.33%</span></td><td>300.59</td><td>376.65</td><td>35.56</td><td>25.91</td></tr><tr><td>8</td><td>128</td><td>128</td><td>199.57</td><td>260.57</td><td><span class="number up">+30.57%</span></td><td>498.80</td><td>573.43</td><td>36.45</td><td>26.41</td></tr></tbody></table></div></div>
+</details>
+<details><summary><span>原 G32 参考路径</span><span><small>8,320 token　·　124.72 → 78.43 token/s　</small><span class="number down">-37.12%</span></span></summary>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">并发</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">基线吞吐</th><th scope="col">测试吞吐</th><th scope="col">变化</th><th scope="col">基线 TTFT</th><th scope="col">测试 TTFT</th><th scope="col">基线 TPOT</th><th scope="col">测试 TPOT</th></tr></thead><tbody><tr><td>1</td><td>128</td><td>128</td><td>37.72</td><td>53.85</td><td><span class="number up">+42.78%</span></td><td>80.59</td><td>109.15</td><td>26.07</td><td>17.85</td></tr><tr><td>4</td><td>128</td><td>128</td><td>106.26</td><td>54.84</td><td><span class="number down">-48.40%</span></td><td>300.25</td><td>369.98</td><td>35.56</td><td>70.57</td></tr><tr><td>8</td><td>128</td><td>128</td><td>199.67</td><td>107.80</td><td><span class="number down">-46.01%</span></td><td>498.64</td><td>566.57</td><td>36.44</td><td>70.31</td></tr></tbody></table></div></div>
+</details>
+<details><summary><span>长输入 INT8</span><span><small>960 token　·　6.28 → 8.72 token/s　</small><span class="number up">+38.88%</span></span></summary>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">并发</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">基线吞吐</th><th scope="col">测试吞吐</th><th scope="col">变化</th><th scope="col">基线 TTFT</th><th scope="col">测试 TTFT</th><th scope="col">基线 TPOT</th><th scope="col">测试 TPOT</th></tr></thead><tbody><tr><td>1</td><td>8,192</td><td>64</td><td>12.81</td><td>18.63</td><td><span class="number up">+45.42%</span></td><td>3,357.19</td><td>2,307.47</td><td>25.99</td><td>17.89</td></tr><tr><td>1</td><td>16,384</td><td>64</td><td>7.40</td><td>10.47</td><td><span class="number up">+41.51%</span></td><td>6,997.23</td><td>4,902.06</td><td>26.22</td><td>19.20</td></tr><tr><td>1</td><td>32,768</td><td>64</td><td>3.78</td><td>5.13</td><td><span class="number up">+35.75%</span></td><td>15,262.55</td><td>11,101.71</td><td>26.55</td><td>21.79</td></tr></tbody></table></div></div>
+</details>
+<details><summary><span>长上下文四位 KV</span><span><small>1,920 token　·　9.67 → 9.67 token/s　</small><span class="number down">-0.01%</span></span></summary>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">并发</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">基线吞吐</th><th scope="col">测试吞吐</th><th scope="col">变化</th><th scope="col">基线 TTFT</th><th scope="col">测试 TTFT</th><th scope="col">基线 TPOT</th><th scope="col">测试 TPOT</th></tr></thead><tbody><tr><td>1</td><td>512</td><td>64</td><td>34.02</td><td>34.09</td><td><span class="number up">+0.18%</span></td><td>230.44</td><td>231.39</td><td>26.19</td><td>26.15</td></tr><tr><td>1</td><td>2,048</td><td>64</td><td>25.13</td><td>25.78</td><td><span class="number up">+2.57%</span></td><td>898.55</td><td>829.11</td><td>26.14</td><td>26.23</td></tr><tr><td>1</td><td>4,096</td><td>64</td><td>18.75</td><td>18.99</td><td><span class="number up">+1.29%</span></td><td>1,762.33</td><td>1,694.44</td><td>26.19</td><td>26.58</td></tr><tr><td>1</td><td>8,192</td><td>64</td><td>12.34</td><td>12.40</td><td><span class="number up">+0.54%</span></td><td>3,532.65</td><td>3,446.76</td><td>26.27</td><td>27.18</td></tr><tr><td>1</td><td>16,384</td><td>64</td><td>7.11</td><td>7.08</td><td><span class="number down">-0.36%</span></td><td>7,337.17</td><td>7,240.78</td><td>26.49</td><td>28.51</td></tr><tr><td>1</td><td>32,768</td><td>64</td><td>3.62</td><td>3.60</td><td><span class="number down">-0.60%</span></td><td>15,958.34</td><td>15,797.20</td><td>26.95</td><td>31.19</td></tr></tbody></table></div></div>
+</details>
+</section>
+<section id="audit"><h2><small>06</small>核验范围</h2><p class="lead">同一主机不同卡组可能并行运行，共享 CPU 和存储。每组独立启动两次，计时不含进程启动、权重转换和编译。新建的 Python 环境复用了已核对的厂商依赖，未另启原始镜像。</p>
+<div class="stack">
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">服务配置</th><th scope="col">基线启动秒</th><th scope="col">测试启动秒</th><th scope="col">量化释放 GiB</th></tr></thead><tbody><tr><td>单卡融合与 MTP</td><td>260</td><td>147</td><td>—</td></tr><tr><td>跨组 TP4</td><td>90</td><td>108</td><td>—</td></tr><tr><td>跨组 TP8</td><td>135</td><td>111</td><td>—</td></tr><tr><td>INT8 与四位 KV</td><td>113</td><td>123</td><td>22.65</td></tr><tr><td>调优 INT4</td><td>202</td><td>108</td><td>32.54</td></tr><tr><td>原 G32 参考路径</td><td>105</td><td>134</td><td>32.55</td></tr><tr><td>长输入 INT8</td><td>164</td><td>144</td><td>22.65</td></tr><tr><td>长上下文四位 KV</td><td>94</td><td>99</td><td>—</td></tr></tbody></table></div><div class="note">启动耗时从日志创建到服务信息首次返回，只有一次观测，受编译缓存影响。量化释放量按转换前后的设备内存分配差计算，部分可用空间会被重新用作缓存池。</div></div>
+<div class="tablebox"><div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">算子</th><th scope="col">检查组数</th><th scope="col">结果</th></tr></thead><tbody><tr><td>INT4 投影</td><td>105</td><td>最大相对 L2 0.001693</td></tr><tr><td>INT8 投影</td><td>100</td><td>最大相对 L2 0.002360</td></tr><tr><td>四位 KV</td><td>28</td><td>读写最大相对 L2 0.002026</td></tr><tr><td>长输入整数矩阵乘</td><td>40</td><td>40 组结果逐元素一致</td></tr></tbody></table></div><div class="note">完整交付包内可执行 <code>python3 -I tools/verify_delivery.py</code> 复核文件摘要、输入、计时和评分。</div></div>
+</div></section></main><footer><div class="footrule"></div>本次实机测试使用的离线扩展包<code>ppu_optim_810e-1.1.0-cp312-cp312-linux_x86_64.whl</code>
+    <code>SHA-256　e5a4e3d8a74c6b38dd620cb02abe921df6554f90022e24e0564de2c90ef88bdf</code></footer></body></html>
